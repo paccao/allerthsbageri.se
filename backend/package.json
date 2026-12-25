@@ -12,15 +12,17 @@
   },
   "scripts": {
     "dev": "node --env-file=.env --watch src/server.ts",
-    "lint": "prettier --check . --log-level warn",
-    "format": "prettier -l --write .",
     "db": "drizzle-kit",
     "db:seed": "node --env-file=.env src/db/dev-seed.ts",
     "test:setup": "node --env-file=.env.test ./src/test.setup.ts",
     "test": "node --env-file=.env.test --test --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts",
     "test:only": "node --env-file=.env.test --test --test-only --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts",
     "test:watch": "node --env-file=.env.test --test --watch --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts",
-    "test:only:watch": "node --env-file=.env.test --test --test-only --watch --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts"
+    "test:only:watch": "node --env-file=.env.test --test --test-only --watch --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
