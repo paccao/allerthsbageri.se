@@ -4,10 +4,7 @@ import { getContext, setContext, type Component, type ComponentProps, type Snipp
 export const THEMES = { light: '', dark: '.dark' } as const
 
 export type ChartConfig = {
-  [k in string]: {
-    label?: string
-    icon?: Component
-  } & (
+  [k in string]: { label?: string; icon?: Component } & (
     | { color?: string; theme?: never }
     | { color?: never; theme: Record<keyof typeof THEMES, string> }
   )
@@ -23,7 +20,7 @@ export type TooltipPayload = ExtractSnippetParams<
 export function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: TooltipPayload,
-  key: string,
+  key: string
 ) {
   if (typeof payload !== 'object' || payload === null) return undefined
 
@@ -51,9 +48,7 @@ export function getPayloadConfigFromPayload(
   return configLabelKey in config ? config[configLabelKey] : config[key as keyof typeof config]
 }
 
-type ChartContextValue = {
-  config: ChartConfig
-}
+type ChartContextValue = { config: ChartConfig }
 
 const chartContextKey = Symbol('chart-context')
 

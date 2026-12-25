@@ -8,14 +8,12 @@ const authMiddleware: Middleware = {
     // via cookie auth.
     // To achieve this, some headers need to be forwarded to and from the API.
     request.headers.set('bff_api_key', BFF_API_KEY)
-  },
+  }
 }
 
 /**
  * This API client should only be used on the server side, for example in remote functions.
  */
-export const client = createClient<paths>({
-  baseUrl: BACKEND_API_URL,
-})
+export const client = createClient<paths>({ baseUrl: BACKEND_API_URL })
 
 client.use(authMiddleware)

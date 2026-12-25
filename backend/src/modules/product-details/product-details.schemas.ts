@@ -12,11 +12,11 @@ export const createProductDetailsBodySchema = createInsertSchema(productDetailsT
   .extend({
     // Override with more specific validation
     image: z.string().nullable().default(null),
-    vatPercentage: z.int().min(1).max(100),
+    vatPercentage: z.int().min(1).max(100)
   })
 export type CreateProductDetailsBody = z.infer<typeof createProductDetailsBodySchema>
 
 export const updateProductDetailsBodySchema = createUpdateSchema(productDetailsTable).omit({
-  id: true,
+  id: true
 })
 export type UpdateProductDetailsBody = z.infer<typeof updateProductDetailsBodySchema>

@@ -98,7 +98,7 @@
     { date: new Date('2024-06-27'), desktop: 448, mobile: 490 },
     { date: new Date('2024-06-28'), desktop: 149, mobile: 200 },
     { date: new Date('2024-06-29'), desktop: 103, mobile: 160 },
-    { date: new Date('2024-06-30'), desktop: 446, mobile: 400 },
+    { date: new Date('2024-06-30'), desktop: 446, mobile: 400 }
   ]
 
   let timeRange = $state('90d')
@@ -129,12 +129,12 @@
 
       referenceDate.setDate(referenceDate.getDate() - daysToSubtract)
       return item.date >= referenceDate
-    }),
+    })
   )
 
   const chartConfig = {
     desktop: { label: 'Desktop', color: 'var(--primary)' },
-    mobile: { label: 'Mobile', color: 'var(--primary)' },
+    mobile: { label: 'Mobile', color: 'var(--primary)' }
   } satisfies Chart.ChartConfig
 </script>
 
@@ -182,16 +182,8 @@
         x="date"
         xScale={scaleUtc()}
         series={[
-          {
-            key: 'mobile',
-            label: 'Mobile',
-            color: chartConfig.mobile.color,
-          },
-          {
-            key: 'desktop',
-            label: 'Desktop',
-            color: chartConfig.desktop.color,
-          },
+          { key: 'mobile', label: 'Mobile', color: chartConfig.mobile.color },
+          { key: 'desktop', label: 'Desktop', color: chartConfig.desktop.color }
         ]}
         seriesLayout="stack"
         props={{
@@ -199,19 +191,16 @@
             curve: curveNatural,
             'fill-opacity': 0.4,
             line: { class: 'stroke-1' },
-            motion: 'tween',
+            motion: 'tween'
           },
           xAxis: {
             ticks: timeRange === '7d' ? 7 : undefined,
             format: (v) => {
-              return v.toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-              })
-            },
+              return v.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+            }
           },
 
-          yAxis: { format: () => '' },
+          yAxis: { format: () => '' }
         }}
       >
         {#snippet marks({ series, getAreaProps })}
@@ -235,10 +224,7 @@
         {#snippet tooltip()}
           <Chart.Tooltip
             labelFormatter={(v: Date) => {
-              return v.toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-              })
+              return v.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
             }}
             indicator="line"
           />

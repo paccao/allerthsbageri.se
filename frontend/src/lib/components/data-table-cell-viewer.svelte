@@ -19,18 +19,12 @@
     { date: new Date('2024-03-01'), desktop: 237, mobile: 120 },
     { date: new Date('2024-04-01'), desktop: 73, mobile: 190 },
     { date: new Date('2024-05-01'), desktop: 209, mobile: 130 },
-    { date: new Date('2024-06-01'), desktop: 214, mobile: 140 },
+    { date: new Date('2024-06-01'), desktop: 214, mobile: 140 }
   ]
 
   const chartConfig = {
-    desktop: {
-      label: 'Desktop',
-      color: 'var(--primary)',
-    },
-    mobile: {
-      label: 'Mobile',
-      color: 'var(--primary)',
-    },
+    desktop: { label: 'Desktop', color: 'var(--primary)' },
+    mobile: { label: 'Mobile', color: 'var(--primary)' }
   } satisfies Chart.ChartConfig
 
   const isMobile = new IsMobile()
@@ -64,16 +58,8 @@
             xScale={scaleUtc()}
             yDomain={[0, 600]}
             series={[
-              {
-                key: 'mobile',
-                label: 'Mobile',
-                color: chartConfig.mobile.color,
-              },
-              {
-                key: 'desktop',
-                label: 'Desktop',
-                color: chartConfig.desktop.color,
-              },
+              { key: 'mobile', label: 'Mobile', color: chartConfig.mobile.color },
+              { key: 'desktop', label: 'Desktop', color: chartConfig.desktop.color }
             ]}
             seriesLayout="stack"
             props={{
@@ -81,20 +67,16 @@
                 curve: curveNatural,
                 'fill-opacity': 0.4,
                 line: { class: 'stroke-1' },
-                motion: 'tween',
+                motion: 'tween'
               },
-              xAxis: {
-                format: (v) => v.toLocaleDateString('en-US', { month: 'short' }),
-              },
-              yAxis: { ticks: [0, 300, 600] },
+              xAxis: { format: (v) => v.toLocaleDateString('en-US', { month: 'short' }) },
+              yAxis: { ticks: [0, 300, 600] }
             }}
           >
             {#snippet tooltip()}
               <Chart.Tooltip
                 labelFormatter={(v: Date) => {
-                  return v.toLocaleDateString('en-US', {
-                    month: 'long',
-                  })
+                  return v.toLocaleDateString('en-US', { month: 'long' })
                 }}
                 indicator="dot"
               />

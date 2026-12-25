@@ -25,7 +25,7 @@ class FailedTestsReporter extends Transform {
   _transform(
     event: { type: string; data: unknown },
     encoding: BufferEncoding,
-    callback: Stream.TransformCallback,
+    callback: Stream.TransformCallback
   ) {
     switch (event.type) {
       case 'test:stderr':

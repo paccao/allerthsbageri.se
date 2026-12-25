@@ -8,7 +8,7 @@ export const userTable = sqliteTable('user', {
   id: int().primaryKey({ autoIncrement: true }),
   name: text({ length: 200 }).notNull(),
   username: text({ length: 30 }).notNull().unique(),
-  password: text({ length: 100 }).notNull(),
+  password: text({ length: 100 }).notNull()
 })
 
 export type User = InferSelectModel<typeof userTable>
@@ -16,7 +16,7 @@ export type User = InferSelectModel<typeof userTable>
 export const customerTable = sqliteTable('customer', {
   id: int().primaryKey({ autoIncrement: true }),
   name: text({ length: 200 }).notNull(),
-  phone: text({ length: 50 }).notNull().unique(),
+  phone: text({ length: 50 }).notNull().unique()
 })
 
 export type Customer = InferSelectModel<typeof customerTable>
@@ -28,7 +28,7 @@ export const pickupOccasionTable = sqliteTable('pickup_occasion', {
   orderStart: dateField().notNull(),
   orderEnd: dateField().notNull(),
   pickupStart: dateField().notNull(),
-  pickupEnd: dateField().notNull(),
+  pickupEnd: dateField().notNull()
 })
 
 export const productDetailsTable = sqliteTable('product_details', {
@@ -40,7 +40,7 @@ export const productDetailsTable = sqliteTable('product_details', {
   // This would allow us to update the VAT values easily when they change.
   // We could also preseve old VAT values (for historical stats) by adding new rows for updated VAT rates.
   // If we do this, we could have columns on the VAT table with `validFrom` (date) and `validTo` (date) to disallow using old VAT rates after a certain time.
-  vatPercentage: int().notNull(),
+  vatPercentage: int().notNull()
 })
 
 export const productTable = sqliteTable('product', {
@@ -57,7 +57,7 @@ export const productTable = sqliteTable('product', {
     .references(() => pickupOccasionTable.id),
   productDetailsId: int()
     .notNull()
-    .references(() => productDetailsTable.id),
+    .references(() => productDetailsTable.id)
 })
 
 export const orderStatusTable = sqliteTable('order_status', {
@@ -68,7 +68,7 @@ export const orderStatusTable = sqliteTable('order_status', {
    * There should only be one.
    */
   isDefault: int({ mode: 'boolean' }).default(false).notNull(),
-  color: text({ length: 50 }),
+  color: text({ length: 50 })
 })
 
 // IDEA: customer_orders could be used for both products and activities.
@@ -94,7 +94,7 @@ export const orderTable = sqliteTable('order_table', {
     .references(() => pickupOccasionTable.id),
   statusId: int()
     .notNull()
-    .references(() => orderStatusTable.id),
+    .references(() => orderStatusTable.id)
 })
 
 export const orderItemTable = sqliteTable('order_item', {
@@ -106,7 +106,7 @@ export const orderItemTable = sqliteTable('order_item', {
     .references(() => productTable.id),
   orderId: text()
     .notNull()
-    .references(() => orderTable.id, { onDelete: 'cascade' }),
+    .references(() => orderTable.id, { onDelete: 'cascade' })
 })
 
 export const sessionTable = sqliteTable('session', {
@@ -114,7 +114,7 @@ export const sessionTable = sqliteTable('session', {
   userId: int()
     .notNull()
     .references(() => userTable.id, { onDelete: 'cascade' }),
-  expiresAt: int({ mode: 'timestamp' }).notNull(),
+  expiresAt: int({ mode: 'timestamp' }).notNull()
 })
 
 export type Session = InferSelectModel<typeof sessionTable>

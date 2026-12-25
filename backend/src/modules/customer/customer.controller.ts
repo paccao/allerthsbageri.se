@@ -7,15 +7,12 @@ import type { DependencyContainer } from '#src/di-container.ts'
 export function createCustomerController(customerService: DependencyContainer['customerService']) {
   async function createCustomerHandler(
     request: FastifyRequest<{ Body: CreateCustomerBody }>,
-    reply: FastifyReply,
+    reply: FastifyReply
   ) {
     const { name, phone } = request.body
 
     try {
-      const customer = await customerService.createCustomer({
-        name,
-        phone,
-      })
+      const customer = await customerService.createCustomer({ name, phone })
       return reply.code(201).send(customer)
     } catch (error: any) {
       request.log.error(error, error?.message)
@@ -25,7 +22,7 @@ export function createCustomerController(customerService: DependencyContainer['c
 
   async function listCustomersHandler(
     request: FastifyRequest<{ Params: IdParams }>,
-    reply: FastifyReply,
+    reply: FastifyReply
   ) {
     try {
       return await customerService.listCustomers()
@@ -37,7 +34,7 @@ export function createCustomerController(customerService: DependencyContainer['c
 
   async function getCustomerHandler(
     request: FastifyRequest<{ Params: IdParams }>,
-    reply: FastifyReply,
+    reply: FastifyReply
   ) {
     try {
       const customer = await customerService.getCustomer(request.params.id)
@@ -54,19 +51,13 @@ export function createCustomerController(customerService: DependencyContainer['c
   }
 
   async function updateCustomerHandler(
-    request: FastifyRequest<{
-      Params: IdParams
-      Body: UpdateCustomerBody
-    }>,
-    reply: FastifyReply,
+    request: FastifyRequest<{ Params: IdParams; Body: UpdateCustomerBody }>,
+    reply: FastifyReply
   ) {
     const { name, phone } = request.body
 
     try {
-      const customer = await customerService.updateCustomer(request.params.id, {
-        name,
-        phone,
-      })
+      const customer = await customerService.updateCustomer(request.params.id, { name, phone })
 
       if (!customer) {
         return reply.code(404).send({ message: 'Customer does not exist' })
@@ -80,10 +71,8 @@ export function createCustomerController(customerService: DependencyContainer['c
   }
 
   async function deleteCustomerHandler(
-    request: FastifyRequest<{
-      Params: IdParams
-    }>,
-    reply: FastifyReply,
+    request: FastifyRequest<{ Params: IdParams }>,
+    reply: FastifyReply
   ) {
     try {
       await customerService.deleteCustomer(request.params.id)
@@ -99,6 +88,6 @@ export function createCustomerController(customerService: DependencyContainer['c
     listCustomersHandler,
     getCustomerHandler,
     updateCustomerHandler,
-    deleteCustomerHandler,
+    deleteCustomerHandler
   }
 }

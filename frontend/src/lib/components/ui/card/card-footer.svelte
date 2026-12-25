@@ -2,9 +2,7 @@
   import { cn, type WithElementRef } from '#lib/utils.js'
   import type { HTMLAttributes } from 'svelte/elements'
 
-  type Props = WithElementRef<HTMLAttributes<HTMLDivElement>> & {
-    as?: 'div' | 'output'
-  }
+  type Props = WithElementRef<HTMLAttributes<HTMLDivElement>> & { as?: 'div' | 'output' }
 
   let {
     ref = $bindable(null),

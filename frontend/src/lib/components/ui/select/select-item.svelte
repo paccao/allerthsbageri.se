@@ -18,7 +18,7 @@
   data-slot="select-item"
   class={cn(
     "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_[class*='i-']]:pointer-events-none [&_[class*='i-']]:shrink-0 [&_[class*='i-']:not([class*='size-'])]:size-4 [&_[class*='i-']:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-    className,
+    className
   )}
   {...restProps}
 >

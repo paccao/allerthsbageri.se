@@ -7,18 +7,11 @@
       variant: {
         default: 'bg-transparent',
         outline:
-          'border-input hover:bg-accent hover:text-accent-foreground border bg-transparent shadow-xs',
+          'border-input hover:bg-accent hover:text-accent-foreground border bg-transparent shadow-xs'
       },
-      size: {
-        default: 'h-9 min-w-9 px-2',
-        sm: 'h-8 min-w-8 px-1.5',
-        lg: 'h-10 min-w-10 px-2.5',
-      },
+      size: { default: 'h-9 min-w-9 px-2', sm: 'h-8 min-w-8 px-1.5', lg: 'h-10 min-w-10 px-2.5' }
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
+    defaultVariants: { variant: 'default', size: 'default' }
   })
 
   export type ToggleVariant = VariantProps<typeof toggleVariants>['variant']
@@ -37,10 +30,7 @@
     size = 'default',
     variant = 'default',
     ...restProps
-  }: TogglePrimitive.RootProps & {
-    variant?: ToggleVariant
-    size?: ToggleSize
-  } = $props()
+  }: TogglePrimitive.RootProps & { variant?: ToggleVariant; size?: ToggleSize } = $props()
 </script>
 
 <TogglePrimitive.Root

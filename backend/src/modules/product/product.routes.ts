@@ -6,7 +6,7 @@ import {
   listProductsSchema,
   updateProductBodySchema,
   type CreateProductBody,
-  type UpdateProductBody,
+  type UpdateProductBody
 } from './product.schemas.ts'
 import { getTags } from '#config/openapi.ts'
 import { getErrorResponseSchemas, idParamsSchema, type IdParams } from '#utils/common.schemas.ts'
@@ -19,15 +19,9 @@ export async function productRoutes(app: FastifyInstance) {
   app.get(
     '/',
     {
-      schema: {
-        response: {
-          200: listProductsSchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+      schema: { response: { 200: listProductsSchema, ...getErrorResponseSchemas(401, 500) }, tags }
     },
-    productController.listProductsHandler,
+    productController.listProductsHandler
   )
 
   app.post<{ Body: CreateProductBody }>(
@@ -35,14 +29,11 @@ export async function productRoutes(app: FastifyInstance) {
     {
       schema: {
         body: createProductBodySchema,
-        response: {
-          201: getProductSchema,
-          ...getErrorResponseSchemas(400, 401, 500),
-        },
-        tags,
-      },
+        response: { 201: getProductSchema, ...getErrorResponseSchemas(400, 401, 500) },
+        tags
+      }
     },
-    productController.createProductHandler,
+    productController.createProductHandler
   )
 
   app.get<{ Params: IdParams }>(
@@ -50,14 +41,11 @@ export async function productRoutes(app: FastifyInstance) {
     {
       schema: {
         params: idParamsSchema,
-        response: {
-          200: getProductSchema,
-          ...getErrorResponseSchemas(401, 404, 500),
-        },
-        tags,
-      },
+        response: { 200: getProductSchema, ...getErrorResponseSchemas(401, 404, 500) },
+        tags
+      }
     },
-    productController.getProductByIdHandler,
+    productController.getProductByIdHandler
   )
 
   app.patch<{ Body: UpdateProductBody; Params: IdParams }>(
@@ -66,13 +54,10 @@ export async function productRoutes(app: FastifyInstance) {
       schema: {
         body: updateProductBodySchema,
         params: idParamsSchema,
-        response: {
-          200: getProductSchema,
-          ...getErrorResponseSchemas(400, 401, 404, 500),
-        },
-        tags,
-      },
+        response: { 200: getProductSchema, ...getErrorResponseSchemas(400, 401, 404, 500) },
+        tags
+      }
     },
-    productController.updateProductHandler,
+    productController.updateProductHandler
   )
 }

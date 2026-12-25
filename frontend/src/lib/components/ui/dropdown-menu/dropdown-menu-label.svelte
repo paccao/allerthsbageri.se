@@ -8,9 +8,7 @@
     inset,
     children,
     ...restProps
-  }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
-    inset?: boolean
-  } = $props()
+  }: WithElementRef<HTMLAttributes<HTMLDivElement>> & { inset?: boolean } = $props()
 </script>
 
 <div

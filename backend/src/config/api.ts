@@ -5,45 +5,31 @@ import env, { DEV, TEST } from './env.ts'
 
 const baseLoggerOptions: LoggerOptions = {
   // TODO: Redact all sensitive data
-  redact: ['DATABASE_URL', 'SESSION_SECRET', 'req.headers.cookie'],
+  redact: ['DATABASE_URL', 'SESSION_SECRET', 'req.headers.cookie']
 }
 
 const getLoggerOptions = (): LoggerOptions => {
   const transport = { target: 'pino-pretty' }
 
   if (DEV && process.stdout.isTTY) {
-    return {
-      level: 'trace',
-      ...transport,
-      ...baseLoggerOptions,
-    }
+    return { level: 'trace', ...transport, ...baseLoggerOptions }
   } else if (TEST) {
-    return {
-      level: 'info',
-      ...transport,
-      ...baseLoggerOptions,
-    }
+    return { level: 'info', ...transport, ...baseLoggerOptions }
   }
 
   // production
-  return {
-    level: 'info',
-    ...baseLoggerOptions,
-  }
+  return { level: 'info', ...baseLoggerOptions }
 }
 
 const apiConfig = {
   port: env.PORT,
   host: env.HOST,
-  env: {
-    DEV,
-    TEST,
-  },
+  env: { DEV, TEST },
   allowedOrigins: DEV
     ? [
         'http://localhost:3000', // API server
         'http://localhost:5173', // SvelteKit Dev
-        'http://localhost:4173', // SvelteKit Preview
+        'http://localhost:4173' // SvelteKit Preview
       ]
     : ['https://allerthsbageri.se'],
   logger: getLoggerOptions(),
@@ -58,8 +44,8 @@ const apiConfig = {
     memoryCost: 19456,
     timeCost: 3,
     outputLen: 32,
-    parallelism: 1,
-  } as Options,
+    parallelism: 1
+  } as Options
 }
 
 export default apiConfig

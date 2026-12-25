@@ -6,14 +6,14 @@ import {
   getCustomerSchema,
   listCustomersSchema,
   type UpdateCustomerBody,
-  updateCustomerBodySchema,
+  updateCustomerBodySchema
 } from './customer.schemas.ts'
 import { getTags } from '#config/openapi.ts'
 import {
   emptyBodySchema,
   getErrorResponseSchemas,
   idParamsSchema,
-  type IdParams,
+  type IdParams
 } from '#utils/common.schemas.ts'
 
 const tags = getTags('customers')
@@ -28,28 +28,19 @@ export async function customerRoutes(app: FastifyInstance) {
     {
       schema: {
         body: createCustomerBodySchema,
-        response: {
-          201: getCustomerSchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+        response: { 201: getCustomerSchema, ...getErrorResponseSchemas(401, 500) },
+        tags
+      }
     },
-    customerController.createCustomerHandler,
+    customerController.createCustomerHandler
   )
 
   app.get(
     '/',
     {
-      schema: {
-        response: {
-          200: listCustomersSchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+      schema: { response: { 200: listCustomersSchema, ...getErrorResponseSchemas(401, 500) }, tags }
     },
-    customerController.listCustomersHandler,
+    customerController.listCustomersHandler
   )
 
   app.get<{ Params: IdParams }>(
@@ -57,14 +48,11 @@ export async function customerRoutes(app: FastifyInstance) {
     {
       schema: {
         params: idParamsSchema,
-        response: {
-          200: getCustomerSchema,
-          ...getErrorResponseSchemas(401, 404, 500),
-        },
-        tags,
-      },
+        response: { 200: getCustomerSchema, ...getErrorResponseSchemas(401, 404, 500) },
+        tags
+      }
     },
-    customerController.getCustomerHandler,
+    customerController.getCustomerHandler
   )
 
   app.patch<{ Body: UpdateCustomerBody; Params: IdParams }>(
@@ -73,14 +61,11 @@ export async function customerRoutes(app: FastifyInstance) {
       schema: {
         body: updateCustomerBodySchema,
         params: idParamsSchema,
-        response: {
-          200: getCustomerSchema,
-          ...getErrorResponseSchemas(401, 404, 500),
-        },
-        tags,
-      },
+        response: { 200: getCustomerSchema, ...getErrorResponseSchemas(401, 404, 500) },
+        tags
+      }
     },
-    customerController.updateCustomerHandler,
+    customerController.updateCustomerHandler
   )
 
   app.delete<{ Params: IdParams }>(
@@ -88,13 +73,10 @@ export async function customerRoutes(app: FastifyInstance) {
     {
       schema: {
         params: idParamsSchema,
-        response: {
-          204: emptyBodySchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+        response: { 204: emptyBodySchema, ...getErrorResponseSchemas(401, 500) },
+        tags
+      }
     },
-    customerController.deleteCustomerHandler,
+    customerController.deleteCustomerHandler
   )
 }

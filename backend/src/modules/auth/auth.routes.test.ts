@@ -10,28 +10,12 @@ function getSessionCookie(response: Awaited<ReturnType<typeof app.inject>>) {
 }
 
 suite('auth routes', () => {
-  const admin1 = {
-    username: 'admin1',
-    name: 'Admin1',
-    password: '123456',
-  }
-  const admin2 = {
-    username: 'admin2',
-    name: 'Admin2',
-    password: '123456',
-  }
-  const admin3 = {
-    username: 'admin3',
-    name: 'Admin3',
-    password: '123456',
-  }
+  const admin1 = { username: 'admin1', name: 'Admin1', password: '123456' }
+  const admin2 = { username: 'admin2', name: 'Admin2', password: '123456' }
+  const admin3 = { username: 'admin3', name: 'Admin3', password: '123456' }
 
   test('should be possible to sign up', async (t: TestContext) => {
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/auth/sign-up',
-      body: admin1,
-    })
+    const response = await app.inject({ method: 'POST', url: '/api/auth/sign-up', body: admin1 })
 
     const sessionCookie = getSessionCookie(response)
 
@@ -39,19 +23,12 @@ suite('auth routes', () => {
   })
 
   test('should be possible to sign in', async (t: TestContext) => {
-    await app.inject({
-      method: 'POST',
-      url: '/api/auth/sign-up',
-      body: admin2,
-    })
+    await app.inject({ method: 'POST', url: '/api/auth/sign-up', body: admin2 })
 
     const signInResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-in',
-      body: {
-        username: admin2.username,
-        password: admin2.password,
-      },
+      body: { username: admin2.username, password: admin2.password }
     })
 
     const sessionCookie = getSessionCookie(signInResponse)
@@ -60,19 +37,12 @@ suite('auth routes', () => {
   })
 
   test('should be possible to sign out', async (t: TestContext) => {
-    await app.inject({
-      method: 'POST',
-      url: '/api/auth/sign-up',
-      body: admin3,
-    })
+    await app.inject({ method: 'POST', url: '/api/auth/sign-up', body: admin3 })
 
     const signInResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-in',
-      body: {
-        username: admin3.username,
-        password: admin3.password,
-      },
+      body: { username: admin3.username, password: admin3.password }
     })
 
     const sessionCookie = getSessionCookie(signInResponse)
@@ -84,9 +54,7 @@ suite('auth routes', () => {
     const signOutResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-out',
-      headers: {
-        cookie: signInResponse.headers['set-cookie'],
-      },
+      headers: { cookie: signInResponse.headers['set-cookie'] }
     })
 
     const signOutSessionCookie = getSessionCookie(signOutResponse)

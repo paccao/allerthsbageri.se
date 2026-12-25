@@ -6,9 +6,9 @@
   let {
     items,
     ...restProps
-  }: {
-    items: { title: string; url: string; icon: string }[]
-  } & WithoutChildren<ComponentProps<typeof Sidebar.Group>> = $props()
+  }: { items: { title: string; url: string; icon: string }[] } & WithoutChildren<
+    ComponentProps<typeof Sidebar.Group>
+  > = $props()
 </script>
 
 <Sidebar.Group {...restProps}>

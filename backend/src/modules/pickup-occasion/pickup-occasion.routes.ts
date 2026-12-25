@@ -6,7 +6,7 @@ import {
   getPickupOccasionSchema,
   listPickupOccasionsSchema,
   type UpdatePickupOccasionBody,
-  updatePickupOccasionBodySchema,
+  updatePickupOccasionBodySchema
 } from './pickup-occasion.schemas.ts'
 import { getTags } from '#config/openapi.ts'
 import { getErrorResponseSchemas, idParamsSchema, type IdParams } from '#utils/common.schemas.ts'
@@ -19,14 +19,11 @@ export async function pickupOccasionRoutes(app: FastifyInstance) {
     '/',
     {
       schema: {
-        response: {
-          200: listPickupOccasionsSchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+        response: { 200: listPickupOccasionsSchema, ...getErrorResponseSchemas(401, 500) },
+        tags
+      }
     },
-    pickupOccasionController.listPickupOccasionsHandler,
+    pickupOccasionController.listPickupOccasionsHandler
   )
 
   app.post<{ Body: CreatePickupOccasionBody }>(
@@ -34,14 +31,11 @@ export async function pickupOccasionRoutes(app: FastifyInstance) {
     {
       schema: {
         body: createPickupOccasionBodySchema,
-        response: {
-          201: getPickupOccasionSchema,
-          ...getErrorResponseSchemas(401, 500),
-        },
-        tags,
-      },
+        response: { 201: getPickupOccasionSchema, ...getErrorResponseSchemas(401, 500) },
+        tags
+      }
     },
-    pickupOccasionController.createPickupOccasionHandler,
+    pickupOccasionController.createPickupOccasionHandler
   )
 
   app.patch<{ Body: UpdatePickupOccasionBody; Params: IdParams }>(
@@ -50,13 +44,10 @@ export async function pickupOccasionRoutes(app: FastifyInstance) {
       schema: {
         body: updatePickupOccasionBodySchema,
         params: idParamsSchema,
-        response: {
-          200: getPickupOccasionSchema,
-          ...getErrorResponseSchemas(401, 404, 500),
-        },
-        tags,
-      },
+        response: { 200: getPickupOccasionSchema, ...getErrorResponseSchemas(401, 404, 500) },
+        tags
+      }
     },
-    pickupOccasionController.updatePickupHandler,
+    pickupOccasionController.updatePickupHandler
   )
 }

@@ -6,7 +6,7 @@ import {
   userTable as userTable,
   sessionTable as sessionTable,
   type User,
-  type Session,
+  type Session
 } from '#db/schema.ts'
 import apiConfig from '#config/api.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
@@ -32,11 +32,7 @@ export class SessionService {
 
   async createSession(token: string, userId: number): Promise<Session> {
     const sessionId = await getSHA256Hash(token)
-    const session: Session = {
-      id: sessionId,
-      userId,
-      expiresAt: new Date(Date.now() + 30 * DAY),
-    }
+    const session: Session = { id: sessionId, userId, expiresAt: new Date(Date.now() + 30 * DAY) }
     await this.#db.insert(sessionTable).values(session)
     return session
   }
@@ -52,12 +48,8 @@ export class SessionService {
 
     const result = await this.#db
       .select({
-        user: {
-          id: userTable.id,
-          name: userTable.name,
-          username: userTable.username,
-        },
-        session: sessionTable,
+        user: { id: userTable.id, name: userTable.name, username: userTable.username },
+        session: sessionTable
       })
       .from(sessionTable)
       .innerJoin(userTable, eq(sessionTable.userId, userTable.id))

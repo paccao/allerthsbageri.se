@@ -3,7 +3,7 @@ import fp from 'fastify-plugin'
 import {
   serializerCompiler,
   validatorCompiler,
-  type ZodTypeProvider,
+  type ZodTypeProvider
 } from 'fastify-type-provider-zod'
 
 import apiConfig from './config/api.ts'
@@ -24,9 +24,7 @@ declare module 'fastify' {
 }
 
 async function startApp(diContainer: DependencyContainer) {
-  const app = Fastify({
-    loggerInstance: diContainer.log,
-  }).withTypeProvider<ZodTypeProvider>()
+  const app = Fastify({ loggerInstance: diContainer.log }).withTypeProvider<ZodTypeProvider>()
 
   // Make global dependencies available on the app instance
   app.decorate('diContainer', diContainer)

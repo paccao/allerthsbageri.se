@@ -16,7 +16,7 @@ export function err<E = Error>(error: E): Result<never, E> {
  * the successful return value or any thrown errors
  */
 export async function tryFail<T, E = Error>(
-  fn: (() => Promise<T>) | (() => T),
+  fn: (() => Promise<T>) | (() => T)
 ): Promise<Result<T, E>> {
   try {
     const value = await fn()

@@ -28,11 +28,7 @@ function formatSQLWithSnakeCaseColumnNames(rawSQL: string) {
  * @returns DB instance which should be passed to the dependency container to oveerride the default DB during tests.
  */
 export async function createInMemoryTestDB() {
-  const db = drizzle({
-    connection: { source: ':memory:' },
-    casing: 'snake_case',
-    schema,
-  })
+  const db = drizzle({ connection: { source: ':memory:' }, casing: 'snake_case', schema })
 
   let originalWrite = process.stdout.write.bind(process.stdout)
 

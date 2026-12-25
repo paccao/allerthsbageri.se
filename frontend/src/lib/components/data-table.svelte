@@ -1,10 +1,6 @@
 <script lang="ts" module>
   export const columns: ColumnDef<Schema>[] = [
-    {
-      id: 'drag',
-      header: () => null,
-      cell: () => renderSnippet(DragHandle),
-    },
+    { id: 'drag', header: () => null, cell: () => renderSnippet(DragHandle) },
     {
       id: 'select',
       header: ({ table }) =>
@@ -12,62 +8,55 @@
           checked: table.getIsAllPageRowsSelected(),
           indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
           onCheckedChange: (value) => table.toggleAllPageRowsSelected(!!value),
-          'aria-label': 'Select all',
+          'aria-label': 'Select all'
         }),
       cell: ({ row }) =>
         renderComponent(DataTableCheckbox, {
           checked: row.getIsSelected(),
           onCheckedChange: (value) => row.toggleSelected(!!value),
-          'aria-label': 'Select row',
+          'aria-label': 'Select row'
         }),
       enableSorting: false,
-      enableHiding: false,
+      enableHiding: false
     },
     {
       accessorKey: 'header',
       header: 'Header',
       cell: ({ row }) => renderComponent(DataTableCellViewer, { item: row.original }),
-      enableHiding: false,
+      enableHiding: false
     },
     {
       accessorKey: 'type',
       header: 'Section Type',
-      cell: ({ row }) => renderSnippet(DataTableType, { row }),
+      cell: ({ row }) => renderSnippet(DataTableType, { row })
     },
     {
       accessorKey: 'status',
       header: 'Status',
-      cell: ({ row }) => renderSnippet(DataTableStatus, { row }),
+      cell: ({ row }) => renderSnippet(DataTableStatus, { row })
     },
     {
       accessorKey: 'target',
       header: () =>
         renderSnippet(
-          createRawSnippet(() => ({
-            render: () => '<div class="w-full text-end">Target</div>',
-          })),
+          createRawSnippet(() => ({ render: () => '<div class="w-full text-end">Target</div>' }))
         ),
-      cell: ({ row }) => renderSnippet(DataTableTarget, { row }),
+      cell: ({ row }) => renderSnippet(DataTableTarget, { row })
     },
     {
       accessorKey: 'limit',
       header: () =>
         renderSnippet(
-          createRawSnippet(() => ({
-            render: () => '<div class="w-full text-end">Limit</div>',
-          })),
+          createRawSnippet(() => ({ render: () => '<div class="w-full text-end">Limit</div>' }))
         ),
-      cell: ({ row }) => renderSnippet(DataTableLimit, { row }),
+      cell: ({ row }) => renderSnippet(DataTableLimit, { row })
     },
     {
       accessorKey: 'reviewer',
       header: 'Reviewer',
-      cell: ({ row }) => renderComponent(DataTableReviewer, { row }),
+      cell: ({ row }) => renderComponent(DataTableReviewer, { row })
     },
-    {
-      id: 'actions',
-      cell: () => renderSnippet(DataTableActions),
-    },
+    { id: 'actions', cell: () => renderSnippet(DataTableActions) }
   ]
 </script>
 
@@ -85,7 +74,7 @@
     type Row,
     type RowSelectionState,
     type SortingState,
-    type VisibilityState,
+    type VisibilityState
   } from '@tanstack/table-core'
   import type { Schema } from './schemas.js'
   import type { Attachment } from 'svelte/attachments'
@@ -136,7 +125,7 @@
       },
       get columnFilters() {
         return columnFilters
-      },
+      }
     },
     getRowId: (row) => row.id.toString(),
     enableRowSelection: true,
@@ -180,30 +169,14 @@
       } else {
         rowSelection = updater
       }
-    },
+    }
   })
 
   let views = [
-    {
-      id: 'outline',
-      label: 'Outline',
-      badge: 0,
-    },
-    {
-      id: 'past-performance',
-      label: 'Past Performance',
-      badge: 3,
-    },
-    {
-      id: 'key-personnel',
-      label: 'Key Personnel',
-      badge: 2,
-    },
-    {
-      id: 'focus-documents',
-      label: 'Focus Documents',
-      badge: 0,
-    },
+    { id: 'outline', label: 'Outline', badge: 0 },
+    { id: 'past-performance', label: 'Past Performance', badge: 3 },
+    { id: 'key-personnel', label: 'Key Personnel', badge: 2 },
+    { id: 'focus-documents', label: 'Focus Documents', badge: 0 }
   ]
 
   let view = $state('outline')
@@ -252,7 +225,7 @@
             table
               .getAllColumns()
               .filter(
-                (col) => typeof col.accessorFn !== 'undefined' && col.getCanHide(),
+                (col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()
               ) as column (column.id)
           }
             <DropdownMenu.CheckboxItem
@@ -276,7 +249,7 @@
       <DragDropProvider
         modifiers={[
           // @ts-expect-error @dnd-kit/abstract types are botched atm
-          RestrictToVerticalAxis,
+          RestrictToVerticalAxis
         ]}
         onDragEnd={(e) => (data = move(data, e))}
       >
@@ -405,7 +378,7 @@
       toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
         loading: `Saving ${row.original.header}`,
         success: 'Done',
-        error: 'Error',
+        error: 'Error'
       })
     }}
   >
@@ -425,7 +398,7 @@
       toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
         loading: `Saving ${row.original.header}`,
         success: 'Done',
-        error: 'Error',
+        error: 'Error'
       })
     }}
   >
@@ -478,10 +451,7 @@
 {/snippet}
 
 {#snippet DraggableRow({ row, index }: { row: Row<Schema>; index: number })}
-  {@const { ref, isDragging, handleRef } = useSortable({
-    id: row.original.id,
-    index: () => index,
-  })}
+  {@const { ref, isDragging, handleRef } = useSortable({ id: row.original.id, index: () => index })}
 
   <Table.Row
     data-state={row.getIsSelected() && 'selected'}

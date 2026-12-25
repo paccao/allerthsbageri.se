@@ -6,11 +6,11 @@ export const orderStatusSchema = z.object({
     [z.literal('Skapad'), z.literal('Bekräftad'), z.literal('Upphämtad'), z.literal('Avbokad')],
     {
       error:
-        'The property status must be capitalized and one of the literals: Skapad, Bekräftad, Upphämtad, Avbokad',
-    },
+        'The property status must be capitalized and one of the literals: Skapad, Bekräftad, Upphämtad, Avbokad'
+    }
   ),
   isDefault: z.boolean().default(false).nonoptional(),
-  color: z.string().max(50).optional().nullable(),
+  color: z.string().max(50).optional().nullable()
 })
 export type OrderStatusSchema = z.infer<typeof orderStatusSchema>
 

@@ -53,7 +53,7 @@
     'se',
     'ch',
     'ua',
-    'gb',
+    'gb'
   ]
 
   interface Props extends HTMLInputAttributes {
@@ -91,15 +91,12 @@
           if (v !== defaultValue) {
             ready = true
             // Remove this proxy and use the original getter and setter
-            Object.defineProperty(element, 'value', {
-              get,
-              set,
-            })
+            Object.defineProperty(element, 'value', { get, set })
           }
 
           return set?.apply(this, arguments as any)
         },
-        configurable: true,
+        configurable: true
       })
     }
 
@@ -110,7 +107,7 @@
       strictMode: true,
       placeholderNumberPolicy: 'AGGRESSIVE',
       countryOrder: ['se', 'no', 'dk', 'fi', 'de', ...EUROPEAN_COUNTRIES],
-      loadUtils: () => import('intl-tel-input/utils'),
+      loadUtils: () => import('intl-tel-input/utils')
     })
 
     ready = true
@@ -127,7 +124,7 @@
       () => {
         showError = true
       },
-      { once: true },
+      { once: true }
     )
   })
 
@@ -145,7 +142,7 @@
     TOO_SHORT: 'För kort',
     TOO_LONG: 'För långt',
     IS_POSSIBLE_LOCAL_ONLY: 'Felaktigt telefonnummer',
-    INVALID_LENGTH: 'Felaktig längd',
+    INVALID_LENGTH: 'Felaktig längd'
   }
 
   onDestroy(() => {

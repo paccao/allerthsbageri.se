@@ -16,19 +16,16 @@
       (orderItems, [productId, count]) => {
         const id = Number(productId)
         if (ctx.order.items[id]) {
-          orderItems.push({
-            ...ctx.pickupOccasion!.products.find((p) => p.id === id)!,
-            count,
-          })
+          orderItems.push({ ...ctx.pickupOccasion!.products.find((p) => p.id === id)!, count })
         }
         return orderItems
       },
-      [],
-    ),
+      []
+    )
   )
 
   const totalPrice = $derived(
-    orderItems.reduce((total, { price, count }) => total + price * count, 0),
+    orderItems.reduce((total, { price, count }) => total + price * count, 0)
   )
 
   const totalCount = $derived(orderItems.reduce((total, { count }) => total + count, 0))
@@ -38,7 +35,7 @@
     month: 'short',
     weekday: 'short',
     hour: '2-digit',
-    minute: '2-digit',
+    minute: '2-digit'
   })
 
   const pickup = $derived.by(() => {

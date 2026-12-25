@@ -10,32 +10,15 @@ import env from '#config/env.ts'
  */
 
 export const defaultBFFaccount: (typeof schema.userTable.$inferInsert)[] = [
-  {
-    name: 'bff_admin',
-    username: env.BFF_ADMIN_USERNAME,
-    password: env.BFF_ADMIN_USERNAME,
-  },
+  { name: 'bff_admin', username: env.BFF_ADMIN_USERNAME, password: env.BFF_ADMIN_USERNAME }
 ]
 
 // Only 1 isDefault should be set to true
 export const defaultOrderStatuses: (typeof schema.orderStatusTable.$inferInsert)[] = [
-  {
-    status: 'Skapad',
-    isDefault: true,
-    color: 'yellow',
-  },
-  {
-    status: 'Bekräftad',
-    color: 'blue',
-  },
-  {
-    status: 'Upphämtad',
-    color: 'green',
-  },
-  {
-    status: 'Avbokad',
-    color: 'red',
-  },
+  { status: 'Skapad', isDefault: true, color: 'yellow' },
+  { status: 'Bekräftad', color: 'blue' },
+  { status: 'Upphämtad', color: 'green' },
+  { status: 'Avbokad', color: 'red' }
 ]
 
 export function createSeedingUtils(db: ReturnType<typeof drizzle<typeof schema>>) {
@@ -56,7 +39,7 @@ export function createSeedingUtils(db: ReturnType<typeof drizzle<typeof schema>>
           Key in keyof SQLiteTableWithColumns<T>['$inferInsert']
         ]: SQLiteTableWithColumns<T>['$inferInsert'][Key]
       }[K]
-    }[],
+    }[]
   ) {
     if ((await db.$count(table)) === 0) {
       await db.insert(table).values(seedingData)

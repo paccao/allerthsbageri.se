@@ -42,7 +42,7 @@ export class PickupOccasionService {
         orderStart: orderStart.toISOString(),
         orderEnd: orderEnd.toISOString(),
         pickupStart: pickupStart.toISOString(),
-        pickupEnd: pickupEnd.toISOString(),
+        pickupEnd: pickupEnd.toISOString()
       })
       .returning()
 

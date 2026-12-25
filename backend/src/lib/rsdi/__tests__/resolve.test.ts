@@ -2,7 +2,7 @@ import { DIContainer } from '../DIContainer.ts'
 import {
   DenyOverrideDependencyError,
   DependencyIsMissingError,
-  ForbiddenNameError,
+  ForbiddenNameError
 } from '../errors.ts'
 import { Bar, Foo } from './__helpers__/fakeClasses.ts'
 import { suite, test, type TestContext } from 'node:test'

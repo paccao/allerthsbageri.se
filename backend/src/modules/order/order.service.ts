@@ -32,7 +32,7 @@ export class OrderService {
 
   createOrder(
     order: typeof orderTable.$inferInsert,
-    orderItems: Pick<typeof orderItemTable.$inferInsert, 'count' | 'productId'>[],
+    orderItems: Pick<typeof orderItemTable.$inferInsert, 'count' | 'productId'>[]
   ) {
     return this.#db.transaction((tx) => {
       // To properly validate maxPerCustomer, we need to aggregate all the customer's orders for the same pickup occasion.
@@ -42,8 +42,8 @@ export class OrderService {
         .where(
           and(
             eq(orderTable.pickupOccasionId, order.pickupOccasionId),
-            eq(orderTable.customerId, order.customerId),
-          ),
+            eq(orderTable.customerId, order.customerId)
+          )
         )
         .leftJoin(orderItemTable, eq(orderTable.id, orderItemTable.orderId))
         .all()
@@ -66,14 +66,14 @@ export class OrderService {
           pickupOccasionId: productTable.pickupOccasionId,
           maxPerCustomer: productTable.maxPerCustomer,
           stock: productTable.stock,
-          price: productTable.price,
+          price: productTable.price
         })
         .from(productTable)
         .where(
           inArray(
             productTable.id,
-            orderItems.map(({ productId }) => productId),
-          ),
+            orderItems.map(({ productId }) => productId)
+          )
         )
         .all()
         .reduce(
@@ -81,7 +81,7 @@ export class OrderService {
             products[product.id] = product
             return products
           },
-          {} as Record<OrderedProduct['id'], OrderedProduct>,
+          {} as Record<OrderedProduct['id'], OrderedProduct>
         )
 
       let alreadyOrdered
@@ -97,8 +97,8 @@ export class OrderService {
           return rollbackWithError(
             tx,
             new Error('Order items should be from the selected pickup occasion', {
-              cause: { status: 400 },
-            }),
+              cause: { status: 400 }
+            })
           )
         }
 
@@ -110,8 +110,8 @@ export class OrderService {
             tx,
             new Error(
               `Unable to order because the customer total order items count (${totalCount}) exceeds maxPerCustomer (${product.maxPerCustomer}) for productId (${product.id})`,
-              { cause: { status: 400, details: { productId: product.id } } },
-            ),
+              { cause: { status: 400, details: { productId: product.id } } }
+            )
           )
         }
 
@@ -122,13 +122,8 @@ export class OrderService {
               product.stock > 0
                 ? `Unable to order ${item.count} of product because only ${product.stock} remains in stock`
                 : `Unable to order ${item.count} of product because there is not enough stock`,
-              {
-                cause: {
-                  status: 400,
-                  details: { productId: product.id, stock: product.stock },
-                },
-              },
-            ),
+              { cause: { status: 400, details: { productId: product.id, stock: product.stock } } }
+            )
           )
         }
       }
@@ -138,7 +133,7 @@ export class OrderService {
       if (!createdOrder) {
         return rollbackWithError(
           tx,
-          new Error('Failed to create order', { cause: { status: 500 } }),
+          new Error('Failed to create order', { cause: { status: 500 } })
         )
       }
 
@@ -148,8 +143,8 @@ export class OrderService {
           orderItems.map((item) => ({
             ...item,
             orderId: createdOrder.id,
-            price: products[item.productId]!.price,
-          })),
+            price: products[item.productId]!.price
+          }))
         )
         .returning()
         .all()
@@ -157,9 +152,7 @@ export class OrderService {
       if (createdOrderItems.length === 0) {
         return rollbackWithError(
           tx,
-          new Error('Failed to create order items', {
-            cause: { status: 500 },
-          }),
+          new Error('Failed to create order items', { cause: { status: 500 } })
         )
       }
 
@@ -173,9 +166,7 @@ export class OrderService {
       if (changes === 0) {
         return rollbackWithError(
           tx,
-          new Error('Failed to update products after creating order', {
-            cause: { status: 500 },
-          }),
+          new Error('Failed to update products after creating order', { cause: { status: 500 } })
         )
       }
 

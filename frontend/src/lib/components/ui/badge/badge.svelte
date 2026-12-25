@@ -10,12 +10,10 @@
           'bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 border-transparent',
         destructive:
           'bg-destructive [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/70 border-transparent text-white',
-        outline: 'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
-      },
+        outline: 'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground'
+      }
     },
-    defaultVariants: {
-      variant: 'default',
-    },
+    defaultVariants: { variant: 'default' }
   })
 
   export type BadgeVariant = VariantProps<typeof badgeVariants>['variant']
@@ -32,9 +30,7 @@
     variant = 'default',
     children,
     ...restProps
-  }: WithElementRef<HTMLAnchorAttributes> & {
-    variant?: BadgeVariant
-  } = $props()
+  }: WithElementRef<HTMLAnchorAttributes> & { variant?: BadgeVariant } = $props()
 </script>
 
 <svelte:element

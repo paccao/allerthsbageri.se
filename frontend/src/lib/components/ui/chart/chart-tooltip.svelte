@@ -43,7 +43,7 @@
           item: TooltipPayload
           index: number
           payload: TooltipPayload[]
-        },
+        }
       ]
     >
   } = $props()
@@ -88,7 +88,7 @@
   <div
     class={cn(
       'grid min-w-[9rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl',
-      className,
+      className
     )}
     {...restProps}
   >
@@ -103,7 +103,7 @@
         <div
           class={cn(
             'flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-2.5 [&>svg]:text-muted-foreground',
-            indicator === 'dot' && 'items-center',
+            indicator === 'dot' && 'items-center'
           )}
         >
           {#if formatter && item.value !== undefined && item.name}
@@ -112,7 +112,7 @@
               name: item.name,
               item,
               index: i,
-              payload: tooltipCtx.payload,
+              payload: tooltipCtx.payload
             })}
           {:else}
             {#if itemConfig?.icon}
@@ -124,14 +124,14 @@
                   'size-2.5': indicator === 'dot',
                   'h-full w-1': indicator === 'line',
                   'w-0 border-[1.5px] border-dashed bg-transparent': indicator === 'dashed',
-                  'my-0.5': nestLabel && indicator === 'dashed',
+                  'my-0.5': nestLabel && indicator === 'dashed'
                 })}
               ></div>
             {/if}
             <div
               class={cn(
                 'flex flex-1 shrink-0 justify-between leading-none',
-                nestLabel ? 'items-end' : 'items-center',
+                nestLabel ? 'items-end' : 'items-center'
               )}
             >
               <div class="grid gap-1.5">

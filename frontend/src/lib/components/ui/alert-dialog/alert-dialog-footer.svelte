@@ -15,7 +15,7 @@
   data-slot="alert-dialog-footer"
   class={cn(
     'flex w-full max-w-xs flex-col-reverse gap-2 justify-self-center sm:max-w-full sm:flex-row sm:justify-end',
-    className,
+    className
   )}
   {...restProps}
 >

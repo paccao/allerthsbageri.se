@@ -26,11 +26,7 @@ export class AuthService {
 
     const [newUser] = await this.#db
       .insert(userTable)
-      .values({
-        username,
-        password: hashedPassword,
-        name,
-      })
+      .values({ username, password: hashedPassword, name })
       .returning({ id: userTable.id })
 
     if (!newUser) {

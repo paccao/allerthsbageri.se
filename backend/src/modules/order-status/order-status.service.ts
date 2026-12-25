@@ -36,18 +36,14 @@ export class OrderStatusService {
 
     if (defaultStatus.length > 1) {
       // IDEA: use custom error to allow setting HTTP 500 status code
-      throw new Error('More than one default order status found', {
-        cause: { defaultStatus },
-      })
+      throw new Error('More than one default order status found', { cause: { defaultStatus } })
     }
 
     if (defaultStatus[0]) {
       return defaultStatus[0]
     }
 
-    throw new Error('No default order status found', {
-      cause: { defaultStatus },
-    })
+    throw new Error('No default order status found', { cause: { defaultStatus } })
   }
 
   /**

@@ -13,15 +13,12 @@ const app = await startApp(createDependencyContainer())
 async function main() {
   try {
     await app.ready()
-    await app.listen({
-      host: apiConfig.host,
-      port: apiConfig.port,
-    })
+    await app.listen({ host: apiConfig.host, port: apiConfig.port })
 
     if (apiConfig.env.DEV) {
       const openAPIConfig = (await import('#config/openapi.ts')).default
       app.log.info(
-        `OpenAPI docs served at http://${apiConfig.host}:${apiConfig.port}/${openAPIConfig.prefix}`,
+        `OpenAPI docs served at http://${apiConfig.host}:${apiConfig.port}/${openAPIConfig.prefix}`
       )
     }
   } catch (e) {

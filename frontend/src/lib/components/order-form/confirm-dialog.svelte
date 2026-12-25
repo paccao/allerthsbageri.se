@@ -9,9 +9,7 @@
     onResult: (result: boolean) => void
   }
 
-  type Props = {
-    dialog: ConfirmDialogState | null
-  }
+  type Props = { dialog: ConfirmDialogState | null }
 
   let { dialog }: Props = $props()
   let cancelButton = $state<HTMLButtonElement>()

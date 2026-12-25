@@ -3,28 +3,28 @@ import { type DIContainer } from './DIContainer.ts'
 export type DenyInputKeys<T, Disallowed> = T & (T extends Disallowed ? never : T)
 
 export type Factory<ContainerResolvers extends ResolvedDependencies> = (
-  resolvers: ContainerResolvers,
+  resolvers: ContainerResolvers
 ) => ResolvedDependencyValue
 
 export type IDIContainer<ContainerResolvers extends ResolvedDependencies = object> =
   ContainerResolvers & {
     add: <N extends string, R extends Factory<ContainerResolvers>>(
       name: StringLiteral<DenyInputKeys<N, keyof ContainerResolvers>>,
-      resolver: R,
+      resolver: R
     ) => IDIContainer<ContainerResolvers & { [n in N]: ReturnType<R> }>
     clone: () => IDIContainer<ContainerResolvers>
     extend: <E extends (container: IDIContainer<ContainerResolvers>) => IDIContainer>(
-      f: E,
+      f: E
     ) => ReturnType<E>
     get: <Name extends keyof ContainerResolvers>(dependencyName: Name) => ContainerResolvers[Name]
     has: (name: string) => boolean
     hasResolvedDependency: (name: string) => boolean
     merge: <OtherContainerResolvers extends ResolvedDependencies>(
-      container: DIContainer<OtherContainerResolvers> | IDIContainer<OtherContainerResolvers>,
+      container: DIContainer<OtherContainerResolvers> | IDIContainer<OtherContainerResolvers>
     ) => IDIContainer<ContainerResolvers & OtherContainerResolvers>
     update: <N extends keyof ContainerResolvers, R extends Factory<ContainerResolvers>>(
       name: StringLiteral<N>,
-      resolver: R,
+      resolver: R
     ) => IDIContainer<
       {
         [n in N]: ReturnType<R>
@@ -32,9 +32,7 @@ export type IDIContainer<ContainerResolvers extends ResolvedDependencies = objec
     >
   }
 
-export type ResolvedDependencies = {
-  [k: string]: ResolvedDependencyValue
-}
+export type ResolvedDependencies = { [k: string]: ResolvedDependencyValue }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ResolvedDependencyValue = any

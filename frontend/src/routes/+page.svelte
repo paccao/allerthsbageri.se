@@ -29,24 +29,16 @@
 
   const { siteName } = await getSettings()
 
-  const bakingCourseDate = new Date('2027-01-23').toLocaleString('sv-SE', {
-    dateStyle: 'full',
-  })
+  const bakingCourseDate = new Date('2027-01-23').toLocaleString('sv-SE', { dateStyle: 'full' })
 
   /** Map of event HTML ids to event titles */
   const events = {
-    kursSurdegsbrod: {
-      title: 'Kurs: Lär dig baka surdegsbröd',
-      id: 'event-kurs-surdegsbrod',
-    },
-    saxofonmeditation: {
-      title: 'Saxofonmeditation',
-      id: 'event-meditation',
-    },
+    kursSurdegsbrod: { title: 'Kurs: Lär dig baka surdegsbröd', id: 'event-kurs-surdegsbrod' },
+    saxofonmeditation: { title: 'Saxofonmeditation', id: 'event-meditation' },
     sacredvardamusic: {
       title: 'Saxofonretreat & Sacred sound session',
-      id: 'event-sacredvardamusic',
-    },
+      id: 'event-sacredvardamusic'
+    }
   }
 </script>
 
@@ -325,15 +317,11 @@
                 <li>REKO-ringen Ulricehamn - jämna veckor</li>
                 <li>REKO-ringen Borås - ojämna veckor</li>
                 <li>
-                  {new Date('2026-11-22').toLocaleString('sv-SE', {
-                    dateStyle: 'short',
-                  })}
+                  {new Date('2026-11-22').toLocaleString('sv-SE', { dateStyle: 'short' })}
                   Brunns hembygdsförening kl 10-13.
                 </li>
                 <li>
-                  {new Date('2026-12-13').toLocaleString('sv-SE', {
-                    dateStyle: 'short',
-                  })}
+                  {new Date('2026-12-13').toLocaleString('sv-SE', { dateStyle: 'short' })}
                   Götseredsstugan kl 11-15.
                 </li>
               </ul>
@@ -422,12 +410,10 @@
               <div class="mx-auto mb-2 max-w-screen-sm">
                 <p class="my-2">
                   Nästa saxofonmeditation blir den
-                  {new Date('2026-11-8').toLocaleString('sv-SE', {
-                    dateStyle: 'long',
-                  })}, kl 16.00 i Haganäs 105, Tvärred. Därefter blir det den
-                  {new Date('2026-12-6').toLocaleString('sv-SE', {
-                    dateStyle: 'long',
-                  })}, på samma plats.
+                  {new Date('2026-11-8').toLocaleString('sv-SE', { dateStyle: 'long' })}, kl 16.00 i
+                  Haganäs 105, Tvärred. Därefter blir det den
+                  {new Date('2026-12-6').toLocaleString('sv-SE', { dateStyle: 'long' })}, på samma
+                  plats.
                 </p>
 
                 <p class="my-2">
@@ -454,9 +440,7 @@
               <div class="mx-auto max-w-screen-sm">
                 <p class="my-2">
                   <span class="font-bold">När:</span>
-                  {new Date('2026-11-8').toLocaleString('sv-SE', {
-                    dateStyle: 'long',
-                  })}, kl 16.00
+                  {new Date('2026-11-8').toLocaleString('sv-SE', { dateStyle: 'long' })}, kl 16.00
                 </p>
                 <p class="my-2">
                   <span class="font-bold">Var:</span>

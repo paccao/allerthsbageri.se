@@ -22,8 +22,6 @@
     "strictBuiltinIteratorReturn": true,
     "noImplicitThis": true,
     "verbatimModuleSyntax": true,
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "paths": { "@/*": ["./src/*"] }
   }
 }

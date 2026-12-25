@@ -4,12 +4,7 @@
   import { cn } from '#lib/utils.ts'
   import type { Snippet } from 'svelte'
 
-  type Props = {
-    class?: string
-    header?: boolean
-    footer?: boolean
-    children?: Snippet
-  }
+  type Props = { class?: string; header?: boolean; footer?: boolean; children?: Snippet }
 
   let { class: className, header = false, footer = false, children }: Props = $props()
 </script>

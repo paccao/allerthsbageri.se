@@ -1,25 +1,15 @@
 import env from './env.ts'
 
 const openAPITagDefinitions = {
-  auth: {
-    description: 'Authentication and user account',
-  },
-  customers: {
-    description: 'Customers who order products or activities',
-  },
-  orders: {
-    description: 'Customer orders',
-  },
-  pickups: {
-    description: 'Pickup occasions, where customers receive their ordered products',
-  },
-  products: {
-    description: 'Products the customer can order',
-  },
+  auth: { description: 'Authentication and user account' },
+  customers: { description: 'Customers who order products or activities' },
+  orders: { description: 'Customer orders' },
+  pickups: { description: 'Pickup occasions, where customers receive their ordered products' },
+  products: { description: 'Products the customer can order' },
   product_details: {
     description:
-      'Details about a specific product. These can be re-used for multiple pickup occasions, but if you want significant changes you should create a new product detail instead.',
-  },
+      'Details about a specific product. These can be re-used for multiple pickup occasions, but if you want significant changes you should create a new product detail instead.'
+  }
 } as const
 
 type TagName = keyof typeof openAPITagDefinitions
@@ -31,7 +21,7 @@ const openAPITags = Object.entries(openAPITagDefinitions).reduce(
     tags[tagName] = { name: tagName, ...tag }
     return tags
   },
-  {} as Record<TagName, Tag>,
+  {} as Record<TagName, Tag>
 )
 
 /**
@@ -41,7 +31,4 @@ export function getTags(...tags: (keyof typeof openAPITags)[]) {
   return tags
 }
 
-export default {
-  prefix: env.OPENAPI_PREFIX,
-  tags: openAPITags,
-}
+export default { prefix: env.OPENAPI_PREFIX, tags: openAPITags }

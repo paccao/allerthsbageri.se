@@ -8,9 +8,7 @@
     class: className,
     inset,
     ...restProps
-  }: ComponentProps<typeof DropdownMenuPrimitive.GroupHeading> & {
-    inset?: boolean
-  } = $props()
+  }: ComponentProps<typeof DropdownMenuPrimitive.GroupHeading> & { inset?: boolean } = $props()
 </script>
 
 <DropdownMenuPrimitive.GroupHeading

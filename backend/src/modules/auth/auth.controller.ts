@@ -5,7 +5,7 @@ import type { DependencyContainer } from '#src/di-container.ts'
 
 export function createAuthController(
   sessionService: DependencyContainer['sessionService'],
-  authService: DependencyContainer['authService'],
+  authService: DependencyContainer['authService']
 ) {
   async function signUpHandler(request: FastifyRequest<{ Body: SignUpBody }>, reply: FastifyReply) {
     // No need to sign up if already authenticated
@@ -15,11 +15,7 @@ export function createAuthController(
 
     const { name, username, password } = request.body
     try {
-      const { user, error, status } = await authService.signUpUser({
-        username,
-        password,
-        name,
-      })
+      const { user, error, status } = await authService.signUpUser({ username, password, name })
       if (!user) {
         return reply.code(status ?? 500).send({ message: error })
       }
@@ -67,9 +63,5 @@ export function createAuthController(
     }
   }
 
-  return {
-    signUpHandler,
-    signInHandler,
-    signOutHandler,
-  }
+  return { signUpHandler, signInHandler, signOutHandler }
 }

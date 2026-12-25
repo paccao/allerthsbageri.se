@@ -9,72 +9,24 @@
   import allerthsBageriLogo from '$assets/allerths-bageri-logo.jpeg?enhanced'
 
   const data = {
-    user: {
-      name: 'shadcn',
-      email: 'm@example.com',
-      avatar: '',
-    },
+    user: { name: 'shadcn', email: 'm@example.com', avatar: '' },
     navMain: [
-      {
-        title: 'Dashboard',
-        url: '#',
-        icon: 'i-[tabler--dashboard]',
-      },
-      {
-        title: 'Lifecycle',
-        url: '#',
-        icon: 'i-[tabler--list-details]',
-      },
-      {
-        title: 'Analytics',
-        url: '#',
-        icon: 'i-[tabler--chart-bar]',
-      },
-      {
-        title: 'Projects',
-        url: '#',
-        icon: 'i-[tabler--folder]',
-      },
-      {
-        title: 'Team',
-        url: '#',
-        icon: 'i-[tabler--users]',
-      },
+      { title: 'Dashboard', url: '#', icon: 'i-[tabler--dashboard]' },
+      { title: 'Lifecycle', url: '#', icon: 'i-[tabler--list-details]' },
+      { title: 'Analytics', url: '#', icon: 'i-[tabler--chart-bar]' },
+      { title: 'Projects', url: '#', icon: 'i-[tabler--folder]' },
+      { title: 'Team', url: '#', icon: 'i-[tabler--users]' }
     ],
     navSecondary: [
-      {
-        title: 'Settings',
-        url: '#',
-        icon: 'i-[tabler--settings]',
-      },
-      {
-        title: 'Get Help',
-        url: '#',
-        icon: 'i-[tabler--help]',
-      },
-      {
-        title: 'Search',
-        url: '#',
-        icon: 'i-[tabler--search]',
-      },
+      { title: 'Settings', url: '#', icon: 'i-[tabler--settings]' },
+      { title: 'Get Help', url: '#', icon: 'i-[tabler--help]' },
+      { title: 'Search', url: '#', icon: 'i-[tabler--search]' }
     ],
     documents: [
-      {
-        name: 'Data Library',
-        url: '#',
-        icon: 'i-[tabler--database]',
-      },
-      {
-        name: 'Reports',
-        url: '#',
-        icon: 'i-[tabler--report]',
-      },
-      {
-        name: 'Word Assistant',
-        url: '#',
-        icon: 'i-[tabler--file-word]',
-      },
-    ],
+      { name: 'Data Library', url: '#', icon: 'i-[tabler--database]' },
+      { name: 'Reports', url: '#', icon: 'i-[tabler--report]' },
+      { name: 'Word Assistant', url: '#', icon: 'i-[tabler--file-word]' }
+    ]
   }
 
   let { ...restProps }: ComponentProps<typeof Sidebar.Root> = $props()

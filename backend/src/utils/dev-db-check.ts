@@ -37,8 +37,8 @@ function ensureCorrectDatabaseState() {
     console.error(
       styleText(
         'red',
-        '\nSchema changes with potential data loss detected. Please resolve manually:\n',
-      ),
+        '\nSchema changes with potential data loss detected. Please resolve manually:\n'
+      )
     )
     console.error(dbCheckResult + '\n')
     process.exit(1)

@@ -5,7 +5,7 @@ import startApp from '#src/app.ts'
 import {
   createDependencyContainer,
   type Dependencies,
-  type DependencyContainer,
+  type DependencyContainer
 } from '#src/di-container.ts'
 import { createInMemoryTestDB } from '#db/test-db.ts'
 import apiConfig from '#config/api.ts'
@@ -35,7 +35,7 @@ export async function startTestApp(overrides?: IDIContainer<Partial<Dependencies
  * @returns
  */
 async function getTestDeps(
-  overrides?: IDIContainer<Partial<Dependencies>>,
+  overrides?: IDIContainer<Partial<Dependencies>>
 ): Promise<DependencyContainer> {
   const testContainer = createDependencyContainer()
 
@@ -44,7 +44,7 @@ async function getTestDeps(
     db: async () => {
       const _db = await createInMemoryTestDB()
       return () => _db
-    },
+    }
   } as const) as [keyof Dependencies, () => Promise<(...args: any[]) => any>][]
 
   const allTestDepsShouldBeOverridden =
@@ -76,14 +76,14 @@ export function getTestingUtils(app: FastifyInstance) {
       // Cookie should intentionally be omitted to cause a HTTP 401 response
       headers?: InjectOptions['headers'] & { cookie: undefined }
     },
-    t: TestContext,
+    t: TestContext
   ) {
     const authResponse = await app.inject(opts)
 
     t.assert.strictEqual(
       authResponse.statusCode,
       401,
-      `valid auth should be required for ${opts.method} ${opts.url}`,
+      `valid auth should be required for ${opts.method} ${opts.url}`
     )
   }
 
@@ -93,17 +93,10 @@ export function getTestingUtils(app: FastifyInstance) {
    * @returns A session cookie
    */
   async function createAdminUser(body: { username: string; name: string; password: string }) {
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/auth/sign-up',
-      body,
-    })
+    const response = await app.inject({ method: 'POST', url: '/api/auth/sign-up', body })
 
     return response.headers['set-cookie'] as string
   }
 
-  return {
-    assertAuthRequired,
-    createAdminUser,
-  }
+  return { assertAuthRequired, createAdminUser }
 }

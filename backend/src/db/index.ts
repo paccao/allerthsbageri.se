@@ -8,7 +8,7 @@ export function createDBConnection(_log: DependencyContainer['log']) {
   return drizzle({
     connection: { source: apiConfig.dbConnection },
     casing: 'snake_case',
-    schema,
+    schema
     // This can be useful to debug SQL statements run against the DB
     // logger: {
     //   logQuery(query, params) {
