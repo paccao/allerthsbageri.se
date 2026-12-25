@@ -2,12 +2,7 @@ import { eq } from 'drizzle-orm'
 import { parseCookie } from 'cookie'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
-import {
-  userTable as userTable,
-  sessionTable as sessionTable,
-  type User,
-  type Session
-} from '#db/schema.ts'
+import { userTable, sessionTable, type User, type Session } from '#db/schema.ts'
 import apiConfig from '#config/api.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
