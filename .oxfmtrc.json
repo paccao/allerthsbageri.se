@@ -2,13 +2,13 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
   "semi": false,
-  "printWidth": 80,
   "sortPackageJson": false,
   "ignorePatterns": [
     // Generated file
     "frontend/**/*openapi-schema.ts",
     "backend/drizzle",
-    "pnpm-lock.json",
-    "frontend/static"
+    "backend/static/*",
+    "pnpm-lock.yaml",
+    "**/*.db"
   ]
 }
