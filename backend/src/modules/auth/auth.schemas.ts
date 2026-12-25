@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+// TODO: investigate if this is proper
 const usernameRegex = /^[0-9A-Za-z\._]+$/
 const username = z.string().min(6).max(20).regex(usernameRegex)
 const password = z.string().min(6).max(100)
