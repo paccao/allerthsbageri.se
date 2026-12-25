@@ -36,22 +36,23 @@
           'w-full max-w-31 justify-self-start',
           buttonVariants({ variant: 'outline', size: 'lg' }),
         ])}
-        ><span class="i-[lucide--chevron-left] size-4"></span><span
-          >Tillbaka</span
-        ></a
       >
+        <span class="i-[lucide--chevron-left] size-4"></span><span>
+          Tillbaka
+        </span>
+      </a>
     {:else}
       <div></div>
     {/if}
 
     <div>
-      <span class="text-sm xs:hidden"
-        >{ctx.stepIndex + 1}/{ctx.visibleSteps.length}</span
-      >
+      <span class="text-sm xs:hidden">
+        {ctx.stepIndex + 1}/{ctx.visibleSteps.length}
+      </span>
 
       <nav class="hidden items-center gap-1 xs:flex">
         {#each ctx.visibleSteps as { id, title }}
-          {@const enabled = ctx.canNavigateToStep(id)}
+          {const enabled = $derived(ctx.canNavigateToStep(id))}
           <a
             class={cn([
               'size-4 rounded-full border border-black select-none',
@@ -68,8 +69,9 @@
     </div>
 
     {#if ctx.nextStepId}
-      {@const enabled =
-        ctx.canNavigateToStep(ctx.nextStepId) && !ctx.isSubmitting}
+      {const enabled = $derived(
+        ctx.canNavigateToStep(ctx.nextStepId) && !ctx.isSubmitting,
+      )}
       <a
         href={enabled ? `#${ctx.nextStepId}` : 'javascript:void(0)'}
         class={cn([

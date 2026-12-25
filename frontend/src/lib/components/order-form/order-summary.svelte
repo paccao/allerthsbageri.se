@@ -108,8 +108,8 @@
         <Card.Content>
           {#if orderItems.length}
             <ul class="grid gap-4 font-bold">
-              {#each orderItems as { id, name, count, price } (id)}
-                {@const productTotalPrice = toSEKString(count * price)}
+              {#each orderItems as { id, name, count, price, maxPerCustomer } (id)}
+                {const productTotalPrice = $derived(toSEKString(count * price))}
                 <li
                   class="grid items-center gap-4 pb-4 not-last:border-b xs:grid-cols-[1fr_max-content] xs:gap-0"
                 >
@@ -119,9 +119,15 @@
                   >
                     <span
                       class="hidden justify-self-end pr-1 pb-1 text-sm xs:flex"
-                      >{productTotalPrice}</span
                     >
-                    <ProductCount productId={id} size="md" class="max-w-32" />
+                      {productTotalPrice}
+                    </span>
+                    <ProductCount
+                      productId={id}
+                      size="md"
+                      class="max-w-32"
+                      max={maxPerCustomer ?? 1}
+                    />
                     <span class="text-sm xs:hidden">{productTotalPrice}</span>
                   </div>
                 </li>
@@ -134,8 +140,10 @@
 
               <a
                 class={buttonVariants({ size: 'lg' })}
-                href={`#${ctx.prevStepId}`}>Välj produkter</a
+                href={`#${ctx.prevStepId}`}
               >
+                Välj produkter
+              </a>
             </div>
           {/if}
         </Card.Content>
@@ -146,10 +154,10 @@
             : 'pb-6'}
         >
           {#if orderItems.length}
-            <span
-              >{totalCount}
-              {`var${totalCount < 2 ? 'a' : 'or'}`}</span
-            >
+            <span>
+              {totalCount}
+              {`var${totalCount < 2 ? 'a' : 'or'}`}
+            </span>
             <span>{toSEKString(totalPrice)}</span>
           {/if}
         </Card.Footer>

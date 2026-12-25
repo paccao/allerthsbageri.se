@@ -44,8 +44,9 @@
     class={sizes[size].button}
     onclick={() => ctx.removeProduct(productId, 1)}
     aria-label="Ta bort 1"
-    ><span class="i-[lucide--minus] {sizes[size].icon}"></span></Button
   >
+    <span class="i-[lucide--minus] {sizes[size].icon}"></span>
+  </Button>
   <label class="sr-only" for={counterId}>Ändra antal produkter</label>
   <input
     id={counterId}
@@ -101,8 +102,9 @@
     aria-disabled={count >= max}
     onclick={() => ctx.addProduct(productId, 1)}
     aria-label="Lägg till 1"
-    ><span class="i-[lucide--plus] {sizes[size].icon}"></span></Button
   >
+    <span class="i-[lucide--plus] {sizes[size].icon}"></span>
+  </Button>
 </div>
 
 <style>

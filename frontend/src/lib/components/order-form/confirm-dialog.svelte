@@ -41,11 +41,12 @@
         <AlertDialog.Cancel
           ref={cancelButton}
           onclick={() => dialog.onResult(false)}
-          >{dialog.cancelLabel ?? 'Avbryt'}</AlertDialog.Cancel
         >
-        <AlertDialog.Action onclick={() => dialog.onResult(true)}
-          >{dialog.confirmLabel ?? 'Fortsätt'}</AlertDialog.Action
-        >
+          {dialog.cancelLabel ?? 'Avbryt'}
+        </AlertDialog.Cancel>
+        <AlertDialog.Action onclick={() => dialog.onResult(true)}>
+          {dialog.confirmLabel ?? 'Fortsätt'}
+        </AlertDialog.Action>
       </AlertDialog.Footer>
     </AlertDialog.Content>
   </AlertDialog.Root>

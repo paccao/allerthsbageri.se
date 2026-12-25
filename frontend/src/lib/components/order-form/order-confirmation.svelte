@@ -43,6 +43,8 @@
     class={cn([
       'mt-8 flex items-center gap-2 place-self-center',
       buttonVariants({ variant: 'default', size: 'lg' }),
-    ])}>Till startsidan</a
+    ])}
   >
+    Till startsidan
+  </a>
 </div>
