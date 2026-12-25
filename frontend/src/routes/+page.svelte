@@ -188,11 +188,10 @@
               Historia
             </h3>
             <p class="mt-4">
-              Min mormor och morfar, Sven och <span class="whitespace-nowrap">
-                Maj-Britt
-              </span> Allerth hade ett fantastiskt väldoftande och välfyllt bageri
-              som skapade minnen för livet. Det var fyllt med generationer av kunskap
-              och engagemang.
+              Min mormor och morfar, Sven och
+              <span class="whitespace-nowrap">Maj-Britt</span> Allerth hade ett
+              fantastiskt väldoftande och välfyllt bageri som skapade minnen för
+              livet. Det var fyllt med generationer av kunskap och engagemang.
             </p>
             <p class="mt-4">
               Nu kommer morfars brödlådor med telefonnummer 14 till användning
@@ -290,8 +289,8 @@
 
             <p class="mt-8 px-4 text-center">
               Jag specialdesignar gärna ditt bröd med det utseende vi kommer
-              fram till tillsammans. Hör av dig via mail så tar vi det därifrån: <EncryptedEmail
-              />
+              fram till tillsammans. Hör av dig via mail så tar vi det därifrån:
+              <EncryptedEmail />
             </p>
 
             <enhanced:img
@@ -332,7 +331,8 @@
               <ul class="list-inside list-disc space-y-2 px-4 xs:pl-0">
                 <li>
                   Torsdagar från kl 09.00 finns färskt surdegsbröd vid Tolkabro
-                  handel. Kolla instagram för eventuella ändringar <a
+                  handel. Kolla instagram för eventuella ändringar
+                  <a
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
@@ -345,12 +345,14 @@
                 <li>
                   {new Date('2026-11-22').toLocaleString('sv-SE', {
                     dateStyle: 'short',
-                  })} Brunns hembygdsförening kl 10-13.
+                  })}
+                  Brunns hembygdsförening kl 10-13.
                 </li>
                 <li>
                   {new Date('2026-12-13').toLocaleString('sv-SE', {
                     dateStyle: 'short',
-                  })} Götseredsstugan kl 11-15.
+                  })}
+                  Götseredsstugan kl 11-15.
                 </li>
               </ul>
             </article>
@@ -408,16 +410,17 @@
               <div class="mx-auto max-w-screen-sm">
                 <p class="my-2">
                   <span class="font-bold">När:</span>
-                  <span class="capitalize">{bakingCourseDate}, </span>
-                  <span> 09.30 - 13.30 eller tills vi känner oss klara.</span>
+                  <span class="capitalize">{bakingCourseDate},</span>
+                  <span>09.30 - 13.30 eller tills vi känner oss klara.</span>
                 </p>
                 <p class="my-2">
-                  <span class="font-bold">Kursavgift: </span> 1200 kr, betalas via
-                  Swish i samband med anmälan. Vid överenskommelse kontant betalning
-                  på plats.
+                  <span class="font-bold">Kursavgift:</span> 1200 kr, betalas
+                  via Swish i samband med anmälan. Vid överenskommelse kontant
+                  betalning på plats.
                 </p>
                 <p class="my-2">
-                  <span class="font-bold">Var: </span> Equmeniakyrkans kök, Hökerum
+                  <span class="font-bold">Var:</span> Equmeniakyrkans kök,
+                  Hökerum
                 </p>
                 <p class="text-center font-bold">Anmälan & frågor:</p>
                 <div class="flex justify-center text-center">
@@ -447,15 +450,15 @@
                   Nästa saxofonmeditation blir den
                   {new Date('2026-11-8').toLocaleString('sv-SE', {
                     dateStyle: 'long',
-                  })}, kl 16.00 i Haganäs 105, Tvärred. Därefter blir det den {new Date(
-                    '2026-12-6',
-                  ).toLocaleString('sv-SE', {
+                  })}, kl 16.00 i Haganäs 105, Tvärred. Därefter blir det den
+                  {new Date('2026-12-6').toLocaleString('sv-SE', {
                     dateStyle: 'long',
                   })}, på samma plats.
                 </p>
 
                 <p class="my-2">
-                  Bageriet står för surdegsmacka & örtte i samband med detta. <a
+                  Bageriet står för surdegsmacka & örtte i samband med detta.
+                  <a
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
@@ -483,7 +486,7 @@
                   })}, kl 16.00
                 </p>
                 <p class="my-2">
-                  <span class="font-bold">Var: </span>
+                  <span class="font-bold">Var:</span>
                   Haganäs 105, Tvärred
                 </p>
                 <p class="my-2">
@@ -511,7 +514,8 @@
               <div class="flex flex-col justify-center">
                 <p class="my-2 max-w-screen-sm text-center">
                   Informationen om dessa har blivit flyttade till sin egen
-                  hemsida: <a
+                  hemsida:
+                  <a
                     href="https://www.sacredvardamusic.se/"
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:text-green-500 focus:underline"
@@ -598,7 +602,8 @@
                 </li>
                 <li>
                   Vissa lördagar säljer jag mitt hantverksbröd direkt vid
-                  bageriet, för exakt info om försäljningen följ på instagram <a
+                  bageriet, för exakt info om försäljningen följ på instagram
+                  <a
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"

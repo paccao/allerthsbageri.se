@@ -181,13 +181,15 @@
   class={className}
   style:color={ready ? undefined : 'transparent'}
   {...restProps}
-  oninput={ready
-    ? () => {
-        onChange(iti.getNumber('E164'))
-        const error = !iti.isValidNumber() && iti.getValidationError()
-        phoneError = error ? errorMap[error] : undefined
-      }
-    : null}
+  oninput={
+    ready
+      ? () => {
+          onChange(iti.getNumber('E164'))
+          const error = !iti.isValidNumber() && iti.getValidationError()
+          phoneError = error ? errorMap[error] : undefined
+        }
+      : null
+  }
   placeholder="070-123 45 67"
 />
 {#if showError && phoneError}

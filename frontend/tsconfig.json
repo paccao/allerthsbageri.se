@@ -4,7 +4,7 @@
     "sourceMap": true,
     "strict": true,
     "module": "ESNext",
-    "noUncheckedIndexedAccess": true,
+    "noUncheckedIndexedAccess": true
   },
   "include": ["src", "vite.config.ts"],
   // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
@@ -13,6 +13,6 @@
   // To make changes to top-level options such as include and exclude, we recommend extending
   // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
   "contentMappers": [
-    { "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] },
-  ],
+    { "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }
+  ]
 }

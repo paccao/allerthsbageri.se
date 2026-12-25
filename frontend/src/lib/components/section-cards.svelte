@@ -46,8 +46,8 @@
     </Card.Header>
     <Card.Footer class="flex-col items-start gap-1.5 text-sm">
       <div class="line-clamp-1 flex gap-2 font-medium">
-        Down 20% this period <span class="i-[tabler--trending-down] size-4"
-        ></span>
+        Down 20% this period
+        <span class="i-[tabler--trending-down] size-4"></span>
       </div>
       <div class="text-muted-foreground">Acquisition needs attention</div>
     </Card.Footer>
@@ -69,8 +69,8 @@
     </Card.Header>
     <Card.Footer class="flex-col items-start gap-1.5 text-sm">
       <div class="line-clamp-1 flex gap-2 font-medium">
-        Strong user retention <span class="i-[tabler--trending-up] size-4"
-        ></span>
+        Strong user retention
+        <span class="i-[tabler--trending-up] size-4"></span>
       </div>
       <div class="text-muted-foreground">Engagement exceed targets</div>
     </Card.Footer>
@@ -92,8 +92,8 @@
     </Card.Header>
     <Card.Footer class="flex-col items-start gap-1.5 text-sm">
       <div class="line-clamp-1 flex gap-2 font-medium">
-        Steady performance increase <span class="i-[tabler--trending-up] size-4"
-        ></span>
+        Steady performance increase
+        <span class="i-[tabler--trending-up] size-4"></span>
       </div>
       <div class="text-muted-foreground">Meets growth projections</div>
     </Card.Footer>

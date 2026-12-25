@@ -37,9 +37,8 @@
           buttonVariants({ variant: 'outline', size: 'lg' }),
         ])}
       >
-        <span class="i-[lucide--chevron-left] size-4"></span><span>
-          Tillbaka
-        </span>
+        <span class="i-[lucide--chevron-left] size-4"></span
+        ><span>Tillbaka</span>
       </a>
     {:else}
       <div></div>
@@ -87,7 +86,8 @@
         {:else if ctx.step.nextButtonLabel}
           <span>{ctx.step.nextButtonLabel}</span>
         {:else}
-          <span>Gå vidare</span><span class="i-[lucide--chevron-right] size-4"
+          <span>Gå vidare</span><span
+            class="i-[lucide--chevron-right] size-4"
           ></span>
         {/if}
       </a>

@@ -123,7 +123,16 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
             Or, maybe an info icon button in the top right
             Or, maybe "läs mer" as a link-styled button
         -->
-        {#each pickup.products as { id, name, description, price, maxPerCustomer, stock } (id)}
+        {#each
+          pickup.products as {
+            id,
+            name,
+            description,
+            price,
+            maxPerCustomer,
+            stock,
+          } (id)
+        }
           <Card.Root class="product">
             <Card.Header>
               <Card.Title class="text-lg font-bold">{name}</Card.Title>
@@ -142,9 +151,11 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                 <ProductCount
                   productId={id}
                   size="lg"
-                  max={maxPerCustomer !== null
-                    ? Math.min(stock, maxPerCustomer)
-                    : stock}
+                  max={
+                    maxPerCustomer !== null
+                      ? Math.min(stock, maxPerCustomer)
+                      : stock
+                  }
                 />
               {:else}
                 <Button

@@ -57,9 +57,9 @@
   <Drawer.Content>
     <Drawer.Header class="gap-1">
       <Drawer.Title>{item.header}</Drawer.Title>
-      <Drawer.Description
-        >Showing total visitors for the last 6 months</Drawer.Description
-      >
+      <Drawer.Description>
+        Showing total visitors for the last 6 months
+      </Drawer.Description>
     </Drawer.Header>
     <div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
       {#if !isMobile.current}
@@ -135,20 +135,20 @@
                 {type ?? 'Select a type'}
               </Select.Trigger>
               <Select.Content>
-                <Select.Item value="Table of Contents"
-                  >Table of Contents</Select.Item
-                >
-                <Select.Item value="Executive Summary"
-                  >Executive Summary</Select.Item
-                >
+                <Select.Item value="Table of Contents">
+                  Table of Contents
+                </Select.Item>
+                <Select.Item value="Executive Summary">
+                  Executive Summary
+                </Select.Item>
                 <Select.Item value="Technical Approach">
                   Technical Approach
                 </Select.Item>
                 <Select.Item value="Design">Design</Select.Item>
                 <Select.Item value="Capabilities">Capabilities</Select.Item>
-                <Select.Item value="Focus Documents"
-                  >Focus Documents</Select.Item
-                >
+                <Select.Item value="Focus Documents">
+                  Focus Documents
+                </Select.Item>
                 <Select.Item value="Narrative">Narrative</Select.Item>
                 <Select.Item value="Cover Page">Cover Page</Select.Item>
               </Select.Content>
@@ -186,9 +186,9 @@
             </Select.Trigger>
             <Select.Content>
               <Select.Item value="Eddie Lake">Eddie Lake</Select.Item>
-              <Select.Item value="Jamik Tashpulatov"
-                >Jamik Tashpulatov</Select.Item
-              >
+              <Select.Item value="Jamik Tashpulatov">
+                Jamik Tashpulatov
+              </Select.Item>
               <Select.Item value="Emily Whalen">Emily Whalen</Select.Item>
             </Select.Content>
           </Select.Root>

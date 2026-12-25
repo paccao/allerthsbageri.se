@@ -261,9 +261,14 @@
           {/snippet}
         </DropdownMenu.Trigger>
         <DropdownMenu.Content align="end" class="w-56">
-          {#each table
-            .getAllColumns()
-            .filter((col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()) as column (column.id)}
+          {#each
+            table
+              .getAllColumns()
+              .filter(
+                (col) =>
+                  typeof col.accessorFn !== 'undefined' && col.getCanHide(),
+              ) as column (column.id)
+          }
             <DropdownMenu.CheckboxItem
               class="capitalize"
               checked={column.getIsVisible()}
@@ -332,9 +337,9 @@
       </div>
       <div class="flex w-full items-center gap-8 lg:w-fit">
         <div class="hidden items-center gap-2 lg:flex">
-          <Label for="rows-per-page" class="text-sm font-medium"
-            >Rows per page</Label
-          >
+          <Label for="rows-per-page" class="text-sm font-medium">
+            Rows per page
+          </Label>
           <Select.Root
             type="single"
             bind:value={
