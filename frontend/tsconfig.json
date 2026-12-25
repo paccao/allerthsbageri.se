@@ -1,20 +1,15 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
-    "isolatedModules": true,
-    "moduleResolution": "bundler",
     "module": "ESNext",
-    "noUncheckedIndexedAccess": true,
-    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": true
   },
+  "include": [
+    "src",
+    "vite.config.ts"
+  ]
   // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
   // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
   //

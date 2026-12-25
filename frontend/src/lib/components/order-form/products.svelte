@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from '$components/ui/button'
   import * as Card from '$components/ui/card'
-  import { toSEKString } from '$lib/currency'
+  import { toSEKString } from '#lib/currency.ts'
   import { getOrderContext } from './context'
   import ProductCount from './product-count.svelte'
   import { draw } from 'svelte/transition'
@@ -11,7 +11,7 @@
     shortDate,
     timeFormat,
     weekdayShort,
-  } from '$lib/datetime'
+  } from '#lib/datetime.ts'
 
   const ctx = getOrderContext()
 </script>
@@ -75,7 +75,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
 
           <div
             class={[
-              'flex size-8 rounded-full border border-black/25 p-2',
+              'flex aspect-square size-8 rounded-full border border-black/25 p-2',
               isSelected ? 'bg-green' : 'bg-white text-muted-foreground',
             ]}
             aria-label={isSelected ? 'Vald' : ''}
@@ -116,8 +116,13 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
       <div
         class="products-grid mx-auto flex w-full max-w-(--breakpoint-2xl) flex-wrap justify-center py-2"
       >
-        <!-- IDEA: Allow opening a modal to see product details like ingredients -->
-        {#each pickup.products as { id, name, description, price } (id)}
+        <!--
+            IDEA: Allow opening a modal to see product details like ingredients.
+            Maybe by pressing the card anywhere except the ProductCount, and showing the description with ellipsis "..."
+            Or, maybe an info icon button in the top right
+            Or, maybe "läs mer" as a link-styled button
+        -->
+        {#each pickup.products as { id, name, description, price, maxPerCustomer, stock } (id)}
           <Card.Root class="product">
             <Card.Header>
               <Card.Title class="text-lg font-bold">{name}</Card.Title>
@@ -126,13 +131,20 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
               <Card.Description class="text-black/85"
                 >{description}</Card.Description
               >
-              <p class="font-black">
-                {toSEKString(price)}
-              </p>
+              <p class="font-black">{toSEKString(price)}</p>
+              {#if stock < 5}
+                <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
+              {/if}
             </Card.Content>
             <Card.Footer>
               {#if ctx.getProductCount(id) > 0}
-                <ProductCount productId={id} size="lg" />
+                <ProductCount
+                  productId={id}
+                  size="lg"
+                  max={maxPerCustomer !== null
+                    ? Math.min(stock, maxPerCustomer)
+                    : stock}
+                />
               {:else}
                 <Button
                   class="w-full self-end"

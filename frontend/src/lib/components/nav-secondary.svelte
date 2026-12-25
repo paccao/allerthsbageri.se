@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as Sidebar from '$components/ui/sidebar/index.js'
-  import type { WithoutChildren } from '$lib/utils.js'
+  import type { WithoutChildren } from '#lib/utils.js'
   import type { ComponentProps } from 'svelte'
 
   let {

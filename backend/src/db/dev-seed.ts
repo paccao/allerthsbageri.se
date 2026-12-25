@@ -25,22 +25,38 @@ const db = createDBConnection(createLogger())
  * This seed file is used for testing data in the development environment only.
  */
 
+/**
+ * Add a number of days to the testing data
+ */
+function addDays(days: number, date: Date = new Date()) {
+  date.setDate(date.getDate() + days)
+  return date
+}
+
 const defaultPickups: (typeof pickupOccasionTable.$inferInsert)[] = [
   {
     name: 'Brödbakarnas dag',
     location: 'Stora torget, Borås',
-    orderStart: new Date('2025-08-23T08:00:00.000Z').toISOString(),
-    orderEnd: new Date('2025-08-28T17:00:00.000Z').toISOString(),
-    pickupStart: new Date('2025-08-29T09:00:00.000Z').toISOString(),
-    pickupEnd: new Date('2025-08-29T15:30:00.000Z').toISOString(),
+    orderStart: new Date().toISOString(),
+    orderEnd: addDays(14).toISOString(),
+    pickupStart: addDays(18).toISOString(),
+    pickupEnd: addDays(19).toISOString(),
   },
   {
     name: 'Bäckängsgymnasiets marknad',
     location: 'Lokal marknad på gården utanför Bäckängsgymnasiet',
-    orderStart: new Date('2025-09-07T00:00:00.000Z').toISOString(),
-    orderEnd: new Date('2025-09-17T23:59:59.999Z').toISOString(),
-    pickupStart: new Date('2025-09-07T10:30:00.000Z').toISOString(),
-    pickupEnd: new Date('2025-09-07T16:30:00.000Z').toISOString(),
+    orderStart: new Date().toISOString(),
+    orderEnd: addDays(20).toISOString(),
+    pickupStart: addDays(23).toISOString(),
+    pickupEnd: addDays(24).toISOString(),
+  },
+  {
+    name: 'Ulricehamns marknad',
+    location: 'Nya torget, väveriet',
+    orderStart: new Date().toISOString(),
+    orderEnd: addDays(26).toISOString(),
+    pickupStart: addDays(29).toISOString(),
+    pickupEnd: addDays(33).toISOString(),
   },
 ]
 
@@ -88,9 +104,9 @@ const defaultProducts: (typeof productTable.$inferInsert)[] = [
     productDetailsId: 1,
   },
   {
-    stock: 3,
+    stock: 5,
     price: 7000,
-    maxPerCustomer: 1,
+    maxPerCustomer: 2,
     pickupOccasionId: 2,
     productDetailsId: 2,
   },
@@ -99,6 +115,20 @@ const defaultProducts: (typeof productTable.$inferInsert)[] = [
     price: 8900,
     maxPerCustomer: 2,
     pickupOccasionId: 2,
+    productDetailsId: 3,
+  },
+  {
+    stock: 10,
+    price: 7000,
+    maxPerCustomer: 2,
+    pickupOccasionId: 3,
+    productDetailsId: 2,
+  },
+  {
+    stock: 22,
+    price: 8900,
+    maxPerCustomer: 2,
+    pickupOccasionId: 3,
     productDetailsId: 3,
   },
 ]
@@ -111,7 +141,7 @@ const defaultUsers = await Promise.all(
       password: '123456',
     },
     {
-      name: 'bffAdmin',
+      name: 'bff_admin',
       username: env.BFF_ADMIN_USERNAME,
       password: env.BFF_ADMIN_PASSWORD,
     },

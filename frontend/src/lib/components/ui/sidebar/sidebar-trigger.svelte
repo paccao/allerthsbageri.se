@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button } from '$components/ui/button/index.js'
-  import { cn } from '$lib/utils.js'
+  import { cn } from '#lib/utils.js'
   import type { ComponentProps } from 'svelte'
   import { useSidebar } from './context.svelte.js'
 

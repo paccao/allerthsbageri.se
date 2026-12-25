@@ -2,9 +2,9 @@
   import Layout from '$layouts/main-layout.svelte'
 
   import EncryptedEmail from '$components/encrypted-email.svelte'
-  import { instagramProfileLink } from '$lib/constants'
+  import { instagramProfileLink } from '#lib/constants.ts'
   import Divider from '$components/divider.svelte'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
   import { buttonVariants } from '$components/ui/button'
 
   import kursinbjudan from '$assets/inbjudan-surdegskurs.png?enhanced'
@@ -25,7 +25,7 @@
   import breadMarket from '$assets/brod-marknad.jpeg?enhanced'
   import leaderSjuharad from '$assets/leader-sjuharad.png?enhanced'
   import specialdesignatBrod from '$assets/specialdesignat-brod.jpeg?enhanced'
-  import { getSettings } from '$lib/data/settings.remote'
+  import { getSettings } from '#lib/data/settings.remote.ts'
 
   const { siteName } = await getSettings()
 

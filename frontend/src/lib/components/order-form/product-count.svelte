@@ -2,9 +2,9 @@
   import { Button } from '$components/ui/button'
 
   import { getOrderContext } from './context'
-  import type { Product } from './order-form.svelte'
+  import type { Product } from './order-state.svelte'
   import { inputClasses } from '$components/ui/input/input.svelte'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
 
   const ctx = getOrderContext()
 
@@ -25,8 +25,9 @@
     productId: Product['id']
     size?: keyof typeof sizes
     class?: string
+    max: number
   }
-  let { productId, size = 'lg', class: className }: Props = $props()
+  let { productId, size = 'lg', class: className, max }: Props = $props()
   let count = $derived(ctx.getProductCount(productId))
   const counterId = $props.id()
 </script>
@@ -50,6 +51,7 @@
     id={counterId}
     type="number"
     min="0"
+    {max}
     onfocusin={(event) => event.currentTarget.select()}
     value={count}
     onbeforeinput={(event) => {
@@ -59,7 +61,7 @@
       }
     }}
     oninput={(event) => {
-      const val = parseInt(event.currentTarget.value)
+      const val = parseInt(event.currentTarget.value, 10)
 
       // 1) Only update state for numeric values to allow clearing
       //    the input with the keyboard and then typing something else.
@@ -67,7 +69,8 @@
       //    This prevents accidentally removing the last item when decreasing
       //    the amount with the down arrow key.
       if (Number.isInteger(val) && val !== 0) {
-        ctx.setProductCount(productId, val)
+        // Cap to the max value
+        ctx.setProductCount(productId, val > max ? max : val)
       }
     }}
     onblur={(event) => {
@@ -77,7 +80,13 @@
         event.currentTarget.value = count.toString()
       } else if (event.currentTarget.value === '0') {
         // Only set the count to 0 when leaving the input
-        ctx.setProductCount(productId, parseInt(event.currentTarget.value))
+        ctx.setProductCount(productId, parseInt(event.currentTarget.value, 10))
+      }
+
+      // Cap to the max value if a higher value was entered
+      if (parseInt(event.currentTarget.value, 10) > max) {
+        ctx.setProductCount(productId, max)
+        event.currentTarget.value = max.toString()
       }
     }}
     class={cn([
@@ -88,6 +97,8 @@
   <Button
     size="icon"
     class={sizes[size].button}
+    disabled={count >= max}
+    aria-disabled={count >= max}
     onclick={() => ctx.addProduct(productId, 1)}
     aria-label="Lägg till 1"
     ><span class="i-[lucide--plus] {sizes[size].icon}"></span></Button

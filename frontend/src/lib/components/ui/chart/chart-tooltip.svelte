@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, type WithElementRef, type WithoutChildren } from '$lib/utils.js'
+  import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js'
   import type { HTMLAttributes } from 'svelte/elements'
   import {
     getPayloadConfigFromPayload,
@@ -36,7 +36,8 @@
     labelKey?: string
     hideIndicator?: boolean
     labelClassName?: string
-    labelFormatter?: // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    labelFormatter?:
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       | ((value: any, payload: TooltipPayload[]) => string | number | Snippet)
       | null
     formatter?: Snippet<

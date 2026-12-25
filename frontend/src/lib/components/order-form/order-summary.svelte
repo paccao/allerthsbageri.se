@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as Card from '$components/ui/card'
   import { getOrderContext } from './context'
-  import { toSEKString } from '$lib/currency'
-  import type { Product } from './order-form.svelte'
+  import { toSEKString } from '#lib/currency.ts'
+  import type { Product } from './order-state.svelte'
   import ProductCount from './product-count.svelte'
   import { buttonVariants } from '$components/ui/button'
   import PhoneInput from '$components/phone-input.svelte'
@@ -130,7 +130,7 @@
           {:else}
             <div class="grid place-content-center text-center">
               <p>Här var det tomt.</p>
-              <p class="pb-6">Dags att lägga till lite varor!</p>
+              <p class="pb-6">Kanske dags att testa något nytt?</p>
 
               <a
                 class={buttonVariants({ size: 'lg' })}
@@ -161,6 +161,7 @@
         <p>Betalning sker på plats med Swish eller kontant.</p>
         <!-- TODO: Add checkbox for accepting terms of service and privacy policy -->
         <!-- TODO: Add ToS and privacy policy pages -->
+        <!-- TODO: Add notice about cancellation and/or changes -->
       </div>
     {/if}
   </div>

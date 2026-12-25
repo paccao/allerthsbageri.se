@@ -1,11 +1,14 @@
 import { z } from 'zod'
-import { PersistedState } from 'runed'
-import type { PickupOccasion, Product } from './order-form.svelte'
-import type { ConfirmDialogState } from './confirm-dialog.svelte'
-import { weekdayAndDate } from '$lib/datetime'
-import { browser } from '$app/environment'
-import { replaceState } from '$app/navigation'
-import { tick } from 'svelte'
+// import { PersistedState } from 'runed'
+import type { ConfirmDialogState } from './confirm-dialog.svelte';
+
+import { weekdayAndDate } from '#lib/datetime.ts';
+import { browser } from '$app/env';
+import { goto } from '$app/navigation';
+import { tick } from 'svelte';
+import { createOrder } from '#lib/data/order.remote.ts';
+import { ok, err, type Result } from '#lib/result.ts';
+import { getPickupOccasionsWithDetails } from '#lib/data/pickup-occasion.remote.ts';
 
 const customerSchema = z.object({
   name: z.string().trim(),
@@ -13,24 +16,35 @@ const customerSchema = z.object({
   phone: z.e164(),
 })
 
+export type PickupOccasion = Awaited<
+  ReturnType<typeof getPickupOccasionsWithDetails>
+>[number]
+export type Product = PickupOccasion['products'][number]
+
 export type Order = {
   pickupOccasionId: number | null
   items: Record<Product['id'], number>
 }
 
 const orderedSteps = [
-  { id: 'varor', title: 'Välj upphämtningstillfälle och produkter' },
+  {
+    id: 'varor',
+    title: 'Välj upphämtningstillfälle och produkter'
+  },
+
   {
     id: 'order',
     title: 'Bekräfta beställning',
     nextButtonLabel: 'Beställ',
   },
-  { id: 'tack', title: 'Tack för din beställning!' },
-] as const
-const defaultStepId = orderedSteps[0].id
+  { id: 'tack', title: 'Tack för din beställning!' }
+] as const;
 
-export type StepId = (typeof orderedSteps)[number]['id']
-type Step = { id: StepId; title: string; nextButtonLabel?: string }
+const defaultStepId = orderedSteps[0].id;
+
+export type StepId = (typeof orderedSteps)[number]['id'];
+
+type Step = { id: StepId; title: string; nextButtonLabel?: string };
 
 const steps = orderedSteps.reduce(
   (acc, step) => {
@@ -50,8 +64,8 @@ function getConfirmDialogTexts(next: PickupOccasion) {
 function clearHash() {
   // Ensure SvelteKit router is initialized.
   tick().then(() => {
-    replaceState(window.location.pathname + window.location.search, {})
-  })
+    goto(window.location.pathname + window.location.search, { shallow: true, replace: true });
+  });
 }
 
 export class OrderState {
@@ -82,11 +96,25 @@ export class OrderState {
   })
   #customer = $state({
     current: {
-      name: '',
-      email: '',
-      phone: '',
+      name: 'Någon Testar',
+      email: 'nagon@testar.se',
+      phone: '+46701234567',
     },
   })
+
+  #isSubmitting = $state(false)
+  #isDelayed = $state(false)
+
+  /** A boolean indicating if the order is being submitted */
+  get isSubmitting() {
+    return this.#isSubmitting
+  }
+  /** A boolean indicating if the order submission is delayed. Useful to show loading states */
+  get isDelayed() {
+    return this.#isDelayed
+  }
+
+  createdOrder = $state<Awaited<ReturnType<typeof createOrder>>>()
 
   /**
    * If set, a confirmation dialog will be shown to prompt the user
@@ -138,22 +166,23 @@ export class OrderState {
   /** Maps stepIds to a boolean, indicating which steps are enabled */
   #enabledSteps = $derived(
     orderedSteps.reduce(
-      (enabledSteps, step) => {
+    (enabledSteps, step) => {
         enabledSteps[step.id] = this.#isStepEnabled(step.id)
         return enabledSteps
-      },
-      {} as Record<StepId, boolean>,
-    ),
-  )
-  stepId = $state(this.getStepIdFromHash(browser ? window.location.hash : ''))
-  step = $derived(steps[this.stepId])
-  stepIndex = $derived(orderedSteps.findIndex(({ id }) => id === this.stepId))
-  prevStepId = $derived(orderedSteps[this.stepIndex - 1]?.id)
-  nextStepId = $derived(orderedSteps[this.stepIndex + 1]?.id)
-  isLastStep = $derived(this.stepId === orderedSteps.at(-1)!.id)
+    },
+    {} as Record<StepId, boolean>
+  ));
 
-  constructor(pickupOccasions: PickupOccasion[]) {
-    this.pickupOccasions = pickupOccasions
+  stepId = $state(this.getStepIdFromHash(browser ? window.location.hash : ''));
+  step = $derived(steps[this.stepId]);
+  stepIndex = $derived(orderedSteps.findIndex(({ id }) => id === this.stepId));
+  prevStepId = $derived(orderedSteps[this.stepIndex - 1]?.id);
+  nextStepId = $derived(orderedSteps[this.stepIndex + 1]?.id);
+  isLastStep = $derived(this.stepId === orderedSteps.at(-1)!.id);
+  canSubmitOrder = $derived(!this.#isSubmitting && this.stepId === 'order' && this.#enabledSteps.tack);
+
+  async init() {
+    this.pickupOccasions = await getPickupOccasionsWithDetails()
   }
 
   getStepIdFromHash(hash: string) {
@@ -283,5 +312,32 @@ export class OrderState {
     } else {
       this.#order.current.items[id] = 0
     }
+  }
+
+  async submitOrder(): Promise<
+    Result<Awaited<ReturnType<typeof createOrder>>, Error>
+  > {
+    // TODO: Add integration test to ensure clicking multiple times will only create one order
+    this.#isSubmitting = true
+    const timeout = setTimeout(() => {
+      this.#isDelayed = true
+    }, 1000)
+    return createOrder({
+      orderItems: Object.entries(this.order.items).map(
+        ([productId, count]) => ({ productId: parseInt(productId), count }),
+      ),
+      customer: this.customer,
+      pickupOccasionId: this.order.pickupOccasionId!,
+    })
+      .then((order) => {
+        this.createdOrder = order
+        return ok(order)
+      })
+      .catch((error) => err(error))
+      .finally(() => {
+        clearTimeout(timeout)
+        this.#isSubmitting = false
+        this.#isDelayed = false
+      })
   }
 }

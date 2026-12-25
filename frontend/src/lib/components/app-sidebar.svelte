@@ -4,7 +4,7 @@
   import NavSecondary from './nav-secondary.svelte'
   import NavUser from './nav-user.svelte'
   import * as Sidebar from '$components/ui/sidebar/index.js'
-  import { getSettings } from '$lib/data/settings.remote'
+  import { getSettings } from '#lib/data/settings.remote.ts'
   import type { ComponentProps } from 'svelte'
   import allerthsBageriLogo from '$assets/allerths-bageri-logo.jpeg?enhanced'
 
