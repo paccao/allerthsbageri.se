@@ -42,9 +42,7 @@ export class SessionService {
   }
 
   parseSessionTokenFromCookie(request: FastifyRequest) {
-    const cookies = parseCookie(
-      (request.headers['cookie'] as string | undefined) ?? '',
-    )
+    const cookies = parseCookie((request.headers['cookie'] as string | undefined) ?? '')
     return cookies[apiConfig.sessionCookieName]
   }
 
@@ -92,11 +90,7 @@ export class SessionService {
     await this.#db.delete(sessionTable).where(eq(sessionTable.id, sessionId))
   }
 
-  setSessionTokenCookie(
-    reply: FastifyReply,
-    token: string,
-    expiresAt: Date,
-  ): void {
+  setSessionTokenCookie(reply: FastifyReply, token: string, expiresAt: Date): void {
     const cookie = `${apiConfig.sessionCookieName}=${token}; HttpOnly; SameSite=Strict; Expires=${expiresAt.toISOString()}; Path=/;`
 
     reply.header('Set-Cookie', apiConfig.env.DEV ? cookie : cookie + ' Secure;')
@@ -116,10 +110,7 @@ export type SessionValidationResult =
 const encoder = new TextEncoder()
 
 async function getSHA256Hash(input: string) {
-  const hashBuffer = await crypto.subtle.digest(
-    'SHA-256',
-    encoder.encode(input),
-  )
+  const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(input))
 
   return Array.from(new Uint8Array(hashBuffer))
     .map((item) => item.toString(16).padStart(2, '0'))

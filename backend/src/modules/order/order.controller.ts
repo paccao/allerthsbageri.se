@@ -16,8 +16,7 @@ export function createOrderController(
     let { customer, pickupOccasionId, statusId, orderItems } = request.body
 
     try {
-      const pickup =
-        await pickupOccasionService.getPickupOccasion(pickupOccasionId)
+      const pickup = await pickupOccasionService.getPickupOccasion(pickupOccasionId)
       if (!pickup) {
         throw new Error('Specified pickup occasion not found', {
           cause: { status: 400 },
@@ -38,8 +37,7 @@ export function createOrderController(
         })
       }
 
-      let orderStatus =
-        await orderStatusService.getOrderStatusOrDefault(statusId)
+      let orderStatus = await orderStatusService.getOrderStatusOrDefault(statusId)
 
       // TODO: Require valid customer authentication before handling requests to POST /api/orders
       // TODO: Create customer accounts and log in or sign up in a previous request.

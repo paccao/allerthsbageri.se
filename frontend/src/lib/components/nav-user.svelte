@@ -3,8 +3,7 @@
   import * as DropdownMenu from '$components/ui/dropdown-menu/index.js'
   import * as Sidebar from '$components/ui/sidebar/index.js'
 
-  let { user }: { user: { name: string; email: string; avatar: string } } =
-    $props()
+  let { user }: { user: { name: string; email: string; avatar: string } } = $props()
 
   const sidebar = Sidebar.useSidebar()
 </script>

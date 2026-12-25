@@ -1,7 +1,4 @@
-import type {
-  SQLiteTableWithColumns,
-  TableConfig,
-} from 'drizzle-orm/sqlite-core'
+import type { SQLiteTableWithColumns, TableConfig } from 'drizzle-orm/sqlite-core'
 import type { drizzle } from 'drizzle-orm/better-sqlite3'
 
 import * as schema from './schema.ts'
@@ -21,30 +18,27 @@ export const defaultBFFaccount: (typeof schema.userTable.$inferInsert)[] = [
 ]
 
 // Only 1 isDefault should be set to true
-export const defaultOrderStatuses: (typeof schema.orderStatusTable.$inferInsert)[] =
-  [
-    {
-      status: 'Skapad',
-      isDefault: true,
-      color: 'yellow',
-    },
-    {
-      status: 'Bekräftad',
-      color: 'blue',
-    },
-    {
-      status: 'Upphämtad',
-      color: 'green',
-    },
-    {
-      status: 'Avbokad',
-      color: 'red',
-    },
-  ]
+export const defaultOrderStatuses: (typeof schema.orderStatusTable.$inferInsert)[] = [
+  {
+    status: 'Skapad',
+    isDefault: true,
+    color: 'yellow',
+  },
+  {
+    status: 'Bekräftad',
+    color: 'blue',
+  },
+  {
+    status: 'Upphämtad',
+    color: 'green',
+  },
+  {
+    status: 'Avbokad',
+    color: 'red',
+  },
+]
 
-export function createSeedingUtils(
-  db: ReturnType<typeof drizzle<typeof schema>>,
-) {
+export function createSeedingUtils(db: ReturnType<typeof drizzle<typeof schema>>) {
   /**
    * Add seeding data to a table, but only if it's empty.
    */
@@ -72,9 +66,7 @@ export function createSeedingUtils(
   return { seedIfEmpty }
 }
 
-export async function addSeedingData(
-  db: ReturnType<typeof drizzle<typeof schema>>,
-) {
+export async function addSeedingData(db: ReturnType<typeof drizzle<typeof schema>>) {
   const { seedIfEmpty } = createSeedingUtils(db)
   await seedIfEmpty(schema.orderStatusTable, defaultOrderStatuses)
   await seedIfEmpty(schema.userTable, defaultBFFaccount)

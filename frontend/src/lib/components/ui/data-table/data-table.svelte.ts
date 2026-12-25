@@ -33,9 +33,7 @@ import {
  * </table>
  * ```
  */
-export function createSvelteTable<TData extends RowData>(
-  options: TableOptions<TData>,
-) {
+export function createSvelteTable<TData extends RowData>(options: TableOptions<TData>) {
   const resolvedOptions: TableOptionsResolved<TData> = mergeObjects(
     {
       state: {},
@@ -79,10 +77,7 @@ export function createSvelteTable<TData extends RowData>(
 }
 
 type MaybeThunk<T extends object> = T | (() => T | null | undefined)
-type Intersection<T extends readonly unknown[]> = (T extends [
-  infer H,
-  ...infer R,
-]
+type Intersection<T extends readonly unknown[]> = (T extends [infer H, ...infer R]
   ? H & Intersection<R>
   : unknown) & {}
 

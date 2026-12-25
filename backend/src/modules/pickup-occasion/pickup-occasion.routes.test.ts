@@ -22,8 +22,7 @@ suite('pickup occasion routes', () => {
   test('should be possible to create a pickup occasion when authenticated', async (t: TestContext) => {
     const pickup = {
       name: 'Särlatorgets marknad',
-      location:
-        'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
+      location: 'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
       orderStart: new Date('2025-08-23T08:00:00.000Z'),
       orderEnd: new Date('2025-08-28T17:00:00.000Z'),
       pickupStart: new Date('2025-08-29T09:00:00.000Z'),
@@ -42,13 +41,11 @@ suite('pickup occasion routes', () => {
     t.assert.strictEqual(response.statusCode, 201)
     t.assert.strictEqual(deserialized.name, pickup.name)
     t.assert.strictEqual(
-      new Date(deserialized.orderEnd).getTime() >
-        new Date(deserialized.orderStart).getTime(),
+      new Date(deserialized.orderEnd).getTime() > new Date(deserialized.orderStart).getTime(),
       true,
     )
     t.assert.strictEqual(
-      new Date(deserialized.pickupEnd).getTime() >
-        new Date(deserialized.pickupStart).getTime(),
+      new Date(deserialized.pickupEnd).getTime() > new Date(deserialized.pickupStart).getTime(),
       true,
     )
   })

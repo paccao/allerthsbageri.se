@@ -12,9 +12,6 @@
 <AvatarPrimitive.Fallback
   bind:ref
   data-slot="avatar-fallback"
-  class={cn(
-    'flex size-full items-center justify-center rounded-full bg-muted',
-    className,
-  )}
+  class={cn('flex size-full items-center justify-center rounded-full bg-muted', className)}
   {...restProps}
 />

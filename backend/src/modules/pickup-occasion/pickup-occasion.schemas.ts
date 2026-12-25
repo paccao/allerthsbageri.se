@@ -50,9 +50,7 @@ export const updatePickupOccasionBodySchema = z
     }
   })
 
-export type UpdatePickupOccasionBody = z.infer<
-  typeof updatePickupOccasionBodySchema
->
+export type UpdatePickupOccasionBody = z.infer<typeof updatePickupOccasionBodySchema>
 
 export const createPickupOccasionBodySchema = z
   .object({
@@ -79,6 +77,4 @@ export const createPickupOccasionBodySchema = z
     }
   })
 
-export type CreatePickupOccasionBody = z.infer<
-  typeof createPickupOccasionBodySchema
->
+export type CreatePickupOccasionBody = z.infer<typeof createPickupOccasionBodySchema>

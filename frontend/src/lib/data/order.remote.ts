@@ -19,9 +19,7 @@ const createOrderBodySchema = z.object({
   customer: createCustomerBodySchema,
   pickupOccasionId: z.int().min(1),
   statusId: z.int().min(1).optional(),
-  orderItems: z
-    .array(createOrderItemBodySchema)
-    .min(1, 'Must contain at least one order item'),
+  orderItems: z.array(createOrderItemBodySchema).min(1, 'Must contain at least one order item'),
 })
 
 export const createOrder = command(createOrderBodySchema, async (order) => {

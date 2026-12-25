@@ -55,12 +55,8 @@
     {#if import.meta.env.DEV}
       <div class="grid w-full grid-cols-[1fr_3fr_1fr] place-items-center gap-4">
         <div></div>
-        <div
-          class="grid grid-cols-[max-content_1fr] items-center justify-center gap-x-4"
-        >
-          <span class="col-span-full text-sm font-light tracking-widest">
-            Välkommen till
-          </span>
+        <div class="grid grid-cols-[max-content_1fr] items-center justify-center gap-x-4">
+          <span class="col-span-full text-sm font-light tracking-widest">Välkommen till</span>
           <enhanced:img
             src={allerthsBageriLogo}
             alt="Profilbild för Allerths Bageri"
@@ -75,10 +71,7 @@
           </h1>
         </div>
         <nav class="flex flex-col justify-center">
-          <a
-            href="/order"
-            class={cn([buttonVariants({ variant: 'outline', size: 'xl' })])}
-          >
+          <a href="/order" class={cn([buttonVariants({ variant: 'outline', size: 'xl' })])}>
             Beställ bröd
           </a>
         </nav>
@@ -94,9 +87,7 @@
             loading="eager"
             fetchpriority="high"
           />
-          <h1
-            class="inline-flex pt-2 font-display text-4xl font-bold sm:text-6xl"
-          >
+          <h1 class="inline-flex pt-2 font-display text-4xl font-bold sm:text-6xl">
             {siteName}
           </h1>
         </div>
@@ -120,9 +111,8 @@
           <div class="mx-auto max-w-sm text-center text-balance" id="intro">
             <h2 class="font-display text-3xl font-bold">Hantverksbröd</h2>
             <p class="pt-4">
-              Jag bakar med färskmalen kultursäd - exempelvis emmer eller
-              purpurvete. Emmer började odlas för 8000 år sedan och är en
-              korsning mellan enkorn och vildgräs.
+              Jag bakar med färskmalen kultursäd - exempelvis emmer eller purpurvete. Emmer började
+              odlas för 8000 år sedan och är en korsning mellan enkorn och vildgräs.
             </p>
           </div>
           <Divider class="my-8" />
@@ -134,9 +124,7 @@
             >
               Se <span class="whitespace-nowrap">nyheter</span>
             </a>
-            <h2 class="mt-8 text-center font-display text-3xl font-bold">
-              Kommande event
-            </h2>
+            <h2 class="mt-8 text-center font-display text-3xl font-bold">Kommande event</h2>
             <a
               href="#event"
               class="px-6 py-2 text-center text-xl text-green-500 underline underline-offset-2 hover:underline focus:text-green-500 focus:underline"
@@ -184,20 +172,17 @@
           </div>
 
           <article class="my-8 w-full px-4">
-            <h3 class="text-center font-display text-3xl font-bold">
-              Historia
-            </h3>
+            <h3 class="text-center font-display text-3xl font-bold">Historia</h3>
             <p class="mt-4">
               Min mormor och morfar, Sven och
-              <span class="whitespace-nowrap">Maj-Britt</span> Allerth hade ett
-              fantastiskt väldoftande och välfyllt bageri som skapade minnen för
-              livet. Det var fyllt med generationer av kunskap och engagemang.
+              <span class="whitespace-nowrap">Maj-Britt</span> Allerth hade ett fantastiskt
+              väldoftande och välfyllt bageri som skapade minnen för livet. Det var fyllt med
+              generationer av kunskap och engagemang.
             </p>
             <p class="mt-4">
-              Nu kommer morfars brödlådor med telefonnummer 14 till användning
-              igen. Med glädje och kärlek har Allerths bageri åter startat, det
-              ska fyllas med örter och bakverk från naturen, kombinerat med
-              musik i olika former.
+              Nu kommer morfars brödlådor med telefonnummer 14 till användning igen. Med glädje och
+              kärlek har Allerths bageri åter startat, det ska fyllas med örter och bakverk från
+              naturen, kombinerat med musik i olika former.
             </p>
           </article>
 
@@ -244,22 +229,20 @@
                   Nu lanserar Allerths bageri brödprenumeration!
                 </p>
                 <p class="mt-4 px-4 text-center">
-                  Du har nu möjlighet att starta en brödprenumeration: 2 till
-                  10/15 bröd per månad eller varannan månad så du är säker på
-                  att alltid ha tillgång till goda hantverksbröd.
+                  Du har nu möjlighet att starta en brödprenumeration: 2 till 10/15 bröd per månad
+                  eller varannan månad så du är säker på att alltid ha tillgång till goda
+                  hantverksbröd.
                 </p>
               </div>
             </article>
 
             <p class="mt-8 px-4 text-center">
-              Du kan just nu välja mellan ett ljusare surdegsbröd eller rågkraft
-              som bakas på enbart råg. Du kan avsluta din prenumeration när du
-              önskar dock senast tre hela arbetsdagar innan nästa leverans.
+              Du kan just nu välja mellan ett ljusare surdegsbröd eller rågkraft som bakas på enbart
+              råg. Du kan avsluta din prenumeration när du önskar dock senast tre hela arbetsdagar
+              innan nästa leverans.
             </p>
 
-            <p class="mt-8 px-4 text-center">
-              Boka din prenumeration via mejl: <EncryptedEmail />
-            </p>
+            <p class="mt-8 px-4 text-center">Boka din prenumeration via mejl: <EncryptedEmail /></p>
 
             <div class="mt-8 flex justify-center">
               <enhanced:img
@@ -281,15 +264,14 @@
             </p>
 
             <p class="mt-8 px-4 text-center">
-              Skulle du vilja ha en unik gåva att ge till den där, du vet, som
-              "redan har allt". Vad ska vi ge som present? Ett exklusivt
-              hantverksbröd, designat för just den/de personerna kan vara något
-              alldeles extra att ge till dina vänner.
+              Skulle du vilja ha en unik gåva att ge till den där, du vet, som "redan har allt". Vad
+              ska vi ge som present? Ett exklusivt hantverksbröd, designat för just den/de
+              personerna kan vara något alldeles extra att ge till dina vänner.
             </p>
 
             <p class="mt-8 px-4 text-center">
-              Jag specialdesignar gärna ditt bröd med det utseende vi kommer
-              fram till tillsammans. Hör av dig via mail så tar vi det därifrån:
+              Jag specialdesignar gärna ditt bröd med det utseende vi kommer fram till tillsammans.
+              Hör av dig via mail så tar vi det därifrån:
               <EncryptedEmail />
             </p>
 
@@ -302,9 +284,9 @@
             <Divider />
 
             <p class="mt-8 px-4 text-center">
-              Allerths bageri har tilldelats ett microstöd från Leader Sjuhärad
-              "förstudie i entreprenörskap" för att kunna utöka bageriets
-              verksamhet. Dessutom fokus på miljö och hållbarhet.
+              Allerths bageri har tilldelats ett microstöd från Leader Sjuhärad "förstudie i
+              entreprenörskap" för att kunna utöka bageriets verksamhet. Dessutom fokus på miljö och
+              hållbarhet.
             </p>
 
             <div class="mt-8 flex justify-center">
@@ -330,8 +312,8 @@
 
               <ul class="list-inside list-disc space-y-2 px-4 xs:pl-0">
                 <li>
-                  Torsdagar från kl 09.00 finns färskt surdegsbröd vid Tolkabro
-                  handel. Kolla instagram för eventuella ändringar
+                  Torsdagar från kl 09.00 finns färskt surdegsbröd vid Tolkabro handel. Kolla
+                  instagram för eventuella ändringar
                   <a
                     href={instagramProfileLink}
                     target="_blank"
@@ -361,9 +343,7 @@
           <Divider />
 
           <article class="my-4 w-full px-4 pt-4" id="event">
-            <h4 class="mb-4 text-center font-display text-2xl">
-              Kommande event:
-            </h4>
+            <h4 class="mb-4 text-center font-display text-2xl">Kommande event:</h4>
 
             <section>
               <div class="my-8 grid justify-center">
@@ -382,9 +362,8 @@
               </h2>
               <div class="flex justify-center">
                 <p class="my-2 max-w-screen-sm">
-                  Nya kurser kontinuerligt i hur du bakar surdegsbröd. Vi lär
-                  oss mata surdegen, forma och snitta bröd. Sätta en ny deg som
-                  du kan grädda hemma nästa dag.
+                  Nya kurser kontinuerligt i hur du bakar surdegsbröd. Vi lär oss mata surdegen,
+                  forma och snitta bröd. Sätta en ny deg som du kan grädda hemma nästa dag.
                 </p>
               </div>
 
@@ -392,10 +371,9 @@
 
               <div class="flex justify-center">
                 <p class="my-2 max-w-screen-sm">
-                  Till lunch blir du bjuden på surdegspizza. I kursavgiften
-                  ingår även kaffe/te, färskpressad juice, en snittkniv och en
-                  skål att frakta brödet i. Om du vill får du även med en liten
-                  surdegsstarter hem.
+                  Till lunch blir du bjuden på surdegspizza. I kursavgiften ingår även kaffe/te,
+                  färskpressad juice, en snittkniv och en skål att frakta brödet i. Om du vill får
+                  du även med en liten surdegsstarter hem.
                 </p>
               </div>
 
@@ -414,14 +392,10 @@
                   <span>09.30 - 13.30 eller tills vi känner oss klara.</span>
                 </p>
                 <p class="my-2">
-                  <span class="font-bold">Kursavgift:</span> 1200 kr, betalas
-                  via Swish i samband med anmälan. Vid överenskommelse kontant
-                  betalning på plats.
+                  <span class="font-bold">Kursavgift:</span> 1200 kr, betalas via Swish i samband
+                  med anmälan. Vid överenskommelse kontant betalning på plats.
                 </p>
-                <p class="my-2">
-                  <span class="font-bold">Var:</span> Equmeniakyrkans kök,
-                  Hökerum
-                </p>
+                <p class="my-2"><span class="font-bold">Var:</span> Equmeniakyrkans kök, Hökerum</p>
                 <p class="text-center font-bold">Anmälan & frågor:</p>
                 <div class="flex justify-center text-center">
                   <EncryptedEmail />
@@ -467,12 +441,11 @@
                   </a>
                 </p>
                 <p class="mx-auto my-4 max-w-screen-sm italic">
-                  🤍 "Att använda den egna rösten förstärker upplevelsen av frid
-                  och lugn vid saxofonmeditationen." /Lars
+                  🤍 "Att använda den egna rösten förstärker upplevelsen av frid och lugn vid
+                  saxofonmeditationen." /Lars
                 </p>
                 <p class="mx-auto my-4 max-w-screen-sm italic">
-                  🤍 "En helt fantastisk upplevelse av ljud som bara tog tag i
-                  en!" /Egon
+                  🤍 "En helt fantastisk upplevelse av ljud som bara tog tag i en!" /Egon
                 </p>
               </div>
 
@@ -493,9 +466,7 @@
                   <span class="font-bold">Investering:</span>
                   220 kr
                 </p>
-                <p class="mt-2 text-center font-bold">
-                  ✨ Välkommen med din anmälan till:
-                </p>
+                <p class="mt-2 text-center font-bold">✨ Välkommen med din anmälan till:</p>
                 <div class="flex justify-center text-center">
                   <EncryptedEmail />
                 </div>
@@ -513,8 +484,7 @@
               </h2>
               <div class="flex flex-col justify-center">
                 <p class="my-2 max-w-screen-sm text-center">
-                  Informationen om dessa har blivit flyttade till sin egen
-                  hemsida:
+                  Informationen om dessa har blivit flyttade till sin egen hemsida:
                   <a
                     href="https://www.sacredvardamusic.se/"
                     target="_blank"
@@ -535,9 +505,8 @@
               </h2>
               <div class="flex justify-center">
                 <p class="max-w-screen-sm">
-                  Kom med och lär dig om våra vanligaste örter/läkeväxter. Hur
-                  bereds de? Hur använder du dem på bästa sätt i din matlagning
-                  eller som läkeväxt.
+                  Kom med och lär dig om våra vanligaste örter/läkeväxter. Hur bereds de? Hur
+                  använder du dem på bästa sätt i din matlagning eller som läkeväxt.
                 </p>
               </div>
 
@@ -557,10 +526,9 @@
               </div>
               <div class="flex justify-center">
                 <p class="max-w-screen-sm">
-                  Nya örtvandringar planeras framöver. Hembygdsgården i
-                  Algutstorp, Rångedala. Kläder efter väder och sittunderlag
-                  medtages. Ni bjuds på örtte och hembakat bröd fyllt med örter
-                  och ost.
+                  Nya örtvandringar planeras framöver. Hembygdsgården i Algutstorp, Rångedala.
+                  Kläder efter väder och sittunderlag medtages. Ni bjuds på örtte och hembakat bröd
+                  fyllt med örter och ost.
                 </p>
               </div>
               <p class="my-2 text-center">Pris 350kr. Betalas på plats.</p>
@@ -592,25 +560,20 @@
             <Divider />
 
             <section>
-              <h3 class="mb-4 font-display text-3xl font-bold">
-                Övrigt smått & gott
-              </h3>
+              <h3 class="mb-4 font-display text-3xl font-bold">Övrigt smått & gott</h3>
               <ul class="list-inside list-disc space-y-2">
+                <li>Torsdagar från cirka 09:30 finns det färskt bröd vid Handlarn Tolkabro</li>
                 <li>
-                  Torsdagar från cirka 09:30 finns det färskt bröd vid Handlarn
-                  Tolkabro
-                </li>
-                <li>
-                  Vissa lördagar säljer jag mitt hantverksbröd direkt vid
-                  bageriet, för exakt info om försäljningen följ på instagram
+                  Vissa lördagar säljer jag mitt hantverksbröd direkt vid bageriet, för exakt info
+                  om försäljningen följ på instagram
                   <a
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
                   >
                     @allerthsbageri
-                  </a>. Ett surdegsbröd bakat på kultursäd, så som Emmer och
-                  vetemjöl special. Du kan beställa via <EncryptedEmail />.
+                  </a>. Ett surdegsbröd bakat på kultursäd, så som Emmer och vetemjöl special. Du
+                  kan beställa via <EncryptedEmail />.
                 </li>
               </ul>
             </section>
@@ -619,9 +582,7 @@
           <Divider class="my-8" />
 
           <article class="my-4" id="om-mig">
-            <h3 class="mb-4 text-center font-display text-3xl font-bold">
-              Om mig
-            </h3>
+            <h3 class="mb-4 text-center font-display text-3xl font-bold">Om mig</h3>
             <div class="my-4 flex justify-center px-4">
               <enhanced:img
                 class="h-auto max-h-[500px] w-auto rounded-md object-cover shadow-md"
@@ -631,9 +592,8 @@
             </div>
             <div class="flex justify-center">
               <p class="max-w-screen-sm p-4" id="friskvård">
-                Maggan Allerth heter jag och är utbildad musiklärare,
-                kyrkomusiker och örtpedagog. Älskar surdegsbröd, örter och
-                körmusik. Glädjen över att få människor att må bra via
+                Maggan Allerth heter jag och är utbildad musiklärare, kyrkomusiker och örtpedagog.
+                Älskar surdegsbröd, örter och körmusik. Glädjen över att få människor att må bra via
                 surdegsbröd, musik och läkeväxter är min drivkraft.
               </p>
             </div>
@@ -646,17 +606,14 @@
               alt="Bunke med örter."
             />
             <div class="mt-4 pr-4">
-              <h3 class="text-center font-display text-3xl font-bold">
-                Örter & bakverk
-              </h3>
+              <h3 class="text-center font-display text-3xl font-bold">Örter & bakverk</h3>
               <p class="mt-4 px-4 text-center">
-                I naturen finns mängder av läkeörter som förbättrar vår hälsa på
-                ett hållbart sätt.
+                I naturen finns mängder av läkeörter som förbättrar vår hälsa på ett hållbart sätt.
               </p>
               <p class="col-span-2 px-4 pt-8 xs:text-center">
-                Ta vara på det naturen ger, både som mat och stödjande för vissa
-                symptom. När våren kommer och färska örter spirar då tycker jag
-                mycket om att integrera örter i surdegsbröden.
+                Ta vara på det naturen ger, både som mat och stödjande för vissa symptom. När våren
+                kommer och färska örter spirar då tycker jag mycket om att integrera örter i
+                surdegsbröden.
               </p>
             </div>
           </article>

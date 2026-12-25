@@ -21,9 +21,7 @@ if (!apiConfig.env.TEST) {
  * @param overrides Optionally pass in specific implementations you want to use.
  * @returns An app instance
  */
-export async function startTestApp(
-  overrides?: IDIContainer<Partial<Dependencies>>,
-) {
+export async function startTestApp(overrides?: IDIContainer<Partial<Dependencies>>) {
   return startApp(await getTestDeps(overrides))
 }
 
@@ -94,11 +92,7 @@ export function getTestingUtils(app: FastifyInstance) {
    *
    * @returns A session cookie
    */
-  async function createAdminUser(body: {
-    username: string
-    name: string
-    password: string
-  }) {
+  async function createAdminUser(body: { username: string; name: string; password: string }) {
     const response = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-up',

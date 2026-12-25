@@ -38,10 +38,7 @@
         <AlertDialog.Description>{dialog.description}</AlertDialog.Description>
       </AlertDialog.Header>
       <AlertDialog.Footer>
-        <AlertDialog.Cancel
-          ref={cancelButton}
-          onclick={() => dialog.onResult(false)}
-        >
+        <AlertDialog.Cancel ref={cancelButton} onclick={() => dialog.onResult(false)}>
           {dialog.cancelLabel ?? 'Avbryt'}
         </AlertDialog.Cancel>
         <AlertDialog.Action onclick={() => dialog.onResult(true)}>

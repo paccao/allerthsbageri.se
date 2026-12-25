@@ -28,13 +28,10 @@ export const getPickupOccasionsWithDetails = query(async () => {
     const mergedProducts = products.data
       .filter((product) => product.pickupOccasionId === pickupOccasion.id)
       .map((product) => {
-        const details = productDetails.data.find(
-          (detail) => detail.id === product.productDetailsId,
-        )
+        const details = productDetails.data.find((detail) => detail.id === product.productDetailsId)
         if (!details) {
           throw new Error(
-            'Oväntat fel, vi jobbar på det. Saknar productdetaljer för produktID: ' +
-              product.id,
+            'Oväntat fel, vi jobbar på det. Saknar productdetaljer för produktID: ' + product.id,
           )
         }
 

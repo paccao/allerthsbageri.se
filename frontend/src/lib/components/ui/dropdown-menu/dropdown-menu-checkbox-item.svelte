@@ -27,15 +27,11 @@
   {...restProps}
 >
   {#snippet children({ checked, indeterminate })}
-    <span
-      class="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center"
-    >
+    <span class="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center">
       {#if indeterminate}
         <span class="i-[lucide--check] size-4"></span>
       {:else}
-        <span
-          class={cn('i-[lucide--check] size-4', !checked && 'text-transparent')}
-        ></span>
+        <span class={cn('i-[lucide--check] size-4', !checked && 'text-transparent')}></span>
       {/if}
     </span>
     {@render childrenProp?.()}

@@ -12,11 +12,7 @@ export class AuthService {
     this.#db = db
   }
 
-  async signUpUser({
-    username,
-    password,
-    name,
-  }: typeof userTable.$inferInsert) {
+  async signUpUser({ username, password, name }: typeof userTable.$inferInsert) {
     const [existingUser] = await this.#db
       .select()
       .from(userTable)
@@ -52,11 +48,7 @@ export class AuthService {
 
     const isValidPassword =
       existingUser &&
-      (await verify(
-        existingUser.password,
-        password,
-        apiConfig.passwordHashingConfig,
-      ))
+      (await verify(existingUser.password, password, apiConfig.passwordHashingConfig))
 
     if (!existingUser || !isValidPassword) {
       return { error: 'Invalid username or password', status: 422 }

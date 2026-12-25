@@ -20,9 +20,7 @@ suite('DIContainer typescript type resolution', () => {
   })
 
   test('it overrides the type', () => {
-    const container = new DIContainer()
-      .add('a', () => 'string')
-      .update('a', () => new Date())
+    const container = new DIContainer().add('a', () => 'string').update('a', () => new Date())
 
     expectTypeOf<Date>(container.a)
   })

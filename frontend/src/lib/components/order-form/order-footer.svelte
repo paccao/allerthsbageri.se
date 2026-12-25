@@ -19,9 +19,7 @@
   }
 </script>
 
-<footer
-  class="fixed right-0 bottom-0 left-0 z-50 flex w-full justify-center bg-background"
->
+<footer class="fixed right-0 bottom-0 left-0 z-50 flex w-full justify-center bg-background">
   <div
     class="pointer-events-none fixed right-0 bottom-14 left-0 z-20 h-8 w-full bg-linear-to-t from-black/5 to-transparent"
   ></div>
@@ -37,17 +35,14 @@
           buttonVariants({ variant: 'outline', size: 'lg' }),
         ])}
       >
-        <span class="i-[lucide--chevron-left] size-4"></span
-        ><span>Tillbaka</span>
+        <span class="i-[lucide--chevron-left] size-4"></span><span>Tillbaka</span>
       </a>
     {:else}
       <div></div>
     {/if}
 
     <div>
-      <span class="text-sm xs:hidden">
-        {ctx.stepIndex + 1}/{ctx.visibleSteps.length}
-      </span>
+      <span class="text-sm xs:hidden">{ctx.stepIndex + 1}/{ctx.visibleSteps.length}</span>
 
       <nav class="hidden items-center gap-1 xs:flex">
         {#each ctx.visibleSteps as { id, title }}
@@ -55,9 +50,7 @@
           <a
             class={cn([
               'size-4 rounded-full border border-black select-none',
-              id === ctx.stepId
-                ? 'bg-black'
-                : 'hover:bg-black/20 focus:bg-black/20',
+              id === ctx.stepId ? 'bg-black' : 'hover:bg-black/20 focus:bg-black/20',
               !enabled && 'pointer-events-none border-black/50 opacity-50',
             ])}
             href={enabled ? `#${id}` : 'javascript:void(0)'}
@@ -68,9 +61,7 @@
     </div>
 
     {#if ctx.nextStepId}
-      {const enabled = $derived(
-        ctx.canNavigateToStep(ctx.nextStepId) && !ctx.isSubmitting,
-      )}
+      {const enabled = $derived(ctx.canNavigateToStep(ctx.nextStepId) && !ctx.isSubmitting)}
       <a
         href={enabled ? `#${ctx.nextStepId}` : 'javascript:void(0)'}
         class={cn([
@@ -86,9 +77,7 @@
         {:else if ctx.step.nextButtonLabel}
           <span>{ctx.step.nextButtonLabel}</span>
         {:else}
-          <span>Gå vidare</span><span
-            class="i-[lucide--chevron-right] size-4"
-          ></span>
+          <span>Gå vidare</span><span class="i-[lucide--chevron-right] size-4"></span>
         {/if}
       </a>
     {:else}

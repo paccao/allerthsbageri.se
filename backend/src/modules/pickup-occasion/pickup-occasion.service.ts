@@ -49,10 +49,7 @@ export class PickupOccasionService {
     return results[0]!
   }
 
-  async updatePickupOccasion(
-    id: number,
-    data: Partial<typeof pickupOccasionTable.$inferInsert>,
-  ) {
+  async updatePickupOccasion(id: number, data: Partial<typeof pickupOccasionTable.$inferInsert>) {
     const results = await this.#db
       .update(pickupOccasionTable)
       .set(data)

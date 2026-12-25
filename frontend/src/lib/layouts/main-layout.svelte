@@ -11,12 +11,7 @@
     children?: Snippet
   }
 
-  let {
-    class: className,
-    header = false,
-    footer = false,
-    children,
-  }: Props = $props()
+  let { class: className, header = false, footer = false, children }: Props = $props()
 </script>
 
 {#if header}

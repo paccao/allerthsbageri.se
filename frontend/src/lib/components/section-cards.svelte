@@ -9,9 +9,7 @@
   <Card.Root class="@container/card">
     <Card.Header>
       <Card.Description>Total Revenue</Card.Description>
-      <Card.Title
-        class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl"
-      >
+      <Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
         $1,250.00
       </Card.Title>
       <Card.Action>
@@ -32,9 +30,7 @@
   <Card.Root class="@container/card">
     <Card.Header>
       <Card.Description>New Customers</Card.Description>
-      <Card.Title
-        class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl"
-      >
+      <Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
         1,234
       </Card.Title>
       <Card.Action>
@@ -55,9 +51,7 @@
   <Card.Root class="@container/card">
     <Card.Header>
       <Card.Description>Active Accounts</Card.Description>
-      <Card.Title
-        class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl"
-      >
+      <Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
         45,678
       </Card.Title>
       <Card.Action>
@@ -78,9 +72,7 @@
   <Card.Root class="@container/card">
     <Card.Header>
       <Card.Description>Growth Rate</Card.Description>
-      <Card.Title
-        class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl"
-      >
+      <Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
         4.5%
       </Card.Title>
       <Card.Action>

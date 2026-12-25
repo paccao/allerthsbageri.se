@@ -90,10 +90,7 @@
         event.currentTarget.value = max.toString()
       }
     }}
-    class={cn([
-      inputClasses,
-      'reset-style h-full border-0 p-0 text-center text-base! shadow-none',
-    ])}
+    class={cn([inputClasses, 'reset-style h-full border-0 p-0 text-center text-base! shadow-none'])}
   />
   <Button
     size="icon"

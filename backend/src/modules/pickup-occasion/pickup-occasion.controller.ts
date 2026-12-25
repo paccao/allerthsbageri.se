@@ -8,19 +8,14 @@ import type { DependencyContainer } from '#src/di-container.ts'
 export function createPickupOccasionController(
   pickupOccasionService: DependencyContainer['pickupOccasionService'],
 ) {
-  async function listPickupOccasionsHandler(
-    request: FastifyRequest,
-    reply: FastifyReply,
-  ) {
+  async function listPickupOccasionsHandler(request: FastifyRequest, reply: FastifyReply) {
     try {
       const pickups = await pickupOccasionService.listPickupOccasions()
 
       return pickups
     } catch (error: any) {
       request.log.error(error, error?.message)
-      return reply
-        .code(500)
-        .send({ message: 'Failed to list pickup occasions' })
+      return reply.code(500).send({ message: 'Failed to list pickup occasions' })
     }
   }
 
@@ -28,8 +23,7 @@ export function createPickupOccasionController(
     request: FastifyRequest<{ Body: CreatePickupOccasionBody }>,
     reply: FastifyReply,
   ) {
-    const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } =
-      request.body
+    const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } = request.body
 
     try {
       const pickup = await pickupOccasionService.createPickupOccasion({
@@ -43,9 +37,7 @@ export function createPickupOccasionController(
       return reply.code(201).send(pickup)
     } catch (error: any) {
       request.log.error(error, error?.message)
-      return reply
-        .code(500)
-        .send({ message: 'Failed to create pickup occasion' })
+      return reply.code(500).send({ message: 'Failed to create pickup occasion' })
     }
   }
 
@@ -56,34 +48,26 @@ export function createPickupOccasionController(
     }>,
     reply: FastifyReply,
   ) {
-    const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } =
-      request.body
+    const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } = request.body
 
     try {
-      const pickup = await pickupOccasionService.updatePickupOccasion(
-        request.params.id,
-        {
-          name,
-          location,
-          orderStart: orderStart?.toISOString(),
-          orderEnd: orderEnd?.toISOString(),
-          pickupStart: pickupStart?.toISOString(),
-          pickupEnd: pickupEnd?.toISOString(),
-        },
-      )
+      const pickup = await pickupOccasionService.updatePickupOccasion(request.params.id, {
+        name,
+        location,
+        orderStart: orderStart?.toISOString(),
+        orderEnd: orderEnd?.toISOString(),
+        pickupStart: pickupStart?.toISOString(),
+        pickupEnd: pickupEnd?.toISOString(),
+      })
 
       if (!pickup) {
-        return reply
-          .code(404)
-          .send({ message: 'Pickup occasion does not exist' })
+        return reply.code(404).send({ message: 'Pickup occasion does not exist' })
       }
 
       return pickup
     } catch (error: any) {
       request.log.error(error, error?.message)
-      return reply
-        .code(500)
-        .send({ message: 'Failed to update pickup occasion' })
+      return reply.code(500).send({ message: 'Failed to update pickup occasion' })
     }
   }
 

@@ -32,11 +32,7 @@ export async function getEncryptedPayload(content: string, password: string) {
 
   const iv = webcrypto.getRandomValues(new Uint8Array(16))
   const ciphertext = new Uint8Array(
-    await webcrypto.subtle.encrypt(
-      { name: 'AES-GCM', iv },
-      key,
-      encoder.encode(content),
-    ),
+    await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(content)),
   )
   const totalLength = salt.length + iv.length + ciphertext.length
   const mergedData = new Uint8Array(totalLength)

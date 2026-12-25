@@ -57,9 +57,7 @@ export const sessionPlugin: FastifyPluginAsync = fp(async (app) => {
           if (serviceUsers.length === 1) {
             bffServiceUser = serviceUsers[0]
           } else {
-            throw new Error(
-              'Unexpected amount of BFF service account users ' + serviceUsers,
-            )
+            throw new Error('Unexpected amount of BFF service account users ' + serviceUsers)
           }
         }
 
@@ -76,8 +74,7 @@ export const sessionPlugin: FastifyPluginAsync = fp(async (app) => {
     const token = sessionService.parseSessionTokenFromCookie(request)
 
     if (token) {
-      const { session, user, refreshed } =
-        await sessionService.validateSessionToken(token)
+      const { session, user, refreshed } = await sessionService.validateSessionToken(token)
       if (session) {
         request.user = user
 
@@ -95,14 +92,12 @@ export const sessionPlugin: FastifyPluginAsync = fp(async (app) => {
  * Plugin to ensure the user is authenticated.
  * All routes registered after this plugin will require authentication.
  */
-export const authenticationRequiredPlugin: FastifyPluginAsync = fp(
-  async (app) => {
-    app.addHook('onRequest', (request, reply, done) => {
-      if (!request.user) {
-        reply.code(401).send({ message: 'Unauthorized' })
-      }
+export const authenticationRequiredPlugin: FastifyPluginAsync = fp(async (app) => {
+  app.addHook('onRequest', (request, reply, done) => {
+    if (!request.user) {
+      reply.code(401).send({ message: 'Unauthorized' })
+    }
 
-      done()
-    })
-  },
-)
+    done()
+  })
+})

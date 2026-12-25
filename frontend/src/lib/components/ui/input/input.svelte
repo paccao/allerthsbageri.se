@@ -16,20 +16,14 @@
 </script>
 
 <script lang="ts">
-  import type {
-    HTMLInputAttributes,
-    HTMLInputTypeAttribute,
-  } from 'svelte/elements'
+  import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements'
   import { cn, type WithElementRef } from '#lib/utils.js'
 
   type InputType = Exclude<HTMLInputTypeAttribute, 'file'>
 
   type Props = WithElementRef<
     Omit<HTMLInputAttributes, 'type'> &
-      (
-        | { type: 'file'; files?: FileList }
-        | { type?: InputType; files?: undefined }
-      )
+      ({ type: 'file'; files?: FileList } | { type?: InputType; files?: undefined })
   >
 
   let {
@@ -47,13 +41,7 @@
   <input
     bind:this={ref}
     data-slot={dataSlot}
-    class={cn(
-      fileInputClasses,
-      baseClasses,
-      focusClasses,
-      ariaClasses,
-      className,
-    )}
+    class={cn(fileInputClasses, baseClasses, focusClasses, ariaClasses, className)}
     type="file"
     bind:files
     bind:value

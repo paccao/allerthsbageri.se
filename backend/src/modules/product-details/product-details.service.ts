@@ -36,10 +36,7 @@ export class ProductDetailsService {
     return results[0]!
   }
 
-  async updateProductDetails(
-    id: number,
-    data: Partial<typeof productDetailsTable.$inferInsert>,
-  ) {
+  async updateProductDetails(id: number, data: Partial<typeof productDetailsTable.$inferInsert>) {
     const results = await this.#db
       .update(productDetailsTable)
       .set(data)

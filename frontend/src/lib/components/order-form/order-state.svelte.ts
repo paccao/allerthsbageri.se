@@ -16,9 +16,7 @@ const customerSchema = z.object({
   phone: z.e164(),
 })
 
-export type PickupOccasion = Awaited<
-  ReturnType<typeof getPickupOccasionsWithDetails>
->[number]
+export type PickupOccasion = Awaited<ReturnType<typeof getPickupOccasionsWithDetails>>[number]
 export type Product = PickupOccasion['products'][number]
 
 export type Order = {
@@ -143,9 +141,7 @@ export class OrderState {
   pickupOccasions: PickupOccasion[] = $state([])
   /** Currently selected pickupOccasion */
   pickupOccasion?: PickupOccasion = $derived(
-    this.pickupOccasions.find(
-      ({ id }) => id === this.#order.current.pickupOccasionId,
-    ),
+    this.pickupOccasions.find(({ id }) => id === this.#order.current.pickupOccasionId),
   )
 
   #validators: Record<StepId, () => boolean> = {
@@ -163,9 +159,7 @@ export class OrderState {
   visibleSteps = orderedSteps.slice(0, -1)
 
   /** Stores a boolean for each step, indicating which steps are valid */
-  #validatedSteps = $derived(
-    orderedSteps.map(({ id }) => this.#validators[id]()),
-  )
+  #validatedSteps = $derived(orderedSteps.map(({ id }) => this.#validators[id]()))
   /** Maps stepIds to a boolean, indicating which steps are enabled */
   #enabledSteps = $derived(
     orderedSteps.reduce(
@@ -243,9 +237,7 @@ export class OrderState {
 
     if (this.hasSelectedProducts()) {
       this.#confirmDialog = {
-        ...getConfirmDialogTexts(
-          this.pickupOccasions.find((p) => p.id === id)!,
-        ),
+        ...getConfirmDialogTexts(this.pickupOccasions.find((p) => p.id === id)!),
         onResult: (confirmed) => {
           if (confirmed) {
             this.#selectPickupOccasion(id)
@@ -292,9 +284,7 @@ export class OrderState {
 
     if (this.hasSelectedProducts()) {
       this.#confirmDialog = {
-        ...getConfirmDialogTexts(
-          this.pickupOccasions.find((p) => p.id === pickupId)!,
-        ),
+        ...getConfirmDialogTexts(this.pickupOccasions.find((p) => p.id === pickupId)!),
         onResult: (confirmed) => {
           if (confirmed) {
             this.#selectPickupOccasion(pickupId)
@@ -320,21 +310,17 @@ export class OrderState {
     }
   }
 
-  async submitOrder(): Promise<
-    Result<Awaited<ReturnType<typeof createOrder>>, Error>
-  > {
+  async submitOrder(): Promise<Result<Awaited<ReturnType<typeof createOrder>>, Error>> {
     // TODO: Add integration test to ensure clicking multiple times will only create one order
     this.#isSubmitting = true
     const timeout = setTimeout(() => {
       this.#isDelayed = true
     }, 1000)
     return createOrder({
-      orderItems: Object.entries(this.order.items).map(
-        ([productId, count]) => ({
-          productId: parseInt(productId),
-          count,
-        }),
-      ),
+      orderItems: Object.entries(this.order.items).map(([productId, count]) => ({
+        productId: parseInt(productId),
+        count,
+      })),
       customer: this.customer,
       pickupOccasionId: this.order.pickupOccasionId!,
     })

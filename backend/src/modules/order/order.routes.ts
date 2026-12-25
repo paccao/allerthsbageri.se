@@ -1,10 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 
-import {
-  type CreateOrderBody,
-  createOrderBodySchema,
-  getOrderSchema,
-} from './order.schemas.ts'
+import { type CreateOrderBody, createOrderBodySchema, getOrderSchema } from './order.schemas.ts'
 import { getTags } from '#config/openapi.ts'
 import { getErrorResponseSchemas } from '#utils/common.schemas.ts'
 

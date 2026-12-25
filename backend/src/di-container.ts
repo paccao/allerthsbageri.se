@@ -87,9 +87,7 @@ export function createDependencyContainer(
     )
     // Customer
     .add('customerService', ({ db }) => new CustomerService(db))
-    .add('customerController', ({ customerService }) =>
-      createCustomerController(customerService),
-    )
+    .add('customerController', ({ customerService }) => createCustomerController(customerService))
     // Pickup Occasion
     .add('pickupOccasionService', ({ db }) => new PickupOccasionService(db))
     .add('pickupOccasionController', ({ pickupOccasionService }) =>
@@ -102,21 +100,14 @@ export function createDependencyContainer(
     )
     // Product
     .add('productService', ({ db, log }) => new ProductService(db, log))
-    .add('productController', ({ productService }) =>
-      createProductController(productService),
-    )
+    .add('productController', ({ productService }) => createProductController(productService))
     // Order Status
     .add('orderStatusService', ({ db, log }) => new OrderStatusService(db, log))
     // Order
     .add('orderService', ({ db }) => new OrderService(db))
     .add(
       'orderController',
-      ({
-        orderService,
-        orderStatusService,
-        pickupOccasionService,
-        customerService,
-      }) =>
+      ({ orderService, orderStatusService, pickupOccasionService, customerService }) =>
         createOrderController(
           orderService,
           orderStatusService,

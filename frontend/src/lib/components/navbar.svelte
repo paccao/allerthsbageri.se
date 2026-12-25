@@ -24,10 +24,7 @@
   <ul class="flex items-center gap-4">
     {#if page.route.id !== '/order'}
       <li>
-        <a
-          href="/order"
-          class={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
-        >
+        <a href="/order" class={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}>
           Beställ ditt bröd!
         </a>
       </li>

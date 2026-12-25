@@ -1,11 +1,7 @@
 import { before, suite, test, type TestContext } from 'node:test'
 
 import { getTestingUtils, startTestApp } from '#utils/testing-utils.ts'
-import type {
-  CreateProductBody,
-  Product,
-  UpdateProductBody,
-} from './product.schemas.ts'
+import type { CreateProductBody, Product, UpdateProductBody } from './product.schemas.ts'
 
 const app = await startTestApp()
 
@@ -35,8 +31,7 @@ suite('product routes', () => {
 
     const productDetails = {
       name: 'testkaka',
-      description:
-        'En kaka gjord på surdeg med konsistensen av en kladdkaka och test',
+      description: 'En kaka gjord på surdeg med konsistensen av en kladdkaka och test',
       image: 'https://allerthsbageri.se/static/bild123',
       vatPercentage: 16,
     }
@@ -166,8 +161,7 @@ suite('product routes', () => {
 
     const pickup = {
       name: 'Särlatorgets marknad',
-      location:
-        'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
+      location: 'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
       orderStart: new Date('2025-08-23T08:00:00.000Z'),
       orderEnd: new Date('2025-08-28T17:00:00.000Z'),
       pickupStart: new Date('2025-08-29T09:00:00.000Z'),
@@ -273,8 +267,7 @@ suite('product routes', () => {
   test('products can be updated', async (t: TestContext) => {
     const productDetails = {
       name: 'testkaka',
-      description:
-        'En kaka gjord på surdeg med konsistensen av en kladdkaka och test',
+      description: 'En kaka gjord på surdeg med konsistensen av en kladdkaka och test',
       image: 'https://allerthsbageri.se/static/bild123',
       vatPercentage: 16,
     }

@@ -12,7 +12,5 @@
   //
   // To make changes to top-level options such as include and exclude, we recommend extending
   // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
-  "contentMappers": [
-    { "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }
-  ]
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }]
 }

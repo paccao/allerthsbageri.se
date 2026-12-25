@@ -7,10 +7,7 @@ export function createAuthController(
   sessionService: DependencyContainer['sessionService'],
   authService: DependencyContainer['authService'],
 ) {
-  async function signUpHandler(
-    request: FastifyRequest<{ Body: SignUpBody }>,
-    reply: FastifyReply,
-  ) {
+  async function signUpHandler(request: FastifyRequest<{ Body: SignUpBody }>, reply: FastifyReply) {
     // No need to sign up if already authenticated
     if (request.user) {
       return reply.code(400).send({ message: 'Already signed in' })
@@ -36,20 +33,13 @@ export function createAuthController(
     }
   }
 
-  async function signInHandler(
-    request: FastifyRequest<{ Body: SignInBody }>,
-    reply: FastifyReply,
-  ) {
-    if (request.user)
-      return reply.code(400).send({ message: 'Already signed in' })
+  async function signInHandler(request: FastifyRequest<{ Body: SignInBody }>, reply: FastifyReply) {
+    if (request.user) return reply.code(400).send({ message: 'Already signed in' })
 
     const { username, password } = request.body
 
     try {
-      const { user, error, status } = await authService.signInUser(
-        username,
-        password,
-      )
+      const { user, error, status } = await authService.signInUser(username, password)
       if (!user) {
         request.log.error(error)
         return reply.code(status).send({ message: error })

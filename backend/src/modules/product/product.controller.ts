@@ -4,9 +4,7 @@ import type { IdParams } from '#utils/common.schemas.ts'
 import type { CreateProductBody, UpdateProductBody } from './product.schemas.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
-export function createProductController(
-  productService: DependencyContainer['productService'],
-) {
+export function createProductController(productService: DependencyContainer['productService']) {
   async function getProductByIdHandler(
     request: FastifyRequest<{ Params: IdParams }>,
     reply: FastifyReply,
@@ -25,10 +23,7 @@ export function createProductController(
     }
   }
 
-  async function listProductsHandler(
-    request: FastifyRequest,
-    reply: FastifyReply,
-  ) {
+  async function listProductsHandler(request: FastifyRequest, reply: FastifyReply) {
     try {
       const products = await productService.listProducts()
 
@@ -43,8 +38,7 @@ export function createProductController(
     request: FastifyRequest<{ Body: CreateProductBody }>,
     reply: FastifyReply,
   ) {
-    const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } =
-      request.body
+    const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } = request.body
 
     try {
       const product = productService.createProduct({
@@ -58,8 +52,7 @@ export function createProductController(
       // TODO: Throw detailed errors in the service instead and only handle the generic error up here
       if (product === null) {
         return reply.code(400).send({
-          message:
-            'Could not find specified pickup occasion or product detail in product body',
+          message: 'Could not find specified pickup occasion or product detail in product body',
         })
       }
 
@@ -77,8 +70,7 @@ export function createProductController(
     }>,
     reply: FastifyReply,
   ) {
-    const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } =
-      request.body
+    const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } = request.body
 
     try {
       const product = productService.updateProduct(request.params.id, {

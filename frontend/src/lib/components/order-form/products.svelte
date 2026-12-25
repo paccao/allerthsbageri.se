@@ -6,12 +6,7 @@
   import ProductCount from './product-count.svelte'
   import { draw } from 'svelte/transition'
   import ConfirmDialog from './confirm-dialog.svelte'
-  import {
-    dateTimeFormatter,
-    shortDate,
-    timeFormat,
-    weekdayShort,
-  } from '#lib/datetime.ts'
+  import { dateTimeFormatter, shortDate, timeFormat, weekdayShort } from '#lib/datetime.ts'
 
   const ctx = getOrderContext()
 </script>
@@ -53,11 +48,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
               class="grid grid-cols-[max-content_max-content] place-items-center content-center border-black text-base font-bold xs:row-span-2 xs:mr-6 xs:grid-cols-1 xs:border-r xs:pr-6 xs:text-2xl sm:mr-8 sm:pr-8"
             >
               <span>
-                {weekdayShort.format(pickup.pickupStart)}<span
-                  class="xs:hidden"
-                >
-                  &nbsp;
-                </span>
+                {weekdayShort.format(pickup.pickupStart)}<span class="xs:hidden">&nbsp;</span>
               </span>
               <span>{shortDate.format(pickup.pickupStart).slice(0, -1)}</span>
             </span>
@@ -123,16 +114,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
             Or, maybe an info icon button in the top right
             Or, maybe "läs mer" as a link-styled button
         -->
-        {#each
-          pickup.products as {
-            id,
-            name,
-            description,
-            price,
-            maxPerCustomer,
-            stock,
-          } (id)
-        }
+        {#each pickup.products as { id, name, description, price, maxPerCustomer, stock } (id)}
           <Card.Root class="product">
             <Card.Header>
               <Card.Title class="text-lg font-bold">{name}</Card.Title>
@@ -151,11 +133,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                 <ProductCount
                   productId={id}
                   size="lg"
-                  max={
-                    maxPerCustomer !== null
-                      ? Math.min(stock, maxPerCustomer)
-                      : stock
-                  }
+                  max={maxPerCustomer !== null ? Math.min(stock, maxPerCustomer) : stock}
                 />
               {:else}
                 <Button

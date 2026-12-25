@@ -10,9 +10,7 @@
       header: ({ table }) =>
         renderComponent(DataTableCheckbox, {
           checked: table.getIsAllPageRowsSelected(),
-          indeterminate:
-            table.getIsSomePageRowsSelected() &&
-            !table.getIsAllPageRowsSelected(),
+          indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
           onCheckedChange: (value) => table.toggleAllPageRowsSelected(!!value),
           'aria-label': 'Select all',
         }),
@@ -28,8 +26,7 @@
     {
       accessorKey: 'header',
       header: 'Header',
-      cell: ({ row }) =>
-        renderComponent(DataTableCellViewer, { item: row.original }),
+      cell: ({ row }) => renderComponent(DataTableCellViewer, { item: row.original }),
       enableHiding: false,
     },
     {
@@ -102,11 +99,7 @@
   import { Label } from '$components/ui/label/index.js'
   import { Badge } from '$components/ui/badge/index.js'
   import { Input } from '$components/ui/input/index.js'
-  import {
-    FlexRender,
-    renderComponent,
-    renderSnippet,
-  } from '$components/ui/data-table/index.js'
+  import { FlexRender, renderComponent, renderSnippet } from '$components/ui/data-table/index.js'
   import { toast } from 'svelte-sonner'
   import DataTableCheckbox from './data-table-checkbox.svelte'
   import DataTableCellViewer from './data-table-cell-viewer.svelte'
@@ -214,20 +207,14 @@
   ]
 
   let view = $state('outline')
-  let viewLabel = $derived(
-    views.find((v) => view === v.id)?.label ?? 'Select a view',
-  )
+  let viewLabel = $derived(views.find((v) => view === v.id)?.label ?? 'Select a view')
 </script>
 
 <Tabs.Root value="outline" class="w-full flex-col justify-start gap-6">
   <div class="flex items-center justify-between px-4 lg:px-6">
     <Label for="view-selector" class="sr-only">View</Label>
     <Select.Root type="single" bind:value={view}>
-      <Select.Trigger
-        class="flex w-fit @4xl/main:hidden"
-        size="sm"
-        id="view-selector"
-      >
+      <Select.Trigger class="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
         {viewLabel}
       </Select.Trigger>
       <Select.Content>
@@ -265,8 +252,7 @@
             table
               .getAllColumns()
               .filter(
-                (col) =>
-                  typeof col.accessorFn !== 'undefined' && col.getCanHide(),
+                (col) => typeof col.accessorFn !== 'undefined' && col.getCanHide(),
               ) as column (column.id)
           }
             <DropdownMenu.CheckboxItem
@@ -285,10 +271,7 @@
       </Button>
     </div>
   </div>
-  <Tabs.Content
-    value="outline"
-    class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6"
-  >
+  <Tabs.Content value="outline" class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
     <div class="overflow-hidden rounded-lg border">
       <DragDropProvider
         modifiers={[
@@ -337,14 +320,11 @@
       </div>
       <div class="flex w-full items-center gap-8 lg:w-fit">
         <div class="hidden items-center gap-2 lg:flex">
-          <Label for="rows-per-page" class="text-sm font-medium">
-            Rows per page
-          </Label>
+          <Label for="rows-per-page" class="text-sm font-medium">Rows per page</Label>
           <Select.Root
             type="single"
             bind:value={
-              () => `${table.getState().pagination.pageSize}`,
-              (v) => table.setPageSize(Number(v))
+              () => `${table.getState().pagination.pageSize}`, (v) => table.setPageSize(Number(v))
             }
           >
             <Select.Trigger size="sm" class="w-20" id="rows-per-page">
@@ -408,19 +388,13 @@
     </div>
   </Tabs.Content>
   <Tabs.Content value="past-performance" class="flex flex-col px-4 lg:px-6">
-    <div
-      class="aspect-video w-full flex-1 rounded-lg border border-dashed"
-    ></div>
+    <div class="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
   </Tabs.Content>
   <Tabs.Content value="key-personnel" class="flex flex-col px-4 lg:px-6">
-    <div
-      class="aspect-video w-full flex-1 rounded-lg border border-dashed"
-    ></div>
+    <div class="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
   </Tabs.Content>
   <Tabs.Content value="focus-documents" class="flex flex-col px-4 lg:px-6">
-    <div
-      class="aspect-video w-full flex-1 rounded-lg border border-dashed"
-    ></div>
+    <div class="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
   </Tabs.Content>
 </Tabs.Root>
 
@@ -475,9 +449,7 @@
 {#snippet DataTableStatus({ row }: { row: Row<Schema> })}
   <Badge variant="outline" class="px-1.5 text-muted-foreground">
     {#if row.original.status === 'Done'}
-      <span
-        class="i-[tabler--circle-filled] size-4 fill-green-500 dark:fill-green-400"
-      ></span>
+      <span class="i-[tabler--circle-filled] size-4 fill-green-500 dark:fill-green-400"></span>
     {:else}
       <span class="i-[tabler--loader] size-4"></span>
     {/if}
@@ -487,9 +459,7 @@
 
 {#snippet DataTableActions()}
   <DropdownMenu.Root>
-    <DropdownMenu.Trigger
-      class="flex size-8 text-muted-foreground data-[state=open]:bg-muted"
-    >
+    <DropdownMenu.Trigger class="flex size-8 text-muted-foreground data-[state=open]:bg-muted">
       {#snippet child({ props })}
         <Button variant="ghost" size="icon" {...props}>
           <span class="i-[tabler--dots-vertical] size-4"></span>

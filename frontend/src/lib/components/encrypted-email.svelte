@@ -94,11 +94,7 @@
   let handler = once(showEmail)
 </script>
 
-<svelte:window
-  onscroll={handler}
-  onpointermove={handler}
-  onpointerenter={handler}
-/>
+<svelte:window onscroll={handler} onpointermove={handler} onpointerenter={handler} />
 
 <a
   {href}

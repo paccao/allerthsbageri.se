@@ -11,8 +11,7 @@ const openAPITagDefinitions = {
     description: 'Customer orders',
   },
   pickups: {
-    description:
-      'Pickup occasions, where customers receive their ordered products',
+    description: 'Pickup occasions, where customers receive their ordered products',
   },
   products: {
     description: 'Products the customer can order',

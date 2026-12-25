@@ -23,11 +23,7 @@
     IDEA: Maybe we could simplify the state management with the steps
 -->
 <svelte:window
-  onhashchange={
-    ctx.isLastStep
-      ? null
-      : ({ newURL }) => ctx.setStepIdFromHash(new URL(newURL).hash)
-  }
+  onhashchange={ctx.isLastStep ? null : ({ newURL }) => ctx.setStepIdFromHash(new URL(newURL).hash)}
 />
 
 <section class="grid w-full justify-items-center">

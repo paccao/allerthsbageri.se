@@ -45,10 +45,7 @@ suite('product details routes', () => {
       true,
       'valid id should be returned',
     )
-    t.assert.strictEqual(
-      createDeserialized.description.length <= DESCRIPTION_LENGTH,
-      true,
-    )
+    t.assert.strictEqual(createDeserialized.description.length <= DESCRIPTION_LENGTH, true)
 
     const listResponse = await app.inject({
       method: 'GET',

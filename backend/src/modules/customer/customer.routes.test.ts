@@ -92,10 +92,7 @@ suite('customer routes', () => {
 
     const created = response1.json()
 
-    await assertAuthRequired(
-      { method: 'GET', url: `/api/customers/${created.id}` },
-      t,
-    )
+    await assertAuthRequired({ method: 'GET', url: `/api/customers/${created.id}` }, t)
 
     const response2 = await app.inject({
       method: 'GET',
@@ -127,10 +124,7 @@ suite('customer routes', () => {
     const created = response1.json()
     t.assert.strictEqual(created.name, customer3.name)
 
-    await assertAuthRequired(
-      { method: 'PATCH', url: `/api/customers/${created.id}` },
-      t,
-    )
+    await assertAuthRequired({ method: 'PATCH', url: `/api/customers/${created.id}` }, t)
 
     const updatedName = 'Updated Customer'
 
@@ -153,11 +147,7 @@ suite('customer routes', () => {
       headers: { cookie },
     })
 
-    t.assert.strictEqual(
-      response3.json().name,
-      updatedName2,
-      'should allow partial updates',
-    )
+    t.assert.strictEqual(response3.json().name, updatedName2, 'should allow partial updates')
   })
 
   test('update customer: should return 404 if customer does not exist', async (t: TestContext) => {
@@ -181,10 +171,7 @@ suite('customer routes', () => {
 
     const created = response1.json()
 
-    await assertAuthRequired(
-      { method: 'DELETE', url: `/api/customers/${created.id}` },
-      t,
-    )
+    await assertAuthRequired({ method: 'DELETE', url: `/api/customers/${created.id}` }, t)
 
     const response2 = await app.inject({
       method: 'DELETE',
@@ -239,9 +226,7 @@ suite('customer routes', () => {
 
     const customers: Customer[] = response.json()
 
-    const wanted = customers.filter((c) =>
-      [customer5.phone, customer6.phone].includes(c.phone),
-    )
+    const wanted = customers.filter((c) => [customer5.phone, customer6.phone].includes(c.phone))
 
     t.assert.strictEqual(wanted.length, 2)
   })

@@ -219,8 +219,7 @@ suite('order routes', () => {
     // attempt creating order before orderStart
     const pickupOccasion1 = {
       name: 'Särlatorgets marknad',
-      location:
-        'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
+      location: 'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
       orderStart: new Date(Date.now() + UNIX_HOUR_MS),
       orderEnd: new Date(Date.now() + UNIX_HOUR_MS * 2),
       pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 3),
@@ -297,8 +296,7 @@ suite('order routes', () => {
     // attempt creating order after orderEnd
     const pickupOccasion2 = {
       name: 'Särlatorgets marknad',
-      location:
-        'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
+      location: 'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
       orderStart: new Date(Date.now() - UNIX_HOUR_MS * 2),
       orderEnd: new Date(Date.now() - UNIX_HOUR_MS),
       pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 3),
@@ -360,8 +358,7 @@ suite('order routes', () => {
   test('should be possible to create an order when order item count <= maxPerCustomer', async (t: TestContext) => {
     const pickupOccasion = {
       name: 'Särlatorgets marknad',
-      location:
-        'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
+      location: 'Kakor, bröd, kex. Kom och hälsa på mig på särlatorgets marknad vetja!',
       orderStart: new Date(Date.now() - UNIX_HOUR_MS * 2),
       orderEnd: new Date(Date.now() + UNIX_HOUR_MS),
       pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 2),
@@ -729,11 +726,7 @@ suite('order routes', () => {
       headers: { cookie },
     })
 
-    t.assert.strictEqual(
-      response.statusCode,
-      201,
-      'customer can create an order',
-    )
+    t.assert.strictEqual(response.statusCode, 201, 'customer can create an order')
 
     const afterCreationProduct1: Product = (
       await app.inject({
@@ -809,8 +802,7 @@ suite('order routes', () => {
       'it should be possible to create another order for the same customer and pickup occasion as long as maxPerCustomer is not reached for any order item',
     )
 
-    const totalOrderOfProduct3 =
-      goodOrder.orderItems[2]!.count + goodOrder2.orderItems[2]!.count
+    const totalOrderOfProduct3 = goodOrder.orderItems[2]!.count + goodOrder2.orderItems[2]!.count
 
     t.assert.strictEqual(
       totalOrderOfProduct3 <= product3.maxPerCustomer!,
@@ -828,9 +820,7 @@ suite('order routes', () => {
 
     t.assert.strictEqual(
       afterOrder2Product1?.stock,
-      product1.stock -
-        goodOrder.orderItems[0]!.count -
-        goodOrder2.orderItems[0]!.count,
+      product1.stock - goodOrder.orderItems[0]!.count - goodOrder2.orderItems[0]!.count,
       'product stock should be updated after 2 successful orders',
     )
 
@@ -844,9 +834,7 @@ suite('order routes', () => {
 
     t.assert.strictEqual(
       afterOrder2Product2?.stock,
-      product2.stock -
-        goodOrder.orderItems[1]!.count -
-        goodOrder2.orderItems[1]!.count,
+      product2.stock - goodOrder.orderItems[1]!.count - goodOrder2.orderItems[1]!.count,
       'product stock should be updated after 2 successful orders',
     )
 
@@ -860,9 +848,7 @@ suite('order routes', () => {
 
     t.assert.strictEqual(
       afterOrder2Product3?.stock,
-      product3.stock -
-        goodOrder.orderItems[2]!.count -
-        goodOrder2.orderItems[2]!.count,
+      product3.stock - goodOrder.orderItems[2]!.count - goodOrder2.orderItems[2]!.count,
       'product stock should be updated after 2 successful orders, even when maxPerCustomer is set',
     )
 

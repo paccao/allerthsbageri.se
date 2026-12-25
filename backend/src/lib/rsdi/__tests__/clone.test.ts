@@ -6,13 +6,9 @@ suite('DIContainer merge containers', () => {
   test('clone container', (t: TestContext) => {
     const baseContainer = new DIContainer().add('a', () => 'a')
 
-    const boundedContextA = baseContainer
-      .clone()
-      .add('buzz', () => new Buzz('buzzA'))
+    const boundedContextA = baseContainer.clone().add('buzz', () => new Buzz('buzzA'))
     // if we clone the container, we can safele define new with the same name
-    const boundedContextB = baseContainer
-      .clone()
-      .add('buzz', () => new Buzz('buzzB'))
+    const boundedContextB = baseContainer.clone().add('buzz', () => new Buzz('buzzB'))
 
     t.assert.strictEqual(boundedContextA.buzz.name, 'buzzA')
     t.assert.strictEqual(boundedContextB.buzz.name, 'buzzB')

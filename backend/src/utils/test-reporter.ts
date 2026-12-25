@@ -31,9 +31,7 @@ class FailedTestsReporter extends Transform {
       case 'test:stderr':
       case 'test:stdout':
         // Save any output from the spec reporter internally
-        this.logs.push(
-          this.specReporter._transform(event, encoding, this.addToFailedLogs),
-        )
+        this.logs.push(this.specReporter._transform(event, encoding, this.addToFailedLogs))
         callback(null)
         break
       case 'test:pass':

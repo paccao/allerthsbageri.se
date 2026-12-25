@@ -1,15 +1,10 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
-import {
-  type CreateCustomerBody,
-  type UpdateCustomerBody,
-} from './customer.schemas.ts'
+import { type CreateCustomerBody, type UpdateCustomerBody } from './customer.schemas.ts'
 import type { IdParams } from '#utils/common.schemas.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
-export function createCustomerController(
-  customerService: DependencyContainer['customerService'],
-) {
+export function createCustomerController(customerService: DependencyContainer['customerService']) {
   async function createCustomerHandler(
     request: FastifyRequest<{ Body: CreateCustomerBody }>,
     reply: FastifyReply,

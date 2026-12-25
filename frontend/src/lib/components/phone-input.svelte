@@ -7,9 +7,7 @@
   import type { ClassValue, HTMLInputAttributes } from 'svelte/elements'
   import { cn } from '#lib/utils.ts'
 
-  const EUROPEAN_COUNTRIES: NonNullable<
-    Parameters<typeof intlTelInput>[1]
-  >['onlyCountries'] = [
+  const EUROPEAN_COUNTRIES: NonNullable<Parameters<typeof intlTelInput>[1]>['onlyCountries'] = [
     'al',
     'ad',
     'at',
@@ -67,13 +65,7 @@
     containerClasses?: ClassValue
   }
 
-  let {
-    defaultValue,
-    onChange,
-    class: className,
-    containerClasses,
-    ...restProps
-  }: Props = $props()
+  let { defaultValue, onChange, class: className, containerClasses, ...restProps }: Props = $props()
 
   let element: HTMLInputElement
   let iti: Iti = $state()!
@@ -141,9 +133,7 @@
 
   $effect(() => {
     if (ready) {
-      element.parentElement!.classList.add(
-        ...cn('ready', containerClasses).split(' '),
-      )
+      element.parentElement!.classList.add(...cn('ready', containerClasses).split(' '))
     }
   })
 
@@ -167,9 +157,7 @@
       // Switching to SvelteKit might help resolve this issue.
     } catch {
       // Manually clean up old elements to prevent visual duplicates of for example flags.
-      document
-        .querySelectorAll('.iti:not(&:last-of-type)')
-        .forEach((wrapper) => wrapper.remove())
+      document.querySelectorAll('.iti:not(&:last-of-type)').forEach((wrapper) => wrapper.remove())
       iti = null!
     }
   })

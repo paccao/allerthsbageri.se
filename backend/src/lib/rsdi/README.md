@@ -94,10 +94,7 @@ const { foo } = container // alternatively  container.get("foo");
 ```typescript
 // sample web application components
 
-export function UserController(
-  userRegistrator: UserRegistrator,
-  userRepository: UserRepository,
-) {
+export function UserController(userRegistrator: UserRegistrator, userRepository: UserRepository) {
   return {
     async create(req: Request, res: Response) {
       const user = await userRegistrator.register(req.body)
@@ -143,13 +140,8 @@ export type AppDIContainer = ReturnType<typeof configureDI>
 export default function configureDI() {
   return new DIContainer()
     .add('dbConnection', buildDbConnection())
-    .add('userRepository', ({ dbConnection }) =>
-      MyDbProviderUserRepository(dbConnection),
-    )
-    .add(
-      'userRegistrator',
-      ({ userRepository }) => new UserRegistrator(userRepository),
-    )
+    .add('userRepository', ({ dbConnection }) => MyDbProviderUserRepository(dbConnection))
+    .add('userRegistrator', ({ userRepository }) => new UserRegistrator(userRepository))
     .add('userController', ({ userRepository, userRegistrator }) =>
       UserController(userRepository, userRegistrator),
     )
@@ -165,10 +157,7 @@ Let's map our web application routes to configured controllers
 
 ```typescript
 // configure Express router
-export default function configureRouter(
-  app: core.Express,
-  diContainer: AppDIContainer,
-) {
+export default function configureRouter(app: core.Express, diContainer: AppDIContainer) {
   const { usersController } = diContainer
   app.route('/users').get(usersController.list).post(usersController.create)
 }
@@ -216,9 +205,7 @@ You can extend a container with more dependencies using `.extend()`. This is ide
 // diContainer.ts
 
 export const configureDI = async () => {
-  return (await buildDatabaseDependencies())
-    .extend(addDataAccessDependencies)
-    .extend(addValidators)
+  return (await buildDatabaseDependencies()).extend(addDataAccessDependencies).extend(addValidators)
 }
 ```
 
@@ -260,13 +247,9 @@ You can merge two containers to combine their resolvers and resolved values.
 - Already resolved values are reused — not re-created.
 
 ```ts
-const containerA = new DIContainer()
-  .add('a', () => '1')
-  .add('bar', () => new Bar())
+const containerA = new DIContainer().add('a', () => '1').add('bar', () => new Bar())
 
-const containerB = new DIContainer()
-  .add('b', () => 'b')
-  .add('buzz', () => new Buzz('buzz'))
+const containerB = new DIContainer().add('b', () => 'b').add('buzz', () => new Buzz('buzz'))
 
 const finalContainer = containerA.merge(containerB)
 

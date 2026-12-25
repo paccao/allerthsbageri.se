@@ -1,10 +1,6 @@
 import { eq, TransactionRollbackError } from 'drizzle-orm'
 
-import {
-  pickupOccasionTable,
-  productDetailsTable,
-  productTable,
-} from '#db/schema.ts'
+import { pickupOccasionTable, productDetailsTable, productTable } from '#db/schema.ts'
 import { type CreateProductBody } from './product.schemas.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
@@ -18,10 +14,7 @@ export class ProductService {
   }
 
   async getProductById(id: number) {
-    const results = await this.#db
-      .select()
-      .from(productTable)
-      .where(eq(productTable.id, id))
+    const results = await this.#db.select().from(productTable).where(eq(productTable.id, id))
 
     return results[0]
   }

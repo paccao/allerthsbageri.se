@@ -15,9 +15,7 @@ export function createProductDetailsController(
     reply: FastifyReply,
   ) {
     try {
-      const productDetails = await productDetailsService.getProductDetails(
-        request.params.id,
-      )
+      const productDetails = await productDetailsService.getProductDetails(request.params.id)
 
       if (!productDetails) {
         return reply.code(404).send({
@@ -32,10 +30,7 @@ export function createProductDetailsController(
     }
   }
 
-  async function listProductDetailsHandler(
-    request: FastifyRequest,
-    reply: FastifyReply,
-  ) {
+  async function listProductDetailsHandler(request: FastifyRequest, reply: FastifyReply) {
     try {
       const productDetails = await productDetailsService.listProductDetails()
 
@@ -62,9 +57,7 @@ export function createProductDetailsController(
       return reply.code(201).send(productDetails)
     } catch (error: any) {
       request.log.error(error, error?.message)
-      return reply
-        .code(500)
-        .send({ message: 'Failed to create product detail' })
+      return reply.code(500).send({ message: 'Failed to create product detail' })
     }
   }
 
@@ -78,28 +71,21 @@ export function createProductDetailsController(
     const { name, description, image, vatPercentage } = request.body
 
     try {
-      const productDetails = await productDetailsService.updateProductDetails(
-        request.params.id,
-        {
-          name,
-          description,
-          image,
-          vatPercentage,
-        },
-      )
+      const productDetails = await productDetailsService.updateProductDetails(request.params.id, {
+        name,
+        description,
+        image,
+        vatPercentage,
+      })
 
       if (!productDetails) {
-        return reply
-          .code(404)
-          .send({ message: 'Product detail does not exist' })
+        return reply.code(404).send({ message: 'Product detail does not exist' })
       }
 
       return productDetails
     } catch (error: any) {
       request.log.error(error, error?.message)
-      return reply
-        .code(500)
-        .send({ message: 'Failed to update product detail' })
+      return reply.code(500).send({ message: 'Failed to update product detail' })
     }
   }
 

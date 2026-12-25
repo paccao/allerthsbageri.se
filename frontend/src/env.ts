@@ -6,8 +6,7 @@ const optionalString = z.string().optional()
 export const variables = defineEnvVars({
   /* ----------------------- PRIVATE ---------------------- */
   EMAIL: {
-    description:
-      'Plaintext email that should be encrypted before publishing to the website',
+    description: 'Plaintext email that should be encrypted before publishing to the website',
   },
   BACKEND_API_URL: {
     schema: z.string().default('http://localhost:3000'),

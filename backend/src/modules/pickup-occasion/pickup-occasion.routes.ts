@@ -9,11 +9,7 @@ import {
   updatePickupOccasionBodySchema,
 } from './pickup-occasion.schemas.ts'
 import { getTags } from '#config/openapi.ts'
-import {
-  getErrorResponseSchemas,
-  idParamsSchema,
-  type IdParams,
-} from '#utils/common.schemas.ts'
+import { getErrorResponseSchemas, idParamsSchema, type IdParams } from '#utils/common.schemas.ts'
 
 const tags = getTags('pickups')
 

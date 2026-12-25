@@ -142,9 +142,7 @@
   <Card.Header>
     <Card.Title>Total Visitors</Card.Title>
     <Card.Description>
-      <span class="hidden @[540px]/card:block">
-        Total for the last 3 months
-      </span>
+      <span class="hidden @[540px]/card:block">Total for the last 3 months</span>
       <span class="@[540px]/card:hidden">Last 3 months</span>
     </Card.Description>
     <Card.Action>
@@ -169,9 +167,7 @@
           </span>
         </Select.Trigger>
         <Select.Content class="rounded-xl">
-          <Select.Item value="90d" class="rounded-lg">
-            Last 3 months
-          </Select.Item>
+          <Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
           <Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
           <Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
         </Select.Content>
@@ -221,36 +217,18 @@
         {#snippet marks({ series, getAreaProps })}
           <defs>
             <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-              <stop
-                offset="5%"
-                stop-color="var(--color-desktop)"
-                stop-opacity={1.0}
-              />
-              <stop
-                offset="95%"
-                stop-color="var(--color-desktop)"
-                stop-opacity={0.1}
-              />
+              <stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={1.0} />
+              <stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
             </linearGradient>
             <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
-              <stop
-                offset="5%"
-                stop-color="var(--color-mobile)"
-                stop-opacity={0.8}
-              />
-              <stop
-                offset="95%"
-                stop-color="var(--color-mobile)"
-                stop-opacity={0.1}
-              />
+              <stop offset="5%" stop-color="var(--color-mobile)" stop-opacity={0.8} />
+              <stop offset="95%" stop-color="var(--color-mobile)" stop-opacity={0.1} />
             </linearGradient>
           </defs>
           {#each series as s, i (s.key)}
             <Area
               {...getAreaProps(s, i)}
-              fill={
-                s.key === 'desktop' ? 'url(#fillDesktop)' : 'url(#fillMobile)'
-              }
+              fill={s.key === 'desktop' ? 'url(#fillDesktop)' : 'url(#fillMobile)'}
             />
           {/each}
         {/snippet}

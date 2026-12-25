@@ -4,9 +4,7 @@ import { suite, test, type TestContext } from 'node:test'
 
 suite('DIContainer merge containers', () => {
   test('merge empty container', (t: TestContext) => {
-    const containerA = new DIContainer()
-      .add('a', () => '1')
-      .add('bar', () => new Bar())
+    const containerA = new DIContainer().add('a', () => '1').add('bar', () => new Bar())
     const finalContainer = containerA.merge(new DIContainer())
 
     t.assert.strictEqual(finalContainer.a, '1')
@@ -14,13 +12,9 @@ suite('DIContainer merge containers', () => {
   })
 
   test('merge 2 containers', (t: TestContext) => {
-    const containerA = new DIContainer()
-      .add('a', () => '1')
-      .add('bar', () => new Bar())
+    const containerA = new DIContainer().add('a', () => '1').add('bar', () => new Bar())
 
-    const containerB = new DIContainer()
-      .add('b', () => 'b')
-      .add('buzz', () => new Buzz('buzz'))
+    const containerB = new DIContainer().add('b', () => 'b').add('buzz', () => new Buzz('buzz'))
 
     const finalContainer = containerA.merge(containerB)
 

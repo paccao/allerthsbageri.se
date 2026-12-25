@@ -22,10 +22,7 @@ export class CustomerService {
   }
 
   async createCustomer(data: typeof customerTable.$inferInsert) {
-    const [customer] = await this.#db
-      .insert(customerTable)
-      .values(data)
-      .returning()
+    const [customer] = await this.#db.insert(customerTable).values(data).returning()
 
     return customer!
   }
@@ -35,18 +32,12 @@ export class CustomerService {
   }
 
   async getCustomer(id: number) {
-    const results = await this.#db
-      .select()
-      .from(customerTable)
-      .where(eq(customerTable.id, id))
+    const results = await this.#db.select().from(customerTable).where(eq(customerTable.id, id))
 
     return results[0]
   }
 
-  async updateCustomer(
-    id: number,
-    data: Partial<typeof customerTable.$inferInsert>,
-  ) {
+  async updateCustomer(id: number, data: Partial<typeof customerTable.$inferInsert>) {
     const results = await this.#db
       .update(customerTable)
       .set(data)
@@ -60,9 +51,7 @@ export class CustomerService {
     await this.#db.delete(customerTable).where(eq(customerTable.id, id))
   }
 
-  async getOrCreateCustomer(
-    data: Omit<typeof customerTable.$inferInsert, 'id'>,
-  ) {
+  async getOrCreateCustomer(data: Omit<typeof customerTable.$inferInsert, 'id'>) {
     let [customer] = await this.#db
       .select()
       .from(customerTable)

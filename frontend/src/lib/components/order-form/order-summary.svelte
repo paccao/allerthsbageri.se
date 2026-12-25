@@ -31,9 +31,7 @@
     orderItems.reduce((total, { price, count }) => total + price * count, 0),
   )
 
-  const totalCount = $derived(
-    orderItems.reduce((total, { count }) => total + count, 0),
-  )
+  const totalCount = $derived(orderItems.reduce((total, { count }) => total + count, 0))
 
   const dateTimeFormatter = new Intl.DateTimeFormat('sv-SE', {
     day: 'numeric',
@@ -47,23 +45,17 @@
     // The pickup occasion should be defined when showing the order summary
     // But let's error out if that isn't the case.
     if (!ctx.pickupOccasion) {
-      throw new Error(
-        'Pickup occasion missing when attempting to show order summary',
-      )
+      throw new Error('Pickup occasion missing when attempting to show order summary')
     }
     return ctx.pickupOccasion
   })
-  const dateTime = $derived(
-    dateTimeFormatter.formatRange(pickup.pickupStart, pickup.pickupEnd),
-  )
+  const dateTime = $derived(dateTimeFormatter.formatRange(pickup.pickupStart, pickup.pickupEnd))
 </script>
 
 <div
   class="mx-auto flex w-full max-w-(--breakpoint-lg) flex-col justify-center gap-8 md:flex-row md:px-4"
 >
-  <div
-    class="grid w-full max-w-xs gap-4 self-center px-4 pb-8 md:self-start md:px-0 md:pb-0"
-  >
+  <div class="grid w-full max-w-xs gap-4 self-center px-4 pb-8 md:self-start md:px-0 md:pb-0">
     <!--
     TODO: Add proper validation for customer data
     TODO: Show validation errors after submitting the form
@@ -94,9 +86,7 @@
       <Card.Header class="gap-4">
         <Card.Title class="text-lg font-bold">Varukorg</Card.Title>
 
-        <p
-          class="grid grid-cols-[max-content_1fr] rounded-md bg-accent p-2 text-sm shadow-sm"
-        >
+        <p class="grid grid-cols-[max-content_1fr] rounded-md bg-accent p-2 text-sm shadow-sm">
           <span class="font-bold">Upphämtning:</span>
           <span class="text-right">{dateTime}</span>
           <span class="font-bold">Plats:</span>
@@ -108,9 +98,7 @@
         <Card.Content>
           {#if orderItems.length}
             <ul class="grid gap-4 font-bold">
-              {#each
-                orderItems as { id, name, count, price, maxPerCustomer } (id)
-              }
+              {#each orderItems as { id, name, count, price, maxPerCustomer } (id)}
                 {const productTotalPrice = $derived(toSEKString(count * price))}
                 <li
                   class="grid items-center gap-4 pb-4 not-last:border-b xs:grid-cols-[1fr_max-content] xs:gap-0"
@@ -119,9 +107,7 @@
                   <div
                     class="grid w-full grid-cols-[1fr_max-content] items-end xs:col-span-full xs:max-w-32 xs:grid-cols-1 xs:justify-self-end"
                   >
-                    <span
-                      class="hidden justify-self-end pr-1 pb-1 text-sm xs:flex"
-                    >
+                    <span class="hidden justify-self-end pr-1 pb-1 text-sm xs:flex">
                       {productTotalPrice}
                     </span>
                     <ProductCount
@@ -140,10 +126,7 @@
               <p>Här var det tomt.</p>
               <p class="pb-6">Kanske dags att testa något nytt?</p>
 
-              <a
-                class={buttonVariants({ size: 'lg' })}
-                href={`#${ctx.prevStepId}`}
-              >
+              <a class={buttonVariants({ size: 'lg' })} href={`#${ctx.prevStepId}`}>
                 Välj produkter
               </a>
             </div>
@@ -151,11 +134,7 @@
         </Card.Content>
         <Card.Footer
           as="output"
-          class={
-            orderItems.length
-              ? 'justify-between bg-accent py-4 font-bold'
-              : 'pb-6'
-          }
+          class={orderItems.length ? 'justify-between bg-accent py-4 font-bold' : 'pb-6'}
         >
           {#if orderItems.length}
             <span>

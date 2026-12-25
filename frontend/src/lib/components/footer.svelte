@@ -11,10 +11,7 @@
       <h3 class="mb-4 text-lg font-bold">Sidolänkar</h3>
       <ul class="mb-4 list-none gap-y-2">
         <li>
-          <a
-            href="/#"
-            class="text-green-500 underline-offset-2 hover:underline focus:underline"
-          >
+          <a href="/#" class="text-green-500 underline-offset-2 hover:underline focus:underline">
             Upp till toppen
           </a>
         </li>

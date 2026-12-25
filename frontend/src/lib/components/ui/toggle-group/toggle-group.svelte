@@ -30,8 +30,7 @@
     spacing = 0,
     variant = 'default',
     ...restProps
-  }: ToggleGroupPrimitive.RootProps &
-    ToggleVariants & { spacing?: number } = $props()
+  }: ToggleGroupPrimitive.RootProps & ToggleVariants & { spacing?: number } = $props()
 
   setToggleGroupCtx({
     variant,

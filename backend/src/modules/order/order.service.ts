@@ -32,10 +32,7 @@ export class OrderService {
 
   createOrder(
     order: typeof orderTable.$inferInsert,
-    orderItems: Pick<
-      typeof orderItemTable.$inferInsert,
-      'count' | 'productId'
-    >[],
+    orderItems: Pick<typeof orderItemTable.$inferInsert, 'count' | 'productId'>[],
   ) {
     return this.#db.transaction((tx) => {
       // To properly validate maxPerCustomer, we need to aggregate all the customer's orders for the same pickup occasion.
@@ -59,8 +56,7 @@ export class OrderService {
         if (!item) continue // a left‑joined row may be null
         const { productId, count } = item
 
-        previousOrderItems[productId] =
-          (previousOrderItems[productId] ?? 0) + count
+        previousOrderItems[productId] = (previousOrderItems[productId] ?? 0) + count
       }
 
       // Get the ordered product and store them as a record for quick lookups
@@ -94,31 +90,22 @@ export class OrderService {
       for (const item of orderItems) {
         const product = products[item.productId]
         if (!product) {
-          return rollbackWithError(
-            tx,
-            new Error('Product not found', { cause: { status: 400 } }),
-          )
+          return rollbackWithError(tx, new Error('Product not found', { cause: { status: 400 } }))
         }
 
         if (product?.pickupOccasionId !== order.pickupOccasionId) {
           return rollbackWithError(
             tx,
-            new Error(
-              'Order items should be from the selected pickup occasion',
-              {
-                cause: { status: 400 },
-              },
-            ),
+            new Error('Order items should be from the selected pickup occasion', {
+              cause: { status: 400 },
+            }),
           )
         }
 
         alreadyOrdered = previousOrderItems[item.productId] ?? 0
         totalCount = alreadyOrdered + item.count
 
-        if (
-          product.maxPerCustomer !== null &&
-          totalCount > product.maxPerCustomer
-        ) {
+        if (product.maxPerCustomer !== null && totalCount > product.maxPerCustomer) {
           return rollbackWithError(
             tx,
             new Error(
@@ -146,11 +133,7 @@ export class OrderService {
         }
       }
 
-      const [createdOrder] = tx
-        .insert(orderTable)
-        .values(order)
-        .returning()
-        .all()
+      const [createdOrder] = tx.insert(orderTable).values(order).returning().all()
 
       if (!createdOrder) {
         return rollbackWithError(
@@ -185,10 +168,7 @@ export class OrderService {
         return { ...product, stock: product.stock - count }
       })
 
-      const { changes } = this.#updateProductStocksAfterOrder(
-        tx,
-        updatedProducts,
-      )
+      const { changes } = this.#updateProductStocksAfterOrder(tx, updatedProducts)
 
       if (changes === 0) {
         return rollbackWithError(
@@ -203,10 +183,7 @@ export class OrderService {
     })
   }
 
-  #updateProductStocksAfterOrder(
-    tx: Transaction,
-    updatedProducts: OrderedProduct[],
-  ) {
+  #updateProductStocksAfterOrder(tx: Transaction, updatedProducts: OrderedProduct[]) {
     if (updatedProducts.length === 0) {
       return { changes: 0 } as RunResult
     }
@@ -217,9 +194,7 @@ export class OrderService {
     sqlChunks.push(sql`(case`)
 
     for (const product of updatedProducts) {
-      sqlChunks.push(
-        sql`when ${productTable.id} = ${product.id} then ${product.stock}`,
-      )
+      sqlChunks.push(sql`when ${productTable.id} = ${product.id} then ${product.stock}`)
       ids.push(product.id)
     }
 
