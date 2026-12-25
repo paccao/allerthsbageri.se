@@ -131,26 +131,30 @@
             <a
               href="#news"
               class="px-6 py-2 text-center text-xl text-green-500 underline underline-offset-2 hover:underline focus:text-green-500 focus:underline"
-              >Se <span class="whitespace-nowrap">nyheter</span></a
             >
+              Se <span class="whitespace-nowrap">nyheter</span>
+            </a>
             <h2 class="mt-8 text-center font-display text-3xl font-bold">
               Kommande event
             </h2>
             <a
               href="#event"
               class="px-6 py-2 text-center text-xl text-green-500 underline underline-offset-2 hover:underline focus:text-green-500 focus:underline"
-              >{events['kursSurdegsbrod'].title}</a
             >
+              {events['kursSurdegsbrod'].title}
+            </a>
             <a
               href="#{events['saxofonmeditation'].id}"
               class="px-6 py-2 text-center text-xl text-green-500 underline underline-offset-2 hover:underline focus:text-green-500 focus:underline"
-              >{events['saxofonmeditation'].title}</a
             >
+              {events['saxofonmeditation'].title}
+            </a>
             <a
               href="#{events['sacredvardamusic'].id}"
               class="px-6 py-2 text-center text-xl text-green-500 underline underline-offset-2 hover:underline focus:text-green-500 focus:underline"
-              >{events['sacredvardamusic'].title}</a
             >
+              {events['sacredvardamusic'].title}
+            </a>
             <p class="py-4 text-center text-2xl text-gray-200">♫</p>
             <EncryptedEmail />
             <ul class="flex justify-center pt-4">
@@ -184,10 +188,11 @@
               Historia
             </h3>
             <p class="mt-4">
-              Min mormor och morfar, Sven och <span class="whitespace-nowrap"
-                >Maj-Britt</span
-              > Allerth hade ett fantastiskt väldoftande och välfyllt bageri som skapade
-              minnen för livet. Det var fyllt med generationer av kunskap och engagemang.
+              Min mormor och morfar, Sven och <span class="whitespace-nowrap">
+                Maj-Britt
+              </span> Allerth hade ett fantastiskt väldoftande och välfyllt bageri
+              som skapade minnen för livet. Det var fyllt med generationer av kunskap
+              och engagemang.
             </p>
             <p class="mt-4">
               Nu kommer morfars brödlådor med telefonnummer 14 till användning
@@ -331,8 +336,9 @@
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
-                    >@allerthsbageri</a
                   >
+                    @allerthsbageri
+                  </a>
                 </li>
                 <li>REKO-ringen Ulricehamn - jämna veckor</li>
                 <li>REKO-ringen Borås - ojämna veckor</li>
@@ -453,8 +459,9 @@
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
-                    >@allerthsbageri</a
                   >
+                    @allerthsbageri
+                  </a>
                 </p>
                 <p class="mx-auto my-4 max-w-screen-sm italic">
                   🤍 "Att använda den egna rösten förstärker upplevelsen av frid
@@ -508,8 +515,9 @@
                     href="https://www.sacredvardamusic.se/"
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:text-green-500 focus:underline"
-                    >sacredvardamusic.com</a
-                  >.
+                  >
+                    sacredvardamusic.com
+                  </a>.
                 </p>
                 <p class="mx-auto my-2 max-w-screen-sm">Välkommen!</p>
               </div>
@@ -562,8 +570,9 @@
                 <a
                   href="mailto:halsorum@gmail.com"
                   class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:text-green-500 focus:underline"
-                  >halsorum@gmail.com</a
                 >
+                  halsorum@gmail.com
+                </a>
               </section>
               <p class="my-2 text-center text-lg">Välkommen!</p>
 
@@ -593,8 +602,9 @@
                     href={instagramProfileLink}
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:underline"
-                    >@allerthsbageri</a
-                  >. Ett surdegsbröd bakat på kultursäd, så som Emmer och
+                  >
+                    @allerthsbageri
+                  </a>. Ett surdegsbröd bakat på kultursäd, så som Emmer och
                   vetemjöl special. Du kan beställa via <EncryptedEmail />.
                 </li>
               </ul>

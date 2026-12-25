@@ -14,29 +14,33 @@
           <a
             href="/#"
             class="text-green-500 underline-offset-2 hover:underline focus:underline"
-            >Upp till toppen</a
           >
+            Upp till toppen
+          </a>
         </li>
         <li>
           <a
             href="/#historia"
             class="text-green-500 underline-offset-2 hover:underline focus:underline"
-            >Historia</a
           >
+            Historia
+          </a>
         </li>
         <li>
           <a
             href="/#event"
             class="text-green-500 underline-offset-2 hover:underline focus:underline"
-            >Kommande event</a
           >
+            Kommande event
+          </a>
         </li>
         <li>
           <a
             href="/#news"
             class="text-green-500 underline-offset-2 hover:underline focus:underline"
-            >Nyheter</a
           >
+            Nyheter
+          </a>
         </li>
       </ul>
     </div>
