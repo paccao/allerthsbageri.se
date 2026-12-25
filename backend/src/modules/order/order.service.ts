@@ -19,6 +19,8 @@ function rollbackWithError(tx: Transaction, error: Error): never {
   try {
     tx.rollback()
   } finally {
+    // TODO: Look over if we handle transaction rollbacks correctly in the order service in general
+    // Look up Saga design pattern if its necessary for us
     throw error
   }
 }
