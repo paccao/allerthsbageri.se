@@ -19,7 +19,7 @@ function convertCamelToSnakeCase(str: string) {
 function formatSQLWithSnakeCaseColumnNames(rawSQL: string) {
   // Since all column names are wrapped in backticks, we can replace any non-whitespace characters
   // and convert camelCase to snake_case.
-  return rawSQL.replaceAll(/\`\S+\`/g, (columnName) => convertCamelToSnakeCase(columnName))
+  return rawSQL.replaceAll(/`\S+`/g, (columnName) => convertCamelToSnakeCase(columnName))
 }
 
 /**
