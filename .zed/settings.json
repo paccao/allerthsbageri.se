@@ -1,0 +1,29 @@
+{
+  "format_on_save": "on",
+  "languages": {
+    "TypeScript": {
+      "language_servers": [
+        "typescript-ls",
+        "!typescript-language-server",
+        "!vtsls",
+        "...",
+      ],
+    },
+    "JavaScript": {
+      "language_servers": [
+        "typescript-ls",
+        "!typescript-language-server",
+        "!vtsls",
+        "...",
+      ],
+    },
+    "Svelte": {
+      "language_servers": [
+        "typescript-ls",
+        "!typescript-language-server",
+        "!vtsls",
+        "...",
+      ],
+    },
+  },
+}
