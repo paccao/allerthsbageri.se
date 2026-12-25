@@ -5,7 +5,7 @@
   // @ts-expect-error The module exists in intl-tel-input@29.1.2, but the type definition is wrong
   import sv from 'intl-tel-input/locale/sv'
   import type { ClassValue, HTMLInputAttributes } from 'svelte/elements'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
 
   const EUROPEAN_COUNTRIES: NonNullable<
     Parameters<typeof intlTelInput>[1]

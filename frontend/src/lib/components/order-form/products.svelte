@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from '$components/ui/button'
   import * as Card from '$components/ui/card'
-  import { toSEKString } from '$lib/currency'
+  import { toSEKString } from '#lib/currency.ts'
   import { getOrderContext } from './context'
   import ProductCount from './product-count.svelte'
   import { draw } from 'svelte/transition'
@@ -11,7 +11,7 @@
     shortDate,
     timeFormat,
     weekdayShort,
-  } from '$lib/datetime'
+  } from '#lib/datetime.ts'
 
   const ctx = getOrderContext()
 </script>

@@ -1,8 +1,12 @@
 {
   "name": "frontend",
-  "private": true,
   "version": "0.0.1",
+  "private": true,
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -66,13 +70,6 @@
     "vite": "^8.4.6"
   },
   "prettier": {
-    "tabWidth": 2,
-    "singleQuote": true,
-    "semi": false,
-    "plugins": [
-      "prettier-plugin-svelte",
-      "prettier-plugin-tailwindcss"
-    ],
     "overrides": [
       {
         "files": "*.svelte",
@@ -81,6 +78,13 @@
         }
       }
     ],
+    "plugins": [
+      "prettier-plugin-svelte",
+      "prettier-plugin-tailwindcss"
+    ],
+    "semi": false,
+    "singleQuote": true,
+    "tabWidth": 2,
     "tailwindStylesheet": "./src/app.css"
   }
 }

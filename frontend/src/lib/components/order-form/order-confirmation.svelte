@@ -3,7 +3,7 @@
 
   import { buttonVariants } from '$components/ui/button'
   import { getOrderContext } from './context'
-  import { dateTimeFormatter } from '$lib/datetime'
+  import { dateTimeFormatter } from '#lib/datetime.ts'
 
   const ctx = getOrderContext()
   const order = $derived(ctx.createdOrder!)

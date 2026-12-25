@@ -1,13 +1,14 @@
 import { z } from 'zod'
 // import { PersistedState } from 'runed'
-import type { ConfirmDialogState } from './confirm-dialog.svelte'
-import { weekdayAndDate } from '$lib/datetime'
-import { browser } from '$app/env'
-import { replaceState } from '$app/navigation'
-import { tick } from 'svelte'
-import { createOrder } from '$lib/data/order.remote'
-import { ok, err, type Result } from '$lib/result'
-import { getPickupOccasionsWithDetails } from '$lib/data/pickup-occasion.remote'
+import type { ConfirmDialogState } from './confirm-dialog.svelte';
+
+import { weekdayAndDate } from '#lib/datetime.ts';
+import { browser } from '$app/env';
+import { goto } from '$app/navigation';
+import { tick } from 'svelte';
+import { createOrder } from '#lib/data/order.remote.ts';
+import { ok, err, type Result } from '#lib/result.ts';
+import { getPickupOccasionsWithDetails } from '#lib/data/pickup-occasion.remote.ts';
 
 const customerSchema = z.object({
   name: z.string().trim(),
@@ -26,18 +27,24 @@ export type Order = {
 }
 
 const orderedSteps = [
-  { id: 'varor', title: 'Välj upphämtningstillfälle och produkter' },
+  {
+    id: 'varor',
+    title: 'Välj upphämtningstillfälle och produkter'
+  },
+
   {
     id: 'order',
     title: 'Bekräfta beställning',
     nextButtonLabel: 'Beställ',
   },
-  { id: 'tack', title: 'Tack för din beställning!' },
-] as const
-const defaultStepId = orderedSteps[0].id
+  { id: 'tack', title: 'Tack för din beställning!' }
+] as const;
 
-export type StepId = (typeof orderedSteps)[number]['id']
-type Step = { id: StepId; title: string; nextButtonLabel?: string }
+const defaultStepId = orderedSteps[0].id;
+
+export type StepId = (typeof orderedSteps)[number]['id'];
+
+type Step = { id: StepId; title: string; nextButtonLabel?: string };
 
 const steps = orderedSteps.reduce(
   (acc, step) => {
@@ -57,8 +64,8 @@ function getConfirmDialogTexts(next: PickupOccasion) {
 function clearHash() {
   // Ensure SvelteKit router is initialized.
   tick().then(() => {
-    replaceState(window.location.pathname + window.location.search, {})
-  })
+    goto(window.location.pathname + window.location.search, { shallow: true, replace: true });
+  });
 }
 
 export class OrderState {
@@ -159,23 +166,20 @@ export class OrderState {
   /** Maps stepIds to a boolean, indicating which steps are enabled */
   #enabledSteps = $derived(
     orderedSteps.reduce(
-      (enabledSteps, step) => {
+    (enabledSteps, step) => {
         enabledSteps[step.id] = this.#isStepEnabled(step.id)
         return enabledSteps
-      },
-      {} as Record<StepId, boolean>,
-    ),
-  )
-  stepId = $state(this.getStepIdFromHash(browser ? window.location.hash : ''))
-  step = $derived(steps[this.stepId])
-  stepIndex = $derived(orderedSteps.findIndex(({ id }) => id === this.stepId))
-  prevStepId = $derived(orderedSteps[this.stepIndex - 1]?.id)
-  nextStepId = $derived(orderedSteps[this.stepIndex + 1]?.id)
-  isLastStep = $derived(this.stepId === orderedSteps.at(-1)!.id)
+    },
+    {} as Record<StepId, boolean>
+  ));
 
-  canSubmitOrder = $derived(
-    !this.#isSubmitting && this.stepId === 'order' && this.#enabledSteps.tack,
-  )
+  stepId = $state(this.getStepIdFromHash(browser ? window.location.hash : ''));
+  step = $derived(steps[this.stepId]);
+  stepIndex = $derived(orderedSteps.findIndex(({ id }) => id === this.stepId));
+  prevStepId = $derived(orderedSteps[this.stepIndex - 1]?.id);
+  nextStepId = $derived(orderedSteps[this.stepIndex + 1]?.id);
+  isLastStep = $derived(this.stepId === orderedSteps.at(-1)!.id);
+  canSubmitOrder = $derived(!this.#isSubmitting && this.stepId === 'order' && this.#enabledSteps.tack);
 
   async init() {
     this.pickupOccasions = await getPickupOccasionsWithDetails()

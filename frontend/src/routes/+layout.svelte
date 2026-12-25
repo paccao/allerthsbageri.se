@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getSettings } from '$lib/data/settings.remote'
+  import { getSettings } from '#lib/data/settings.remote.ts'
   import '@fontsource/italianno'
   import '@fontsource/quattrocento'
   import '../app.css'

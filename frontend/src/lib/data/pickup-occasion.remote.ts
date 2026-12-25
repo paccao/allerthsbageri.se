@@ -1,6 +1,6 @@
 import { client } from './api-client.server'
 import { query } from '$app/server'
-import { omit } from '$lib/utils'
+import { omit } from '#lib/utils.ts'
 
 export const getPickupOccasionsWithDetails = query(async () => {
   const [pickupOccasions, products, productDetails] = await Promise.all([

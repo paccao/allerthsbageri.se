@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as Card from '$components/ui/card'
   import { getOrderContext } from './context'
-  import { toSEKString } from '$lib/currency'
+  import { toSEKString } from '#lib/currency.ts'
   import type { Product } from './order-state.svelte'
   import ProductCount from './product-count.svelte'
   import { buttonVariants } from '$components/ui/button'

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { buttonVariants } from '$components/ui/button'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
   import { getOrderContext } from './context'
 
   const ctx = getOrderContext()

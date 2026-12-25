@@ -6,7 +6,7 @@
   import * as Drawer from '$components/ui/drawer/index.js'
   import { Button } from '$components/ui/button/index.js'
   import * as Chart from '$components/ui/chart/index.js'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
   import { Label } from '$components/ui/label/index.js'
   import { Input } from '$components/ui/input/index.js'
   import * as Select from '$components/ui/select/index.js'

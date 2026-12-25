@@ -1,9 +1,9 @@
 <script lang="ts">
   import allerthsBageriLogo from '$assets/allerths-bageri-logo.jpeg?enhanced'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
   import { buttonVariants } from '$components/ui/button'
   import { page } from '$app/state'
-  import { getSettings } from '$lib/data/settings.remote'
+  import { getSettings } from '#lib/data/settings.remote.ts'
   const { siteName } = await getSettings()
 </script>
 
