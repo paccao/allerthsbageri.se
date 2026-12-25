@@ -1,8 +1,15 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "imports": {
+    "#config/*": "./src/config/*",
+    "#utils/*": "./src/utils/*",
+    "#db/*": "./src/db/*",
+    "#src/*": "./src/*",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "node --env-file=.env --watch src/server.ts",
     "lint": "prettier --check . --log-level warn",
@@ -16,39 +23,32 @@
     "test:only:watch": "node --env-file=.env.test --test --test-only --watch --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test-reporter ./src/utils/test-reporter.ts"
   },
   "dependencies": {
-    "@node-rs/argon2": "^2.0.2",
-    "better-sqlite3": "^13.0.1",
-    "cookie": "^2.0.1",
-    "drizzle-orm": "^0.45.2",
+    "@node-rs/argon2": "^2.2.2",
+    "better-sqlite3": "^13.2.0",
+    "cookie": "^2.0.2",
+    "drizzle-orm": "^0.45.4",
     "drizzle-zod": "^0.8.3",
-    "fastify": "^5.10.0",
-    "fastify-plugin": "^6.0.0",
+    "fastify": "^5.12.10",
+    "fastify-plugin": "^6.0.1",
     "fastify-type-provider-zod": "^7.0.0",
-    "libphonenumber-js": "^1.13.9",
-    "pino": "^10.3.1",
-    "pino-pretty": "^13.1.3",
-    "zod": "^4.4.3"
+    "libphonenumber-js": "^1.13.19",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fastify/swagger": "^9.8.1",
-    "@fastify/swagger-ui": "^6.1.0",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^26.1.1",
-    "drizzle-kit": "^0.31.10",
-    "prettier": "^3.9.6",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.10"
-  },
-  "imports": {
-    "#config/*": "./src/config/*",
-    "#utils/*": "./src/utils/*",
-    "#db/*": "./src/db/*",
-    "#src/*": "./src/*",
-    "#lib/*": "./src/lib/*"
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "prettier": {
-    "singleQuote": true,
     "semi": false,
+    "singleQuote": true,
     "tabWidth": 2
   }
 }
