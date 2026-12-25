@@ -1,9 +1,8 @@
 {
   "recommendations": [
     "astro-build.astro-vscode",
-    "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
-    "svelte.svelte-vscode"
+    "svelte.svelte-vscode",
   ],
-  "unwantedRecommendations": []
+  "unwantedRecommendations": [],
 }

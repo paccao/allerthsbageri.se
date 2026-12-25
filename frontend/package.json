@@ -56,9 +56,6 @@
     "d3-shape": "^3.2.1",
     "layerchart": "2.17.1",
     "openapi-typescript": "^7.13.0",
-    "prettier": "^3.10.3",
-    "prettier-plugin-svelte": "^4.2.0",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "svelte-sonner": "^1.2.3",
@@ -69,23 +66,5 @@
     "typescript": "^7.1.2",
     "vaul-svelte": "1.0.0-next.7",
     "vite": "^8.4.6"
-  },
-  "prettier": {
-    "overrides": [
-      {
-        "files": "*.svelte",
-        "options": {
-          "parser": "svelte"
-        }
-      }
-    ],
-    "plugins": [
-      "prettier-plugin-svelte",
-      "prettier-plugin-tailwindcss"
-    ],
-    "semi": false,
-    "singleQuote": true,
-    "tabWidth": 2,
-    "tailwindStylesheet": "./src/app.css"
   }
 }

@@ -8,5 +8,5 @@ allowBuilds:
   sharp: true
 
 permissions:
-  "@tanstack/table-core":
+  '@tanstack/table-core':
     skills: false

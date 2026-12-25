@@ -4,11 +4,8 @@
   "version": "2.0.0",
   "private": true,
   "devDependencies": {
-    "prettier": "^3.10.3"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "semi": false
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0"
   },
   "engines": {
     "node": ">= 24",
