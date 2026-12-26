@@ -1,3 +1,4 @@
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import adapter from '@sveltejs/adapter-vercel'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
@@ -7,6 +8,7 @@ import { enhancedImages } from '@sveltejs/enhanced-img'
 
 export default defineConfig({
   plugins: [
+    svelteDevtools(),
     tailwindcss(),
     enhancedImages(),
     sveltekit({
@@ -16,4 +18,5 @@ export default defineConfig({
       adapter: adapter(),
     }),
   ],
+  devtools: { apply: 'serve', clientAuth: true },
 })
