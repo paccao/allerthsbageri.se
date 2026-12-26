@@ -18,5 +18,13 @@ export default defineConfig({
       adapter: adapter(),
     }),
   ],
-  devtools: { apply: 'serve', clientAuth: true },
+  devtools: {
+    apply: 'serve',
+    clientAuth: false,
+    // TODO: disable terminal access
+    dockPreferences: {
+      defaultMode: 'edge',
+      defaultPosition: 'bottom',
+    },
+  },
 })
