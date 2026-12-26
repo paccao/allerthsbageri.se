@@ -14,20 +14,20 @@ export const updatePickupOccasionBodySchema = z
     orderStart: z.coerce.date().optional(),
     orderEnd: z.coerce.date().optional(),
     pickupStart: z.coerce.date().optional(),
-    pickupEnd: z.coerce.date().optional()
+    pickupEnd: z.coerce.date().optional(),
   })
   .superRefine(({ orderStart, orderEnd, pickupStart, pickupEnd }, ctx) => {
     if ((orderStart || orderEnd) && !(orderStart && orderEnd)) {
       ctx.addIssue({
         code: 'custom',
-        message: 'both orderStart and orderEnd must be provided together'
+        message: 'both orderStart and orderEnd must be provided together',
       })
     }
 
     if ((pickupStart || pickupEnd) && !(pickupStart && pickupEnd)) {
       ctx.addIssue({
         code: 'custom',
-        message: 'both pickupStart and pickupEnd must be provided together'
+        message: 'both pickupStart and pickupEnd must be provided together',
       })
     }
 
@@ -53,7 +53,7 @@ export const createPickupOccasionBodySchema = z
     orderStart: z.coerce.date(),
     orderEnd: z.coerce.date(),
     pickupStart: z.coerce.date(),
-    pickupEnd: z.coerce.date()
+    pickupEnd: z.coerce.date(),
   })
   .superRefine(({ orderStart, orderEnd, pickupStart, pickupEnd }, ctx) => {
     if (orderStart.getTime() >= orderEnd.getTime()) {

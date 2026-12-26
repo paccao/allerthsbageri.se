@@ -14,7 +14,7 @@ export const createProductBodySchema = createInsertSchema(productTable)
     price: z.int().min(0),
     maxPerCustomer: z.int().min(1).optional().nullable(),
     pickupOccasionId: z.int().min(1),
-    productDetailsId: z.int().min(1)
+    productDetailsId: z.int().min(1),
   })
 
 export type CreateProductBody = z.infer<typeof createProductBodySchema>
@@ -25,7 +25,7 @@ export const updateProductBodySchema = createUpdateSchema(productTable)
     if (!stock && !price && !maxPerCustomer && !pickupOccasionId && !productDetailsId) {
       ctx.addIssue({
         code: 'custom',
-        message: 'At least 1 of the parameters must be provided in order to update a product'
+        message: 'At least 1 of the parameters must be provided in order to update a product',
       })
     }
   })

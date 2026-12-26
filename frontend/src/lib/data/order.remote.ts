@@ -6,20 +6,20 @@ import { client } from './api-client.server'
 const nameMaxLength = 200
 const createCustomerBodySchema = z.object({
   name: z.string().max(nameMaxLength),
-  phone: z.string()
+  phone: z.string(),
 })
 
 const createOrderItemBodySchema = z.object({
   /** The max value should be validated in the handler */
   count: z.int().min(0),
-  productId: z.int().min(1)
+  productId: z.int().min(1),
 })
 
 const createOrderBodySchema = z.object({
   customer: createCustomerBodySchema,
   pickupOccasionId: z.int().min(1),
   statusId: z.int().min(1).optional(),
-  orderItems: z.array(createOrderItemBodySchema).min(1, 'Must contain at least one order item')
+  orderItems: z.array(createOrderItemBodySchema).min(1, 'Must contain at least one order item'),
 })
 
 export const createOrder = command(createOrderBodySchema, async (order) => {

@@ -103,7 +103,7 @@ export function UserController(userRegistrator: UserRegistrator, userRepository:
     async list(req: Request) {
       const users = await userRepository.findAll(req.body)
       res.send(users)
-    }
+    },
   }
 }
 
@@ -120,7 +120,7 @@ export function MyDbProviderUserRepository(db: DbConnection): UserRepository {
   return {
     async saveNewUser(userAccountData: SignupData): Promise<void> {
       await this.db('insert').insert(userAccountData)
-    }
+    },
   }
 }
 
@@ -143,7 +143,7 @@ export default function configureDI() {
     .add('userRepository', ({ dbConnection }) => MyDbProviderUserRepository(dbConnection))
     .add('userRegistrator', ({ userRepository }) => new UserRegistrator(userRepository))
     .add('userController', ({ userRepository, userRegistrator }) =>
-      UserController(userRepository, userRegistrator)
+      UserController(userRepository, userRegistrator),
     )
 }
 ```

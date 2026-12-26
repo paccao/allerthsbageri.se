@@ -16,14 +16,14 @@
       encoder.encode(password),
       'PBKDF2',
       false,
-      ['deriveKey']
+      ['deriveKey'],
     )
     return await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt, iterations: 2e5, hash: 'SHA-256' },
       baseKey,
       { name: 'AES-GCM', length: 256 },
       false,
-      ['decrypt']
+      ['decrypt'],
     )
   }
 
@@ -38,7 +38,7 @@
     const key = await deriveKey(salt, password)
 
     const data = new Uint8Array(
-      await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext)
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext),
     )
     if (!data) throw 'Malformed data'
 

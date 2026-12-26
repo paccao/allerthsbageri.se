@@ -28,8 +28,8 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
     {const ariaLabel = $derived(
       `Välj upphämtningstillfälle ${dateTimeFormatter.formatRange(
         pickup.pickupStart,
-        pickup.pickupEnd
-      )}`
+        pickup.pickupEnd,
+      )}`,
     )}
     <div class="grid w-full">
       <div class="sticky top-0 z-50 w-full border-y bg-background">
@@ -68,7 +68,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
           <div
             class={[
               'flex aspect-square size-8 rounded-full border border-black/25 p-2',
-              isSelected ? 'bg-green' : 'bg-white text-muted-foreground'
+              isSelected ? 'bg-green' : 'bg-white text-muted-foreground',
             ]}
             aria-label={isSelected ? 'Vald' : ''}
           >
@@ -78,7 +78,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                   'h-full w-full',
                   isSelected
                     ? 'visible'
-                    : 'invisible group-focus-within:visible group-hover:visible'
+                    : 'invisible group-focus-within:visible group-hover:visible',
                 ]}
                 xmlns="http://www.w3.org/2000/svg"
                 width="32"

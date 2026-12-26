@@ -69,7 +69,7 @@ export type DependencyContainer = IDIContainer<Dependencies>
  * @returns A complete diContainer which uses default implementations unless you override them.
  */
 export function createDependencyContainer(
-  overrides?: IDIContainer<Partial<Dependencies>>
+  overrides?: IDIContainer<Partial<Dependencies>>,
 ): DependencyContainer {
   /**
    * Register the default dependency resolvers here.
@@ -83,7 +83,7 @@ export function createDependencyContainer(
     .add('sessionService', ({ db }) => new SessionService(db))
     .add('authService', ({ db }) => new AuthService(db))
     .add('authController', ({ sessionService, authService }) =>
-      createAuthController(sessionService, authService)
+      createAuthController(sessionService, authService),
     )
     // Customer
     .add('customerService', ({ db }) => new CustomerService(db))
@@ -91,12 +91,12 @@ export function createDependencyContainer(
     // Pickup Occasion
     .add('pickupOccasionService', ({ db }) => new PickupOccasionService(db))
     .add('pickupOccasionController', ({ pickupOccasionService }) =>
-      createPickupOccasionController(pickupOccasionService)
+      createPickupOccasionController(pickupOccasionService),
     )
     // Product Details
     .add('productDetailsService', ({ db }) => new ProductDetailsService(db))
     .add('productDetailsController', ({ productDetailsService }) =>
-      createProductDetailsController(productDetailsService)
+      createProductDetailsController(productDetailsService),
     )
     // Product
     .add('productService', ({ db, log }) => new ProductService(db, log))
@@ -112,8 +112,8 @@ export function createDependencyContainer(
           orderService,
           orderStatusService,
           pickupOccasionService,
-          customerService
-        )
+          customerService,
+        ),
     )
 
   return overrides ? container.merge(overrides) : container

@@ -8,7 +8,7 @@ export const zPhone = z.string().transform<string>((arg, ctx) => {
 
     // Set to false to require that the whole string is exactly a phone number
     // Otherwise, it will search for a phone number anywhere within the string
-    extract: false
+    extract: false,
   })
 
   if (phone?.isValid()) {

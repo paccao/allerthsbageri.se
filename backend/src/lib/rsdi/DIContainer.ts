@@ -1,7 +1,7 @@
 import {
   DenyOverrideDependencyError,
   DependencyIsMissingError,
-  ForbiddenNameError
+  ForbiddenNameError,
 } from './errors.ts'
 import {
   type DenyInputKeys,
@@ -10,7 +10,7 @@ import {
   type ResolvedDependencies,
   type ResolvedDependencyValue,
   type Resolvers,
-  type StringLiteral
+  type StringLiteral,
 } from './types.ts'
 
 const containerMethods = new Set([
@@ -21,7 +21,7 @@ const containerMethods = new Set([
   'has',
   'hasResolvedDependency',
   'merge',
-  'update'
+  'update',
 ])
 
 /**
@@ -42,7 +42,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
         const propertyName = property.toString() as keyof DIContainer<ContainerResolvers>
 
         return target[propertyName]
-      }
+      },
     }) as unknown as ContainerResolvers
   }
 
@@ -54,7 +54,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
    */
   public add<N extends string, R extends Factory<ContainerResolvers>>(
     name: StringLiteral<DenyInputKeys<N, keyof ContainerResolvers>>,
-    resolver: R
+    resolver: R,
   ): IDIContainer<ContainerResolvers & { [n in N]: ReturnType<R> }> {
     if (containerMethods.has(name)) {
       throw new ForbiddenNameError(name)
@@ -110,10 +110,10 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
    * @param diConfigurationFactory
    */
   public extend<E extends (container: IDIContainer<ContainerResolvers>) => IDIContainer>(
-    diConfigurationFactory: E
+    diConfigurationFactory: E,
   ): ReturnType<E> {
     return diConfigurationFactory(
-      this as unknown as IDIContainer<ContainerResolvers>
+      this as unknown as IDIContainer<ContainerResolvers>,
     ) as ReturnType<E>
   }
 
@@ -123,7 +123,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
    * @param dependencyName
    */
   public get<Name extends keyof ContainerResolvers>(
-    dependencyName: Name
+    dependencyName: Name,
   ): ContainerResolvers[Name] {
     if (this.resolvedDependencies[dependencyName] !== undefined) {
       return this.resolvedDependencies[dependencyName]
@@ -156,7 +156,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
    * @param otherContainer
    */
   public merge<OtherContainerResolvers extends ResolvedDependencies>(
-    otherContainer: DIContainer<OtherContainerResolvers>
+    otherContainer: DIContainer<OtherContainerResolvers>,
   ): IDIContainer<ContainerResolvers & OtherContainerResolvers> {
     const { resolvedDependencies: newResolvedDependencies, resolvers: newResolvers } =
       otherContainer.export()
@@ -185,7 +185,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
    */
   public update<N extends keyof ContainerResolvers, R extends Factory<ContainerResolvers>>(
     name: StringLiteral<N>,
-    resolver: R
+    resolver: R,
   ): IDIContainer<
     {
       [n in N]: ReturnType<R>
@@ -220,7 +220,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
     resolvers: Resolvers<CR>,
     resolvedDependencies: {
       [name in keyof CR]: ResolvedDependencyValue
-    }
+    },
   ) {
     if (Object.keys(this.resolvers).length !== 0) {
       throw new Error('Cannot set resolved dependencies after resolvers are defined')
@@ -242,7 +242,7 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
       updatedObject = Object.defineProperty(this, name, {
         get() {
           return this.get(name)
-        }
+        },
       })
     }
 
@@ -260,13 +260,13 @@ export class DIContainer<ContainerResolvers extends ResolvedDependencies = objec
 }
 
 class ClonedDiContainer<
-  ContainerResolvers extends ResolvedDependencies = object
+  ContainerResolvers extends ResolvedDependencies = object,
 > extends DIContainer<ContainerResolvers> {
   public constructor(
     resolvers: Resolvers<ContainerResolvers>,
     resolvedDependencies: {
       [name in keyof ContainerResolvers]: ResolvedDependencyValue
-    }
+    },
   ) {
     super()
     this.setResolvers(resolvers, resolvedDependencies)

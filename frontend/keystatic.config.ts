@@ -8,8 +8,8 @@ export default config({
       label: '⚙️ Inställningar',
       path: 'src/content/settings',
       schema: {
-        siteName: fields.text({ label: 'Namn på hemsidan', validation: { isRequired: true } })
-      }
-    })
-  }
+        siteName: fields.text({ label: 'Namn på hemsidan', validation: { isRequired: true } }),
+      },
+    }),
+  },
 })

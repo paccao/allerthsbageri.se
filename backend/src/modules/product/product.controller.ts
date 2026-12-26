@@ -7,7 +7,7 @@ import type { DependencyContainer } from '#src/di-container.ts'
 export function createProductController(productService: DependencyContainer['productService']) {
   async function getProductByIdHandler(
     request: FastifyRequest<{ Params: IdParams }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     try {
       const product = await productService.getProductById(request.params.id)
@@ -36,7 +36,7 @@ export function createProductController(productService: DependencyContainer['pro
 
   async function createProductHandler(
     request: FastifyRequest<{ Body: CreateProductBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } = request.body
 
@@ -46,16 +46,14 @@ export function createProductController(productService: DependencyContainer['pro
         price,
         maxPerCustomer,
         pickupOccasionId,
-        productDetailsId
+        productDetailsId,
       })
 
       // TODO: Throw detailed errors in the service instead and only handle the generic error up here
       if (product === null) {
-        return reply
-          .code(400)
-          .send({
-            message: 'Could not find specified pickup occasion or product detail in product body'
-          })
+        return reply.code(400).send({
+          message: 'Could not find specified pickup occasion or product detail in product body',
+        })
       }
 
       return reply.code(201).send(product)
@@ -67,7 +65,7 @@ export function createProductController(productService: DependencyContainer['pro
 
   async function updateProductHandler(
     request: FastifyRequest<{ Params: IdParams; Body: UpdateProductBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { stock, price, maxPerCustomer, pickupOccasionId, productDetailsId } = request.body
 
@@ -77,7 +75,7 @@ export function createProductController(productService: DependencyContainer['pro
         price,
         maxPerCustomer,
         pickupOccasionId,
-        productDetailsId
+        productDetailsId,
       })
 
       if (product === null) {
