@@ -9,8 +9,8 @@
   const ctx = getOrderContext()
 
   const sizes = {
-    md: { container: 'h-10 text-base', button: 'size-10 rounded-xl', icon: 'size-4' },
-    lg: { container: 'h-12 text-lg', button: 'size-12 rounded-xl', icon: 'size-5' }
+    md: { container: 'h-10 text-base', button: 'size-10 rounded-md', icon: 'size-4' },
+    lg: { container: 'h-12 text-lg', button: 'size-12 rounded-md', icon: 'size-5' }
   }
 
   type Props = { productId: Product['id']; size?: keyof typeof sizes; class?: string; max: number }
@@ -21,7 +21,7 @@
 
 <div
   class={[
-    'flex w-full items-stretch justify-between gap-1 rounded-2xl text-center outline-1 -outline-offset-1 outline-black',
+    'flex w-full items-stretch justify-between gap-1 rounded-md text-center outline-1 outline-black',
     sizes[size].container,
     className
   ]}
