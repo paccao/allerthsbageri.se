@@ -7,11 +7,11 @@ export function createOrderController(
   orderService: DependencyContainer['orderService'],
   orderStatusService: DependencyContainer['orderStatusService'],
   pickupOccasionService: DependencyContainer['pickupOccasionService'],
-  customerService: DependencyContainer['customerService']
+  customerService: DependencyContainer['customerService'],
 ) {
   async function createOrderHandler(
     request: FastifyRequest<{ Body: CreateOrderBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     let { customer, pickupOccasionId, statusId, orderItems } = request.body
 
@@ -37,12 +37,12 @@ export function createOrderController(
       // TODO: Create customer accounts and log in or sign up in a previous request.
       const createdCustomer = await customerService.getOrCreateCustomer({
         name: customer.name,
-        phone: customer.phone
+        phone: customer.phone,
       })
 
       const createdOrder = orderService.createOrder(
         { customerId: createdCustomer.id, pickupOccasionId, statusId: orderStatus.id },
-        orderItems
+        orderItems,
       )
 
       return reply.code(201).send(createdOrder)

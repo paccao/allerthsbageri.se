@@ -36,7 +36,7 @@ suite('customer routes', () => {
       method: 'POST',
       url: '/api/customers',
       body: customer1,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 201)
@@ -48,7 +48,7 @@ suite('customer routes', () => {
       method: 'POST',
       url: '/api/customers',
       body: customerInvalidPhone,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 400)
@@ -59,7 +59,7 @@ suite('customer routes', () => {
       method: 'POST',
       url: '/api/customers',
       body: customer2,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response1.statusCode, 201)
@@ -71,7 +71,7 @@ suite('customer routes', () => {
     const response2 = await app.inject({
       method: 'GET',
       url: `/api/customers/${created.id}`,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response2.json().name, customer2.name)
@@ -81,7 +81,7 @@ suite('customer routes', () => {
     const response = await app.inject({
       method: 'GET',
       url: `/api/customers/9999999`,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 404)
@@ -92,7 +92,7 @@ suite('customer routes', () => {
       method: 'POST',
       url: '/api/customers',
       body: customer3,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const created = response1.json()
@@ -106,7 +106,7 @@ suite('customer routes', () => {
       method: 'PATCH',
       url: `/api/customers/${created.id}`,
       body: { name: updatedName, phone: customer3.updatedPhone },
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response2.json().name, updatedName)
@@ -118,7 +118,7 @@ suite('customer routes', () => {
       method: 'PATCH',
       url: `/api/customers/${created.id}`,
       body: { name: updatedName2 },
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response3.json().name, updatedName2, 'should allow partial updates')
@@ -129,7 +129,7 @@ suite('customer routes', () => {
       method: 'PATCH',
       url: `/api/customers/9999999`,
       body: customer1,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 404)
@@ -140,7 +140,7 @@ suite('customer routes', () => {
       method: 'POST',
       url: '/api/customers',
       body: customer4,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const created = response1.json()
@@ -150,7 +150,7 @@ suite('customer routes', () => {
     const response2 = await app.inject({
       method: 'DELETE',
       url: `/api/customers/${created.id}`,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response2.statusCode, 204)
@@ -158,7 +158,7 @@ suite('customer routes', () => {
     const response3 = await app.inject({
       method: 'GET',
       url: `/api/customers/${created.id}`,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response3.statusCode, 404)
@@ -168,7 +168,7 @@ suite('customer routes', () => {
     const response = await app.inject({
       method: 'DELETE',
       url: `/api/customers/9999999`,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 204)
@@ -177,7 +177,7 @@ suite('customer routes', () => {
   test('should be possible to list all customers', async (t: TestContext) => {
     await Promise.all([
       app.inject({ method: 'POST', url: '/api/customers', body: customer5, headers: { cookie } }),
-      app.inject({ method: 'POST', url: '/api/customers', body: customer6, headers: { cookie } })
+      app.inject({ method: 'POST', url: '/api/customers', body: customer6, headers: { cookie } }),
     ])
 
     await assertAuthRequired({ method: 'GET', url: `/api/customers` }, t)

@@ -6,7 +6,7 @@ export const getPickupOccasionsWithDetails = query(async () => {
   const [pickupOccasions, products, productDetails] = await Promise.all([
     client.GET('/api/pickup-occasions/'),
     client.GET('/api/products/'),
-    client.GET('/api/product-details/')
+    client.GET('/api/product-details/'),
   ])
   if (pickupOccasions.error) {
     console.error('Failed to fetch pickupOccasions', pickupOccasions.error)
@@ -20,7 +20,7 @@ export const getPickupOccasionsWithDetails = query(async () => {
 
   if (!pickupOccasions.data || !products.data || !productDetails.data) {
     throw new Error(
-      'Tyvärr kunde vi inte ladda in information om upphämtningstillfällen, försök igen senare.'
+      'Tyvärr kunde vi inte ladda in information om upphämtningstillfällen, försök igen senare.',
     )
   }
 
@@ -31,7 +31,7 @@ export const getPickupOccasionsWithDetails = query(async () => {
         const details = productDetails.data.find((detail) => detail.id === product.productDetailsId)
         if (!details) {
           throw new Error(
-            'Oväntat fel, vi jobbar på det. Saknar productdetaljer för produktID: ' + product.id
+            'Oväntat fel, vi jobbar på det. Saknar productdetaljer för produktID: ' + product.id,
           )
         }
 
@@ -46,7 +46,7 @@ export const getPickupOccasionsWithDetails = query(async () => {
       orderEnd: new Date(pickupOccasion.orderEnd),
       pickupStart: new Date(pickupOccasion.pickupStart),
       pickupEnd: new Date(pickupOccasion.pickupEnd),
-      products: mergedProducts
+      products: mergedProducts,
     }
   })
 })

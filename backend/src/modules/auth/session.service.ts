@@ -44,7 +44,7 @@ export class SessionService {
     const result = await this.#db
       .select({
         user: { id: userTable.id, name: userTable.name, username: userTable.username },
-        session: sessionTable
+        session: sessionTable,
       })
       .from(sessionTable)
       .innerJoin(userTable, eq(sessionTable.userId, userTable.id))

@@ -37,8 +37,8 @@
     saxofonmeditation: { title: 'Saxofonmeditation', id: 'event-meditation' },
     sacredvardamusic: {
       title: 'Saxofonretreat & Sacred sound session',
-      id: 'event-sacredvardamusic'
-    }
+      id: 'event-sacredvardamusic',
+    },
   }
 </script>
 

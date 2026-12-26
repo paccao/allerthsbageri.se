@@ -11,7 +11,7 @@
     'bg-background py-1 text-base md:text-sm',
     baseClasses,
     focusClasses,
-    ariaClasses
+    ariaClasses,
   ].join(' ')
 </script>
 

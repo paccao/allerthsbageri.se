@@ -3,16 +3,16 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import type { IdParams } from '#utils/common.schemas.ts'
 import type {
   CreateProductDetailsBody,
-  UpdateProductDetailsBody
+  UpdateProductDetailsBody,
 } from './product-details.schemas.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
 export function createProductDetailsController(
-  productDetailsService: DependencyContainer['productDetailsService']
+  productDetailsService: DependencyContainer['productDetailsService'],
 ) {
   async function getProductDetailsHandler(
     request: FastifyRequest<{ Params: IdParams }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     try {
       const productDetails = await productDetailsService.getProductDetails(request.params.id)
@@ -41,7 +41,7 @@ export function createProductDetailsController(
 
   async function createProductDetailsHandler(
     request: FastifyRequest<{ Body: CreateProductDetailsBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { name, description, image, vatPercentage } = request.body
 
@@ -50,7 +50,7 @@ export function createProductDetailsController(
         name,
         description,
         image,
-        vatPercentage
+        vatPercentage,
       })
       return reply.code(201).send(productDetails)
     } catch (error: any) {
@@ -61,7 +61,7 @@ export function createProductDetailsController(
 
   async function updateProductDetailsHandler(
     request: FastifyRequest<{ Params: IdParams; Body: UpdateProductDetailsBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { name, description, image, vatPercentage } = request.body
 
@@ -70,7 +70,7 @@ export function createProductDetailsController(
         name,
         description,
         image,
-        vatPercentage
+        vatPercentage,
       })
 
       if (!productDetails) {
@@ -88,6 +88,6 @@ export function createProductDetailsController(
     getProductDetailsHandler,
     listProductDetailsHandler,
     createProductDetailsHandler,
-    updateProductDetailsHandler
+    updateProductDetailsHandler,
   }
 }

@@ -1,6 +1,5 @@
 import { prerender } from '$app/server'
-import { reader } from '#lib/keystatic.ts'
 
-export const getSettings = prerender(async () => {
-  return reader.singletons.settings.readOrThrow()
-})
+export const getSettings = prerender(
+  async () => (await import('#content/settings.json', { with: { type: 'json' } })).default,
+)

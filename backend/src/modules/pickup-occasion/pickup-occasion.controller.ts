@@ -6,7 +6,7 @@ import type { UpdatePickupOccasionBody } from './pickup-occasion.schemas.ts'
 import type { DependencyContainer } from '#src/di-container.ts'
 
 export function createPickupOccasionController(
-  pickupOccasionService: DependencyContainer['pickupOccasionService']
+  pickupOccasionService: DependencyContainer['pickupOccasionService'],
 ) {
   async function listPickupOccasionsHandler(request: FastifyRequest, reply: FastifyReply) {
     try {
@@ -21,7 +21,7 @@ export function createPickupOccasionController(
 
   async function createPickupOccasionHandler(
     request: FastifyRequest<{ Body: CreatePickupOccasionBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } = request.body
 
@@ -32,7 +32,7 @@ export function createPickupOccasionController(
         orderStart,
         orderEnd,
         pickupStart,
-        pickupEnd
+        pickupEnd,
       })
       return reply.code(201).send(pickup)
     } catch (error: any) {
@@ -43,7 +43,7 @@ export function createPickupOccasionController(
 
   async function updatePickupHandler(
     request: FastifyRequest<{ Params: IdParams; Body: UpdatePickupOccasionBody }>,
-    reply: FastifyReply
+    reply: FastifyReply,
   ) {
     const { name, location, orderStart, orderEnd, pickupStart, pickupEnd } = request.body
 
@@ -54,7 +54,7 @@ export function createPickupOccasionController(
         orderStart: orderStart?.toISOString(),
         orderEnd: orderEnd?.toISOString(),
         pickupStart: pickupStart?.toISOString(),
-        pickupEnd: pickupEnd?.toISOString()
+        pickupEnd: pickupEnd?.toISOString(),
       })
 
       if (!pickup) {

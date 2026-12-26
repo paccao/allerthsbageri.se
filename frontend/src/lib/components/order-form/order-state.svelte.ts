@@ -13,7 +13,7 @@ import { getPickupOccasionsWithDetails } from '#lib/data/pickup-occasion.remote.
 const customerSchema = z.object({
   name: z.string().trim(),
   email: z.email().trim(),
-  phone: z.e164()
+  phone: z.e164(),
 })
 
 export type PickupOccasion = Awaited<ReturnType<typeof getPickupOccasionsWithDetails>>[number]
@@ -25,7 +25,7 @@ const orderedSteps = [
   { id: 'varor', title: 'Välj upphämtningstillfälle och produkter' },
 
   { id: 'order', title: 'Bekräfta beställning', nextButtonLabel: 'Beställ' },
-  { id: 'tack', title: 'Tack för din beställning!' }
+  { id: 'tack', title: 'Tack för din beställning!' },
 ] as const
 
 const defaultStepId = orderedSteps[0].id
@@ -39,13 +39,13 @@ const steps = orderedSteps.reduce(
     acc[step.id as StepId] = step
     return acc
   },
-  {} as Record<StepId, Step>
+  {} as Record<StepId, Step>,
 )
 
 function getConfirmDialogTexts(next: PickupOccasion) {
   return {
     title: `Vill du byta upphämtningstillfälle till ${weekdayAndDate.format(next.pickupStart).replace('.', '')}?`,
-    description: `Om du vill ha produkter från flera upphämtningstillfällen så är du varmt välkommen att göra flera separata beställningar.`
+    description: `Om du vill ha produkter från flera upphämtningstillfällen så är du varmt välkommen att göra flera separata beställningar.`,
   }
 }
 
@@ -78,7 +78,7 @@ export class OrderState {
   // Though, we will need to use `current` for persisted state in the future.
   #order = $state<{ current: Order }>({ current: { pickupOccasionId: null, items: {} } })
   #customer = $state({
-    current: { name: 'Någon Testar', email: 'nagon@testar.se', phone: '+46701234567' }
+    current: { name: 'Någon Testar', email: 'nagon@testar.se', phone: '+46701234567' },
   })
 
   #isSubmitting = $state(false)
@@ -119,7 +119,7 @@ export class OrderState {
   pickupOccasions: PickupOccasion[] = $state([])
   /** Currently selected pickupOccasion */
   pickupOccasion?: PickupOccasion = $derived(
-    this.pickupOccasions.find(({ id }) => id === this.#order.current.pickupOccasionId)
+    this.pickupOccasions.find(({ id }) => id === this.#order.current.pickupOccasionId),
   )
 
   #validators: Record<StepId, () => boolean> = {
@@ -131,7 +131,7 @@ export class OrderState {
     order: () => {
       return customerSchema.safeParse(this.customer).success
     },
-    tack: () => true
+    tack: () => true,
   }
 
   visibleSteps = orderedSteps.slice(0, -1)
@@ -145,8 +145,8 @@ export class OrderState {
         enabledSteps[step.id] = this.#isStepEnabled(step.id)
         return enabledSteps
       },
-      {} as Record<StepId, boolean>
-    )
+      {} as Record<StepId, boolean>,
+    ),
   )
 
   stepId = $state(this.getStepIdFromHash(browser ? window.location.hash : ''))
@@ -156,7 +156,7 @@ export class OrderState {
   nextStepId = $derived(orderedSteps[this.stepIndex + 1]?.id)
   isLastStep = $derived(this.stepId === orderedSteps.at(-1)!.id)
   canSubmitOrder = $derived(
-    !this.#isSubmitting && this.stepId === 'order' && this.#enabledSteps.tack
+    !this.#isSubmitting && this.stepId === 'order' && this.#enabledSteps.tack,
   )
 
   async init() {
@@ -221,7 +221,7 @@ export class OrderState {
             this.#selectPickupOccasion(id)
           }
           this.#confirmDialog = null
-        }
+        },
       }
     } else {
       this.#selectPickupOccasion(id)
@@ -250,7 +250,7 @@ export class OrderState {
    */
   addProductAfterConfirmation(id: Product['id'], count: number) {
     const pickupId = this.pickupOccasions.find((pickup) =>
-      pickup.products.some((product) => product.id === id)
+      pickup.products.some((product) => product.id === id),
     )?.id
 
     if (!pickupId) throw new Error('Invalid product ID: ' + id)
@@ -269,7 +269,7 @@ export class OrderState {
             this.addProduct(id, count)
           }
           this.#confirmDialog = null
-        }
+        },
       }
       return
     }
@@ -297,10 +297,10 @@ export class OrderState {
     return createOrder({
       orderItems: Object.entries(this.order.items).map(([productId, count]) => ({
         productId: parseInt(productId),
-        count
+        count,
       })),
       customer: this.customer,
-      pickupOccasionId: this.order.pickupOccasionId!
+      pickupOccasionId: this.order.pickupOccasionId!,
     })
       .then((order) => {
         this.createdOrder = order

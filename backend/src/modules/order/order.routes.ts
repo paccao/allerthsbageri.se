@@ -15,9 +15,9 @@ export async function orderRoutes(app: FastifyInstance) {
       schema: {
         body: createOrderBodySchema,
         response: { 201: getOrderSchema, ...getErrorResponseSchemas(400, 401, 500) },
-        tags
-      }
+        tags,
+      },
     },
-    orderController.createOrderHandler
+    orderController.createOrderHandler,
   )
 }

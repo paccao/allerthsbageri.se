@@ -1,7 +1,7 @@
 const currencyFormatEvenNumbers = new Intl.NumberFormat('sv-SE', {
   style: 'currency',
   currency: 'SEK',
-  minimumFractionDigits: 0
+  minimumFractionDigits: 0,
 })
 
 const currencyFormatFractions = new Intl.NumberFormat('sv-SE', {
@@ -9,7 +9,7 @@ const currencyFormatFractions = new Intl.NumberFormat('sv-SE', {
   currency: 'SEK',
   roundingMode: 'halfCeil',
   minimumFractionDigits: 2,
-  maximumFractionDigits: 2
+  maximumFractionDigits: 2,
 })
 
 export function toSEKString(total: number) {

@@ -2,9 +2,7 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
   "semi": false,
-  "objectWrap": "collapse",
   "sortPackageJson": false,
-  "trailingComma": "none",
   "ignorePatterns": [
     // Generated file
     "frontend/**/*openapi-schema.ts",
