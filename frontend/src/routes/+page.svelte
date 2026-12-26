@@ -474,7 +474,7 @@
                     target="_blank"
                     class="text-green-500 underline-offset-2 hover:text-green-500 hover:underline focus:text-green-500 focus:underline"
                   >
-                    sacredvardamusic.com
+                    sacredvardamusic.se
                   </a>.
                 </p>
                 <p class="mx-auto my-2 max-w-screen-sm">Välkommen!</p>
