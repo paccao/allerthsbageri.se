@@ -13,18 +13,6 @@ export const variables = defineEnvVars({
     description: 'API url for the core backend',
   },
   BFF_API_KEY: { schema: z.string().max(64), description: 'Should match with backend/.env' },
-  KEYSTATIC_GITHUB_CLIENT_ID: {
-    schema: optionalString,
-    description: 'Keystatic CMS (Used by the GitHub app for OAuth)',
-  },
-  KEYSTATIC_GITHUB_CLIENT_SECRET: {
-    schema: optionalString,
-    description: 'Keystatic CMS (Used by the GitHub app for OAuth)',
-  },
-  KEYSTATIC_SECRET: {
-    schema: optionalString,
-    description: 'Used for Keystatic Cloud. https://keystatic.com/docs/cloud',
-  },
 
   /* ----------------------- PUBLIC ---------------------- */
   PUBLIC_PASSWORD: {
@@ -33,9 +21,4 @@ export const variables = defineEnvVars({
     description: 'Password used to decrypt the email',
   },
   PUBLIC_PAYLOAD: { public: true, static: true, description: 'Output for the encrypted email' },
-  PUBLIC_KEYSTATIC_GITHUB_APP_SLUG: {
-    public: true,
-    schema: optionalString,
-    description: 'Keystatic CMS GitHub app slug',
-  },
 })
