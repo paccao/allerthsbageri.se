@@ -2,7 +2,7 @@
   import { getSettings } from '#lib/data/settings.remote.ts'
   import '@fontsource/italianno'
   import '@fontsource/quattrocento'
-  import '../app.css'
+  import '../../app.css'
 
   let { children } = $props()
   const { siteName } = await getSettings()
