@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#lib": "./src/lib/index.js",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#components/*": "./src/lib/components/*",
+    "#assets/*": "./src/lib/assets/*",
+    "#layouts/*": "./src/lib/layouts/*"
   },
   "scripts": {
     "dev": "vite dev",

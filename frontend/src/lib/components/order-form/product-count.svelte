@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Button } from '$components/ui/button'
+  import { Button } from '#components/ui/button/index.ts'
 
   import { getOrderContext } from './context'
   import type { Product } from './order-state.svelte'
-  import { inputClasses } from '$components/ui/input/input.svelte'
+  import { inputClasses } from '#components/ui/input/input.svelte'
   import { cn } from '#lib/utils.ts'
 
   const ctx = getOrderContext()

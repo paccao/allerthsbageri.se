@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cn } from 'tailwind-variants'
 
-  import { buttonVariants } from '$components/ui/button'
+  import { buttonVariants } from '#components/ui/button/index.ts'
   import { getOrderContext } from './context'
   import { dateTimeFormatter } from '#lib/datetime.ts'
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { buttonVariants } from '$components/ui/button'
+  import { buttonVariants } from '#components/ui/button/index.ts'
   import { cn } from '#lib/utils.ts'
   import { getOrderContext } from './context'
 

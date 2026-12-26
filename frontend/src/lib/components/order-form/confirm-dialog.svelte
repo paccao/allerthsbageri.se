@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as AlertDialog from '$components/ui/alert-dialog'
+  import * as AlertDialog from '#components/ui/alert-dialog/index.ts'
 
   export type ConfirmDialogState = {
     title: string

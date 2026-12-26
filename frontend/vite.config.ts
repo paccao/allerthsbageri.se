@@ -15,17 +15,7 @@ export default defineConfig({
       preprocess: vitePreprocess(),
       compilerOptions: { experimental: { async: true } },
       experimental: { remoteFunctions: true },
-      adapter: adapter(),
-      // TODO: Migrate this to frontend/package.json
-      // Use Node subpath imports instead of the custom $ import path prefix
-      alias: {
-        $components: './src/lib/components',
-        '$components/*': './src/lib/components/*',
-        $assets: './src/lib/assets',
-        '$assets/*': './src/lib/assets/*',
-        $layouts: './src/lib/layouts',
-        '$layouts/*': './src/lib/layouts/*'
-      }
+      adapter: adapter()
     })
   ],
 

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Card from '$components/ui/card'
+  import * as Card from '#components/ui/card/index.ts'
   import { getOrderContext } from './context'
   import { toSEKString } from '#lib/currency.ts'
   import type { Product } from './order-state.svelte'
   import ProductCount from './product-count.svelte'
-  import { buttonVariants } from '$components/ui/button'
-  import PhoneInput from '$components/phone-input.svelte'
-  import Label from '$components/ui/label/label.svelte'
-  import Input, { inputClasses } from '$components/ui/input/input.svelte'
+  import { buttonVariants } from '#components/ui/button/index.ts'
+  import PhoneInput from '#components/phone-input.svelte'
+  import Label from '#components/ui/label/label.svelte'
+  import Input, { inputClasses } from '#components/ui/input/input.svelte'
 
   const ctx = getOrderContext()
 

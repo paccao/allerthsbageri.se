@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Badge } from '$components/ui/badge/index.js'
-  import * as Card from '$components/ui/card/index.js'
+  import { Badge } from '#components/ui/badge/index.js'
+  import * as Card from '#components/ui/card/index.js'
 </script>
 
 <div

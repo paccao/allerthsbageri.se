@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$components/ui/button'
-  import * as Card from '$components/ui/card'
+  import { Button } from '#components/ui/button/index.ts'
+  import * as Card from '#components/ui/card/index.ts'
   import { toSEKString } from '#lib/currency.ts'
   import { getOrderContext } from './context'
   import ProductCount from './product-count.svelte'

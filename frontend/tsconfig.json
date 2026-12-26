@@ -4,13 +4,11 @@
     "sourceMap": true,
     "strict": true,
     "module": "ESNext",
-    "noUncheckedIndexedAccess": true
+    "noUncheckedIndexedAccess": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["src", "vite.config.ts"],
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
-  //
-  // To make changes to top-level options such as include and exclude, we recommend extending
-  // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
+  // This line may cause an error when executing tsc directly.
+  // Run `pnpm tsc --noEmit --runExternalCode` to allow the contentMapper to run.
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }]
 }

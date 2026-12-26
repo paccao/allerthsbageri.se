@@ -1,6 +1,6 @@
 <script lang="ts">
-  import EncryptedEmail from '$components/encrypted-email.svelte'
-  import allerthsBageriLogo from '$assets/allerths-bageri-logo.jpeg?enhanced'
+  import EncryptedEmail from '#components/encrypted-email.svelte'
+  import allerthsBageriLogo from '#assets/allerths-bageri-logo.jpeg?enhanced'
   import { getSettings } from '#lib/data/settings.remote.ts'
   const { siteName } = await getSettings()
 </script>

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Navbar from '$components/navbar.svelte'
-  import Footer from '$components/footer.svelte'
+  import Navbar from '#components/navbar.svelte'
+  import Footer from '#components/footer.svelte'
   import { cn } from '#lib/utils.ts'
   import type { Snippet } from 'svelte'
 
