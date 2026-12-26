@@ -20,11 +20,16 @@ export default defineConfig({
   ],
   devtools: {
     apply: 'serve',
+    // TODO: Verify the auth is required.
+    // Try to revoke auth and then refresh the browser. This should require auth before we can use the dev tools.
     clientAuth: false,
-    // TODO: disable terminal access
     dockPreferences: {
       defaultMode: 'edge',
       defaultPosition: 'bottom',
+    },
+    mcp: false,
+    builtinDevTools: {
+      terminals: false,
     },
   },
 })
