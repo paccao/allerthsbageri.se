@@ -551,7 +551,7 @@ suite('order routes', () => {
     const product1: CreateProductBody = {
       stock: 4,
       price: 6600,
-      maxPerCustomer: null,
+      maxPerCustomer: 999,
       pickupOccasionId: createdPickupResponse.id,
       productDetailsId: productDetailsResponse1.id
     }
@@ -563,7 +563,7 @@ suite('order routes', () => {
     const product2: CreateProductBody = {
       stock: 10,
       price: 6600,
-      maxPerCustomer: null,
+      maxPerCustomer: 999,
       pickupOccasionId: createdPickupResponse.id,
       productDetailsId: productDetailsResponse2.id
     }
@@ -671,7 +671,7 @@ suite('order routes', () => {
     const totalOrderOfProduct3 = goodOrder.orderItems[2]!.count + goodOrder2.orderItems[2]!.count
 
     t.assert.strictEqual(
-      totalOrderOfProduct3 <= product3.maxPerCustomer!,
+      totalOrderOfProduct3 <= product3.maxPerCustomer,
       true,
       'second consecutive order for the same customer does not exceed maxPerCustomer'
     )

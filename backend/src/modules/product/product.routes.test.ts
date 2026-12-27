@@ -176,29 +176,23 @@ suite('product routes', () => {
     t.assert.strictEqual(goodProductResponse.statusCode, 201)
     t.assert.strictEqual(goodProductResponse.json().price, goodProduct.price)
 
-    let productWithoutMaxPerCustomer: CreateProductBody = {
+    const productWithoutMaxPerCustomer = {
       stock: 13,
       price: 9000,
       pickupOccasionId: pickupResponse.json().id,
       productDetailsId: productDetailsResponse.json().id
     }
 
-    const res1 = await app
-      .inject({
-        method: 'POST',
-        url: '/api/products/',
-        body: productWithoutMaxPerCustomer,
-        headers: { cookie }
-      })
-      .then((res) => res.json())
+    const res1 = await app.inject({
+      method: 'POST',
+      url: '/api/products/',
+      body: productWithoutMaxPerCustomer,
+      headers: { cookie }
+    })
 
-    t.assert.strictEqual(
-      res1.maxPerCustomer,
-      null,
-      'maxPerCustomer returns null even though its undefined'
-    )
+    t.assert.strictEqual(res1.statusCode, 400, 'should return 400 when maxPerCustomer is omitted')
 
-    const productWithUndefinedMaxPerCustomer: CreateProductBody = {
+    const productWithUndefinedMaxPerCustomer = {
       stock: 13,
       price: 9000,
       maxPerCustomer: undefined,
@@ -206,22 +200,16 @@ suite('product routes', () => {
       productDetailsId: productDetailsResponse.json().id
     }
 
-    const res2 = await app
-      .inject({
-        method: 'POST',
-        url: '/api/products/',
-        body: productWithUndefinedMaxPerCustomer,
-        headers: { cookie }
-      })
-      .then((res) => res.json())
+    const res2 = await app.inject({
+      method: 'POST',
+      url: '/api/products/',
+      body: productWithUndefinedMaxPerCustomer,
+      headers: { cookie }
+    })
 
-    t.assert.strictEqual(
-      res2.maxPerCustomer,
-      null,
-      'maxPerCustomer returns null even though its undefined'
-    )
+    t.assert.strictEqual(res2.statusCode, 400, 'should return 400 when maxPerCustomer is undefined')
 
-    const productWithNullMaxPerCustomer: CreateProductBody = {
+    const productWithNullMaxPerCustomer = {
       stock: 13,
       price: 9000,
       maxPerCustomer: null,
@@ -229,20 +217,14 @@ suite('product routes', () => {
       productDetailsId: productDetailsResponse.json().id
     }
 
-    const res3 = await app
-      .inject({
-        method: 'POST',
-        url: '/api/products/',
-        body: productWithNullMaxPerCustomer,
-        headers: { cookie }
-      })
-      .then((res) => res.json())
+    const res3 = await app.inject({
+      method: 'POST',
+      url: '/api/products/',
+      body: productWithNullMaxPerCustomer,
+      headers: { cookie }
+    })
 
-    t.assert.strictEqual(
-      res3.maxPerCustomer,
-      null,
-      'maxPerCustomer returns null even though its undefined'
-    )
+    t.assert.strictEqual(res3.statusCode, 400, 'should return 400 when maxPerCustomer is null')
   })
 
   test('products can be updated', async (t: TestContext) => {

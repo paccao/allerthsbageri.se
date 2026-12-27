@@ -51,7 +51,7 @@ export const productTable = sqliteTable('product', {
    * This limits how many items of this kind of product that can be ordered per customer per pickup occasion.
    * Note that this applies is both applies in the same order, or if there are multiple orders from the same customer.
    */
-  maxPerCustomer: int(),
+  maxPerCustomer: int().notNull(),
   pickupOccasionId: int()
     .notNull()
     .references(() => pickupOccasionTable.id),

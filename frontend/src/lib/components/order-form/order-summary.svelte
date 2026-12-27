@@ -111,7 +111,7 @@
                       productId={id}
                       size="md"
                       class="max-w-32"
-                      max={maxPerCustomer ?? 1}
+                      max={maxPerCustomer}
                     />
                     <span class="text-sm xs:hidden">{productTotalPrice}</span>
                   </div>

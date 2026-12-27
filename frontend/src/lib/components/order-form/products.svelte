@@ -125,22 +125,18 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
               </Card.Description>
               <p class="font-black">{toSEKString(price)}</p>
               <div class="flex justify-between">
-                {#if maxPerCustomer != null}
-                  {#if stock < 5}
-                    {#if stock < maxPerCustomer}
-                      <p class="pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
-                        {stock} kvar
-                      </p>
-                    {:else}
-                      <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
-                    {/if}
-                  {/if}
-                  {#if maxPerCustomer > 0}
-                    <p class="ml-auto pt-2 text-sm text-muted-foreground">
-                      max {maxPerCustomer} per kund
+                {#if stock < 5}
+                  {#if stock < maxPerCustomer}
+                    <p class="pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
+                      {stock} kvar
                     </p>
+                  {:else}
+                    <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
                   {/if}
                 {/if}
+                <p class="ml-auto pt-2 text-sm text-muted-foreground">
+                  max {maxPerCustomer} per kund
+                </p>
               </div>
             </Card.Content>
             <Card.Footer>
@@ -148,7 +144,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                 <ProductCount
                   productId={id}
                   size="lg"
-                  max={maxPerCustomer !== null ? Math.min(stock, maxPerCustomer) : stock}
+                  max={Math.min(stock, maxPerCustomer)}
                 />
               {:else}
                 <Button

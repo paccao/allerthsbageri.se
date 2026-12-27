@@ -107,7 +107,7 @@ export class OrderService {
         alreadyOrdered = previousOrderItems[item.productId] ?? 0
         totalCount = alreadyOrdered + item.count
 
-        if (product.maxPerCustomer !== null && totalCount > product.maxPerCustomer) {
+        if (totalCount > product.maxPerCustomer) {
           return rollbackWithError(
             tx,
             new Error(

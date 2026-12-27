@@ -773,7 +773,7 @@ export interface paths {
                             id: number;
                             stock: number;
                             price: number;
-                            maxPerCustomer: number | null;
+                            maxPerCustomer: number;
                             pickupOccasionId: number;
                             productDetailsId: number;
                         }[];
@@ -816,7 +816,7 @@ export interface paths {
                     "application/json": {
                         stock: number;
                         price: number;
-                        maxPerCustomer?: number | null;
+                        maxPerCustomer: number;
                         pickupOccasionId: number;
                         productDetailsId: number;
                     };
@@ -833,7 +833,7 @@ export interface paths {
                             id: number;
                             stock: number;
                             price: number;
-                            maxPerCustomer: number | null;
+                            maxPerCustomer: number;
                             pickupOccasionId: number;
                             productDetailsId: number;
                         };
@@ -908,7 +908,7 @@ export interface paths {
                             id: number;
                             stock: number;
                             price: number;
-                            maxPerCustomer: number | null;
+                            maxPerCustomer: number;
                             pickupOccasionId: number;
                             productDetailsId: number;
                         };
@@ -968,7 +968,7 @@ export interface paths {
                     "application/json": {
                         stock?: number;
                         price?: number;
-                        maxPerCustomer?: number | null;
+                        maxPerCustomer?: number;
                         pickupOccasionId?: number;
                         productDetailsId?: number;
                     };
@@ -985,7 +985,7 @@ export interface paths {
                             id: number;
                             stock: number;
                             price: number;
-                            maxPerCustomer: number | null;
+                            maxPerCustomer: number;
                             pickupOccasionId: number;
                             productDetailsId: number;
                         };
