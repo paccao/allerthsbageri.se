@@ -333,6 +333,7 @@ suite('order routes', () => {
       })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product1: CreateProductBody = {
       stock: 5,
       price: 2000,
@@ -345,6 +346,7 @@ suite('order routes', () => {
       .inject({ method: 'POST', url: '/api/products/', body: product1, headers: { cookie } })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product2: CreateProductBody = {
       stock: 2,
       price: 6600,
@@ -428,7 +430,7 @@ suite('order routes', () => {
     t.assert.strictEqual(
       badResponse2.statusCode,
       400,
-      'should return 400 when the order items count exceed the stock, but not maxPerCustomer'
+      'should return 400 when the order items count exceed stock size, while maxPerCustomer is valid'
     )
 
     // At least one order item must be provided
@@ -572,6 +574,7 @@ suite('order routes', () => {
       .inject({ method: 'POST', url: '/api/products/', body: product2, headers: { cookie } })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product3: CreateProductBody = {
       stock: 10,
       price: 6600,
