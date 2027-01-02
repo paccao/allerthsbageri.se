@@ -37,9 +37,9 @@ suite('order routes', () => {
           orderStart: new Date(Date.now() - UNIX_HOUR_MS),
           orderEnd: new Date(Date.now() + UNIX_HOUR_MS),
           pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 2),
-          pickupEnd: new Date(Date.now() + UNIX_HOUR_MS * 3)
+          pickupEnd: new Date(Date.now() + UNIX_HOUR_MS * 3),
         },
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
@@ -47,7 +47,7 @@ suite('order routes', () => {
       name: 'Order validation bread',
       description: 'Bread for order validation',
       image: '',
-      vatPercentage: 12
+      vatPercentage: 12,
     }
 
     const createdProductDetailsResponse = await app
@@ -55,7 +55,7 @@ suite('order routes', () => {
         method: 'POST',
         url: '/api/product-details/',
         body: productDetails,
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
@@ -64,7 +64,7 @@ suite('order routes', () => {
       price: 1000,
       maxPerCustomer: 999,
       pickupOccasionId: createdPickupResponse.id,
-      productDetailsId: createdProductDetailsResponse.id
+      productDetailsId: createdProductDetailsResponse.id,
     }
 
     const createdProductResponse: Product = await app
@@ -156,14 +156,14 @@ suite('order routes', () => {
     const order: CreateOrderBody = {
       customer,
       pickupOccasionId: pickup.id,
-      orderItems: [{ count: 0, productId: product.id }]
+      orderItems: [{ count: 0, productId: product.id }],
     }
 
     const response = await app.inject({
       method: 'POST',
       url: '/api/orders/',
       body: order,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(response.statusCode, 400)
@@ -497,7 +497,7 @@ suite('order routes', () => {
     t.assert.strictEqual(
       badResponse2.statusCode,
       400,
-      'should return 400 when the order items count exceed stock size, while maxPerCustomer is valid'
+      'should return 400 when the order items count exceed stock size, while maxPerCustomer is valid',
     )
 
     // At least one order item must be provided
@@ -883,7 +883,7 @@ suite('order routes', () => {
       await app.inject({
         method: 'GET',
         url: `/api/products/${productResponse2.id}`,
-        headers: { cookie }
+        headers: { cookie },
       })
     ).json()
 
@@ -892,8 +892,8 @@ suite('order routes', () => {
       pickupOccasionId: createdPickupResponse.id,
       orderItems: [
         { count: 1, productId: productResponse2.id },
-        { count: 1, productId: productResponse2.id }
-      ]
+        { count: 1, productId: productResponse2.id },
+      ],
     }
 
     const goodResponse2Customer2 = await app.inject({
@@ -913,14 +913,14 @@ suite('order routes', () => {
       await app.inject({
         method: 'GET',
         url: `/api/products/${productResponse2.id}`,
-        headers: { cookie }
+        headers: { cookie },
       })
     ).json()
 
     t.assert.strictEqual(
       product2AfterDuplicateOrder?.stock,
       product2BeforeDuplicateOrder.stock - 2,
-      'stock should be reduced by the combined count of duplicate order items'
+      'stock should be reduced by the combined count of duplicate order items',
     )
 
     const badDuplicateStockOrder: CreateOrderBody = {
@@ -928,21 +928,21 @@ suite('order routes', () => {
       pickupOccasionId: createdPickupResponse.id,
       orderItems: [
         { count: 1, productId: productResponse2.id },
-        { count: 1, productId: productResponse2.id }
-      ]
+        { count: 1, productId: productResponse2.id },
+      ],
     }
 
     const badDuplicateStockResponse = await app.inject({
       method: 'POST',
       url: '/api/orders/',
       body: badDuplicateStockOrder,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(
       badDuplicateStockResponse.statusCode,
       400,
-      'should validate the combined count of duplicate order items against stock'
+      'should validate the combined count of duplicate order items against stock',
     )
 
     const badDuplicateMaxOrder: CreateOrderBody = {
@@ -950,21 +950,21 @@ suite('order routes', () => {
       pickupOccasionId: createdPickupResponse.id,
       orderItems: [
         { count: 1, productId: productResponse3.id },
-        { count: 1, productId: productResponse3.id }
-      ]
+        { count: 1, productId: productResponse3.id },
+      ],
     }
 
     const badDuplicateMaxResponse = await app.inject({
       method: 'POST',
       url: '/api/orders/',
       body: badDuplicateMaxOrder,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(
       badDuplicateMaxResponse.statusCode,
       400,
-      'should validate the combined count of duplicate order items against maxPerCustomer'
+      'should validate the combined count of duplicate order items against maxPerCustomer',
     )
   })
 })
