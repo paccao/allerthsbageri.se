@@ -26,6 +26,54 @@ suite('order routes', () => {
     cookie = await createAdminUser(orderAdmin)
   })
 
+  async function createOrderFixtures() {
+    const createdPickupResponse: GetPickupOccasion = await app
+      .inject({
+        method: 'POST',
+        url: '/api/pickup-occasions/',
+        body: {
+          name: 'Order validation pickup',
+          location: 'Test location',
+          orderStart: new Date(Date.now() - UNIX_HOUR_MS),
+          orderEnd: new Date(Date.now() + UNIX_HOUR_MS),
+          pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 2),
+          pickupEnd: new Date(Date.now() + UNIX_HOUR_MS * 3)
+        },
+        headers: { cookie }
+      })
+      .then((res) => res.json())
+
+    const productDetails: CreateProductDetailsBody = {
+      name: 'Order validation bread',
+      description: 'Bread for order validation',
+      image: '',
+      vatPercentage: 12
+    }
+
+    const createdProductDetailsResponse = await app
+      .inject({
+        method: 'POST',
+        url: '/api/product-details/',
+        body: productDetails,
+        headers: { cookie }
+      })
+      .then((res) => res.json())
+
+    const product: CreateProductBody = {
+      stock: 10,
+      price: 1000,
+      maxPerCustomer: 999,
+      pickupOccasionId: createdPickupResponse.id,
+      productDetailsId: createdProductDetailsResponse.id
+    }
+
+    const createdProductResponse: Product = await app
+      .inject({ method: 'POST', url: '/api/products/', body: product, headers: { cookie } })
+      .then((res) => res.json())
+
+    return { pickup: createdPickupResponse, product: createdProductResponse }
+  }
+
   test('should return 400 when the specified statusId is not found', async (t: TestContext) => {
     const order: CreateOrderBody = {
       customer,
@@ -48,12 +96,13 @@ suite('order routes', () => {
   })
 
   test('should return 400 when any of the specified productId is not found', async (t: TestContext) => {
+    const { pickup, product } = await createOrderFixtures()
     const order: CreateOrderBody = {
       customer,
-      pickupOccasionId: 1,
+      pickupOccasionId: pickup.id,
       orderItems: [
         { count: 2, productId: 99999999 },
-        { count: 1, productId: 1 }
+        { count: 1, productId: product.id }
       ]
     }
 
