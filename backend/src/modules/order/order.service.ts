@@ -61,6 +61,12 @@ export class OrderService {
         previousOrderItems[productId] = (previousOrderItems[productId] ?? 0) + count
       }
 
+      // Handle orders with duplicate product IDs
+      const requestedCounts = new Map<number, number>()
+      for (const { productId, count } of orderItems) {
+        requestedCounts.set(productId, (requestedCounts.get(productId) ?? 0) + count)
+      }
+
       // Get the ordered product and store them as a record for quick lookups
       const products: Record<OrderedProduct['id'], OrderedProduct> = tx
         .select({
@@ -71,12 +77,7 @@ export class OrderService {
           price: productTable.price,
         })
         .from(productTable)
-        .where(
-          inArray(
-            productTable.id,
-            orderItems.map(({ productId }) => productId),
-          ),
-        )
+        .where(inArray(productTable.id, [...requestedCounts.keys()]))
         .all()
         .reduce(
           (products, product) => {
@@ -86,11 +87,8 @@ export class OrderService {
           {} as Record<OrderedProduct['id'], OrderedProduct>,
         )
 
-      let alreadyOrdered
-      let totalCount
-
-      for (const item of orderItems) {
-        const product = products[item.productId]
+      for (const [productId, count] of requestedCounts) {
+        const product = products[productId]
         if (!product) {
           return rollbackWithError(tx, new Error('Product not found', { cause: { status: 400 } }))
         }
@@ -104,10 +102,9 @@ export class OrderService {
           )
         }
 
-        alreadyOrdered = previousOrderItems[item.productId] ?? 0
-        totalCount = alreadyOrdered + item.count
+        const totalCount = (previousOrderItems[productId] ?? 0) + count
 
-        if (product.maxPerCustomer !== null && totalCount > product.maxPerCustomer) {
+        if (totalCount > product.maxPerCustomer) {
           return rollbackWithError(
             tx,
             new Error(
@@ -117,13 +114,13 @@ export class OrderService {
           )
         }
 
-        if (product.stock < item.count) {
+        if (product.stock < count) {
           return rollbackWithError(
             tx,
             new Error(
               product.stock > 0
-                ? `Unable to order ${item.count} of product because only ${product.stock} remains in stock`
-                : `Unable to order ${item.count} of product because there is not enough stock`,
+                ? `Unable to order ${count} of product because only ${product.stock} remains in stock`
+                : `Unable to order ${count} of product because there is not enough stock`,
               { cause: { status: 400, details: { productId: product.id, stock: product.stock } } },
             ),
           )
@@ -158,7 +155,7 @@ export class OrderService {
         )
       }
 
-      const updatedProducts = orderItems.map(({ count, productId }) => {
+      const updatedProducts = [...requestedCounts].map(([productId, count]) => {
         const product = products[productId]!
         return { ...product, stock: product.stock - count }
       })

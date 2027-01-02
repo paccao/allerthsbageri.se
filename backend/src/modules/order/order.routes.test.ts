@@ -26,6 +26,54 @@ suite('order routes', () => {
     cookie = await createAdminUser(orderAdmin)
   })
 
+  async function createOrderFixtures() {
+    const createdPickupResponse: GetPickupOccasion = await app
+      .inject({
+        method: 'POST',
+        url: '/api/pickup-occasions/',
+        body: {
+          name: 'Order validation pickup',
+          location: 'Test location',
+          orderStart: new Date(Date.now() - UNIX_HOUR_MS),
+          orderEnd: new Date(Date.now() + UNIX_HOUR_MS),
+          pickupStart: new Date(Date.now() + UNIX_HOUR_MS * 2),
+          pickupEnd: new Date(Date.now() + UNIX_HOUR_MS * 3),
+        },
+        headers: { cookie },
+      })
+      .then((res) => res.json())
+
+    const productDetails: CreateProductDetailsBody = {
+      name: 'Order validation bread',
+      description: 'Bread for order validation',
+      image: '',
+      vatPercentage: 12,
+    }
+
+    const createdProductDetailsResponse = await app
+      .inject({
+        method: 'POST',
+        url: '/api/product-details/',
+        body: productDetails,
+        headers: { cookie },
+      })
+      .then((res) => res.json())
+
+    const product: CreateProductBody = {
+      stock: 10,
+      price: 1000,
+      maxPerCustomer: 999,
+      pickupOccasionId: createdPickupResponse.id,
+      productDetailsId: createdProductDetailsResponse.id,
+    }
+
+    const createdProductResponse: Product = await app
+      .inject({ method: 'POST', url: '/api/products/', body: product, headers: { cookie } })
+      .then((res) => res.json())
+
+    return { pickup: createdPickupResponse, product: createdProductResponse }
+  }
+
   test('should return 400 when the specified statusId is not found', async (t: TestContext) => {
     const order: CreateOrderBody = {
       customer,
@@ -48,12 +96,13 @@ suite('order routes', () => {
   })
 
   test('should return 400 when any of the specified productId is not found', async (t: TestContext) => {
+    const { pickup, product } = await createOrderFixtures()
     const order: CreateOrderBody = {
       customer,
-      pickupOccasionId: 1,
+      pickupOccasionId: pickup.id,
       orderItems: [
         { count: 2, productId: 99999999 },
-        { count: 1, productId: 1 },
+        { count: 1, productId: product.id },
       ],
     }
 
@@ -100,6 +149,24 @@ suite('order routes', () => {
       400,
       'The orderItems should be an array of Orders (count, productId)',
     )
+  })
+
+  test('should return 400 when an order item has zero count', async (t: TestContext) => {
+    const { pickup, product } = await createOrderFixtures()
+    const order: CreateOrderBody = {
+      customer,
+      pickupOccasionId: pickup.id,
+      orderItems: [{ count: 0, productId: product.id }],
+    }
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/orders/',
+      body: order,
+      headers: { cookie },
+    })
+
+    t.assert.strictEqual(response.statusCode, 400)
   })
 
   test('should return 400 when incorrect pickupOccasion was passed', async (t: TestContext) => {
@@ -333,6 +400,7 @@ suite('order routes', () => {
       })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product1: CreateProductBody = {
       stock: 5,
       price: 2000,
@@ -345,6 +413,7 @@ suite('order routes', () => {
       .inject({ method: 'POST', url: '/api/products/', body: product1, headers: { cookie } })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product2: CreateProductBody = {
       stock: 2,
       price: 6600,
@@ -428,7 +497,7 @@ suite('order routes', () => {
     t.assert.strictEqual(
       badResponse2.statusCode,
       400,
-      'should return 400 when the order items count exceed the stock, but not maxPerCustomer',
+      'should return 400 when the order items count exceed stock size, while maxPerCustomer is valid',
     )
 
     // At least one order item must be provided
@@ -551,7 +620,7 @@ suite('order routes', () => {
     const product1: CreateProductBody = {
       stock: 4,
       price: 6600,
-      maxPerCustomer: null,
+      maxPerCustomer: 999,
       pickupOccasionId: createdPickupResponse.id,
       productDetailsId: productDetailsResponse1.id,
     }
@@ -563,7 +632,7 @@ suite('order routes', () => {
     const product2: CreateProductBody = {
       stock: 10,
       price: 6600,
-      maxPerCustomer: null,
+      maxPerCustomer: 999,
       pickupOccasionId: createdPickupResponse.id,
       productDetailsId: productDetailsResponse2.id,
     }
@@ -572,6 +641,7 @@ suite('order routes', () => {
       .inject({ method: 'POST', url: '/api/products/', body: product2, headers: { cookie } })
       .then((res) => res.json())
 
+    // Tests below are heavily tied to the stock count set here
     const product3: CreateProductBody = {
       stock: 10,
       price: 6600,
@@ -671,7 +741,7 @@ suite('order routes', () => {
     const totalOrderOfProduct3 = goodOrder.orderItems[2]!.count + goodOrder2.orderItems[2]!.count
 
     t.assert.strictEqual(
-      totalOrderOfProduct3 <= product3.maxPerCustomer!,
+      totalOrderOfProduct3 <= product3.maxPerCustomer,
       true,
       'second consecutive order for the same customer does not exceed maxPerCustomer',
     )
@@ -809,12 +879,20 @@ suite('order routes', () => {
       'customer2 can not order product if it has run out of stock size',
     )
 
+    const product2BeforeDuplicateOrder: Product = (
+      await app.inject({
+        method: 'GET',
+        url: `/api/products/${productResponse2.id}`,
+        headers: { cookie },
+      })
+    ).json()
+
     const goodOrder2Customer2: CreateOrderBody = {
       customer: customer2,
       pickupOccasionId: createdPickupResponse.id,
       orderItems: [
-        { count: 2, productId: productResponse2.id },
-        { count: 2, productId: productResponse2.id },
+        { count: 1, productId: productResponse2.id },
+        { count: 1, productId: productResponse2.id },
       ],
     }
 
@@ -829,6 +907,64 @@ suite('order routes', () => {
       goodResponse2Customer2.statusCode,
       201,
       'can order with multiple orderItems of the same ID',
+    )
+
+    const product2AfterDuplicateOrder: Product = (
+      await app.inject({
+        method: 'GET',
+        url: `/api/products/${productResponse2.id}`,
+        headers: { cookie },
+      })
+    ).json()
+
+    t.assert.strictEqual(
+      product2AfterDuplicateOrder?.stock,
+      product2BeforeDuplicateOrder.stock - 2,
+      'stock should be reduced by the combined count of duplicate order items',
+    )
+
+    const badDuplicateStockOrder: CreateOrderBody = {
+      customer: customer2,
+      pickupOccasionId: createdPickupResponse.id,
+      orderItems: [
+        { count: 1, productId: productResponse2.id },
+        { count: 1, productId: productResponse2.id },
+      ],
+    }
+
+    const badDuplicateStockResponse = await app.inject({
+      method: 'POST',
+      url: '/api/orders/',
+      body: badDuplicateStockOrder,
+      headers: { cookie },
+    })
+
+    t.assert.strictEqual(
+      badDuplicateStockResponse.statusCode,
+      400,
+      'should validate the combined count of duplicate order items against stock',
+    )
+
+    const badDuplicateMaxOrder: CreateOrderBody = {
+      customer: customer2,
+      pickupOccasionId: createdPickupResponse.id,
+      orderItems: [
+        { count: 1, productId: productResponse3.id },
+        { count: 1, productId: productResponse3.id },
+      ],
+    }
+
+    const badDuplicateMaxResponse = await app.inject({
+      method: 'POST',
+      url: '/api/orders/',
+      body: badDuplicateMaxOrder,
+      headers: { cookie },
+    })
+
+    t.assert.strictEqual(
+      badDuplicateMaxResponse.statusCode,
+      400,
+      'should validate the combined count of duplicate order items against maxPerCustomer',
     )
   })
 })

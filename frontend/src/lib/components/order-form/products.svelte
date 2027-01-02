@@ -124,22 +124,46 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                 {description}
               </Card.Description>
               <p class="font-black">{toSEKString(price)}</p>
-              {#if stock < 5}
-                <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
-              {/if}
+              <div class="flex justify-between">
+                {#if stock < 5}
+                  {#if stock < maxPerCustomer}
+                    <p class="pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
+                      {stock} kvar
+                    </p>
+                  {:else if maxPerCustomer > 0}
+                    <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
+                  {/if}
+                {/if}
+                {#if maxPerCustomer <= 0 || stock <= 0}
+                  <p class="ml-auto pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
+                    kan ej beställas just nu
+                  </p>
+                {:else}
+                  <p class="ml-auto pt-2 text-sm text-muted-foreground">
+                    max {maxPerCustomer} per kund
+                  </p>
+                {/if}
+              </div>
             </Card.Content>
             <Card.Footer>
-              {#if ctx.getProductCount(id) > 0}
-                <ProductCount
-                  productId={id}
-                  size="lg"
-                  max={maxPerCustomer !== null ? Math.min(stock, maxPerCustomer) : stock}
-                />
+              {#if maxPerCustomer >= 1 && stock >= 1}
+                {#if ctx.getProductCount(id) > 0}
+                  <ProductCount productId={id} size="lg" {maxPerCustomer} {stock} />
+                {:else}
+                  <Button
+                    class="w-full self-end rounded-xl"
+                    size="xl"
+                    onclick={() => ctx.addProductAfterConfirmation(id, 1)}
+                  >
+                    Lägg i varukorg
+                  </Button>
+                {/if}
               {:else}
                 <Button
-                  class="w-full self-end"
+                  class="w-full self-end disabled rounded-xl"
+                  aria-disabled
+                  disabled
                   size="xl"
-                  onclick={() => ctx.addProductAfterConfirmation(id, 1)}
                 >
                   Lägg i varukorg
                 </Button>
