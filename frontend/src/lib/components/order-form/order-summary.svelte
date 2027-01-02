@@ -95,7 +95,7 @@
         <Card.Content>
           {#if orderItems.length}
             <ul class="grid gap-4 font-bold">
-              {#each orderItems as { id, name, count, price, maxPerCustomer } (id)}
+              {#each orderItems as { id, name, count, price, maxPerCustomer, stock } (id)}
                 {const productTotalPrice = $derived(toSEKString(count * price))}
                 <li
                   class="grid items-center gap-4 pb-4 not-last:border-b xs:grid-cols-[1fr_max-content] xs:gap-0"
@@ -111,7 +111,7 @@
                       productId={id}
                       size="md"
                       class="max-w-32"
-                      max={maxPerCustomer}
+                      max={Math.min(stock, maxPerCustomer)}
                     />
                     <span class="text-sm xs:hidden">{productTotalPrice}</span>
                   </div>

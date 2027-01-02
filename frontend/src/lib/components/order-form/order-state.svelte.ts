@@ -240,7 +240,22 @@ export class OrderState {
     this.#order.current.items[id] = count
   }
 
+  #findProduct(id: Product['id']) {
+    for (const pickup of this.pickupOccasions) {
+      const product = pickup.products.find((product) => product.id === id)
+      if (product) return { pickup, product }
+    }
+  }
+
+  #canAddProduct(product: Product, count: number) {
+    if (count <= 0) return false
+    const max = Math.min(product.stock, product.maxPerCustomer)
+    return this.getProductCount(product.id) + count <= max
+  }
+
   addProduct(id: Product['id'], count: number) {
+    const result = this.#findProduct(id)
+    if (!result || !this.#canAddProduct(result.product, count)) return
     this.#order.current.items[id] = (this.#order.current.items[id] ?? 0) + count
   }
 
@@ -249,23 +264,23 @@ export class OrderState {
    * Useful to prevent data loss.
    */
   addProductAfterConfirmation(id: Product['id'], count: number) {
-    const pickupId = this.pickupOccasions.find((pickup) =>
-      pickup.products.some((product) => product.id === id)
-    )?.id
+    const result = this.#findProduct(id)
+    if (!result) throw new Error('Invalid product ID: ' + id)
+    const { pickup, product } = result
 
-    if (!pickupId) throw new Error('Invalid product ID: ' + id)
+    if (!this.#canAddProduct(product, count)) return
 
-    if (this.pickupOccasion?.id === pickupId) {
+    if (this.pickupOccasion?.id === pickup.id) {
       this.addProduct(id, count)
       return
     }
 
     if (this.hasSelectedProducts()) {
       this.#confirmDialog = {
-        ...getConfirmDialogTexts(this.pickupOccasions.find((p) => p.id === pickupId)!),
+        ...getConfirmDialogTexts(pickup),
         onResult: (confirmed) => {
           if (confirmed) {
-            this.#selectPickupOccasion(pickupId)
+            this.#selectPickupOccasion(pickup.id)
             this.addProduct(id, count)
           }
           this.#confirmDialog = null
@@ -274,7 +289,7 @@ export class OrderState {
       return
     }
 
-    this.#selectPickupOccasion(pickupId)
+    this.#selectPickupOccasion(pickup.id)
     this.addProduct(id, count)
   }
 

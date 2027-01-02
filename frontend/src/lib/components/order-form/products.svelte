@@ -130,28 +130,36 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                     <p class="pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
                       {stock} kvar
                     </p>
-                  {:else}
+                  {:else if maxPerCustomer > 0}
                     <p class="pt-2 text-sm text-muted-foreground">{stock} kvar</p>
                   {/if}
                 {/if}
-                <p class="ml-auto pt-2 text-sm text-muted-foreground">
-                  max {maxPerCustomer} per kund
-                </p>
+                {#if maxPerCustomer <= 0 || stock <= 0}
+                  <p class="ml-auto pt-2 text-sm font-medium text-amber-600 dark:text-amber-400">
+                    kan ej beställas just nu
+                  </p>
+                {:else}
+                  <p class="ml-auto pt-2 text-sm text-muted-foreground">
+                    max {maxPerCustomer} per kund
+                  </p>
+                {/if}
               </div>
             </Card.Content>
             <Card.Footer>
-              {#if ctx.getProductCount(id) > 0}
-                <ProductCount
-                  productId={id}
-                  size="lg"
-                  max={Math.min(stock, maxPerCustomer)}
-                />
+              {#if maxPerCustomer >= 1 && stock >= 1}
+                {#if ctx.getProductCount(id) > 0}
+                  <ProductCount productId={id} size="lg" max={Math.min(stock, maxPerCustomer)} />
+                {:else}
+                  <Button
+                    class="w-full self-end"
+                    size="xl"
+                    onclick={() => ctx.addProductAfterConfirmation(id, 1)}
+                  >
+                    Lägg i varukorg
+                  </Button>
+                {/if}
               {:else}
-                <Button
-                  class="w-full self-end"
-                  size="xl"
-                  onclick={() => ctx.addProductAfterConfirmation(id, 1)}
-                >
+                <Button class="w-full self-end disabled" aria-disabled disabled size="xl">
                   Lägg i varukorg
                 </Button>
               {/if}
