@@ -102,7 +102,7 @@ suite('order routes', () => {
       pickupOccasionId: pickup.id,
       orderItems: [
         { count: 2, productId: 99999999 },
-        { count: 1, productId: product.id ,
+        { count: 1, productId: product.id },
       ],
     }
 
