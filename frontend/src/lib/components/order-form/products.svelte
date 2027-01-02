@@ -148,7 +148,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
             <Card.Footer>
               {#if maxPerCustomer >= 1 && stock >= 1}
                 {#if ctx.getProductCount(id) > 0}
-                  <ProductCount productId={id} size="lg" max={Math.min(stock, maxPerCustomer)} />
+                  <ProductCount productId={id} size="lg" {maxPerCustomer} {stock} />
                 {:else}
                   <Button
                     class="w-full self-end"

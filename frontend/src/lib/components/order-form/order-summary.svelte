@@ -111,7 +111,8 @@
                       productId={id}
                       size="md"
                       class="max-w-32"
-                      max={Math.min(stock, maxPerCustomer)}
+                      {maxPerCustomer}
+                      {stock}
                     />
                     <span class="text-sm xs:hidden">{productTotalPrice}</span>
                   </div>
