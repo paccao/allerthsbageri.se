@@ -6,7 +6,7 @@ import {
   listProductDetailsSchema,
   updateProductDetailsBodySchema,
   type CreateProductDetailsBody,
-  type UpdateProductDetailsBody
+  type UpdateProductDetailsBody,
 } from './product-details.schemas.ts'
 import { getTags } from '#config/openapi.ts'
 import { getErrorResponseSchemas, idParamsSchema, type IdParams } from '#utils/common.schemas.ts'
@@ -21,10 +21,10 @@ export async function productDetailsRoutes(app: FastifyInstance) {
     {
       schema: {
         response: { 200: listProductDetailsSchema, ...getErrorResponseSchemas(401, 500) },
-        tags
-      }
+        tags,
+      },
     },
-    productDetailsController.listProductDetailsHandler
+    productDetailsController.listProductDetailsHandler,
   )
 
   app.get<{ Params: IdParams }>(
@@ -33,10 +33,10 @@ export async function productDetailsRoutes(app: FastifyInstance) {
       schema: {
         params: idParamsSchema,
         response: { 200: getProductDetailsSchema, ...getErrorResponseSchemas(401, 404, 500) },
-        tags
-      }
+        tags,
+      },
     },
-    productDetailsController.getProductDetailsHandler
+    productDetailsController.getProductDetailsHandler,
   )
 
   app.post<{ Body: CreateProductDetailsBody }>(
@@ -45,10 +45,10 @@ export async function productDetailsRoutes(app: FastifyInstance) {
       schema: {
         body: createProductDetailsBodySchema,
         response: { 201: getProductDetailsSchema, ...getErrorResponseSchemas(401, 500) },
-        tags
-      }
+        tags,
+      },
     },
-    productDetailsController.createProductDetailsHandler
+    productDetailsController.createProductDetailsHandler,
   )
 
   app.patch<{ Body: UpdateProductDetailsBody; Params: IdParams }>(
@@ -58,9 +58,9 @@ export async function productDetailsRoutes(app: FastifyInstance) {
         body: updateProductDetailsBodySchema,
         params: idParamsSchema,
         response: { 200: getProductDetailsSchema, ...getErrorResponseSchemas(401, 404, 500) },
-        tags
-      }
+        tags,
+      },
     },
-    productDetailsController.updateProductDetailsHandler
+    productDetailsController.updateProductDetailsHandler,
   )
 }

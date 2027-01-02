@@ -22,14 +22,14 @@ suite('pickup occasion routes', () => {
       orderStart: new Date('2025-08-23T08:00:00.000Z'),
       orderEnd: new Date('2025-08-28T17:00:00.000Z'),
       pickupStart: new Date('2025-08-29T09:00:00.000Z'),
-      pickupEnd: new Date('2025-08-29T15:30:00.000Z')
+      pickupEnd: new Date('2025-08-29T15:30:00.000Z'),
     }
 
     const response = await app.inject({
       method: 'POST',
       url: '/api/pickup-occasions/',
       body: pickup,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const deserialized = response.json()
@@ -38,11 +38,11 @@ suite('pickup occasion routes', () => {
     t.assert.strictEqual(deserialized.name, pickup.name)
     t.assert.strictEqual(
       new Date(deserialized.orderEnd).getTime() > new Date(deserialized.orderStart).getTime(),
-      true
+      true,
     )
     t.assert.strictEqual(
       new Date(deserialized.pickupEnd).getTime() > new Date(deserialized.pickupStart).getTime(),
-      true
+      true,
     )
   })
 
@@ -53,14 +53,14 @@ suite('pickup occasion routes', () => {
       orderStart: new Date('2025-08-23T08:00:00.000Z'),
       orderEnd: new Date('2025-08-28T17:00:00.000Z'),
       pickupStart: new Date('2025-08-29T09:00:00.000Z'),
-      pickupEnd: new Date('2025-08-29T15:30:00.000Z')
+      pickupEnd: new Date('2025-08-29T15:30:00.000Z'),
     }
 
     const createdPickup = await app.inject({
       method: 'POST',
       url: '/api/pickup-occasions/',
       body: pickup,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const createdPickupDeserialized = createdPickup.json()
@@ -71,7 +71,7 @@ suite('pickup occasion routes', () => {
       name: 'Särlatorgets köpställe',
       location: 'Kom och hälsa på mig vid särlatorgets köpställe :)',
       pickupStart: new Date('2025-08-23T08:00:00.000Z'),
-      pickupEnd: new Date('2025-08-23T15:00:00.000Z')
+      pickupEnd: new Date('2025-08-23T15:00:00.000Z'),
     }
 
     const afterUpdate = await app
@@ -79,27 +79,27 @@ suite('pickup occasion routes', () => {
         method: 'PATCH',
         url: `/api/pickup-occasions/${createdPickupDeserialized.id}`,
         body: pickupUpdate,
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
     t.assert.strictEqual(
       createdPickupDeserialized.id,
       afterUpdate.id,
-      'assert that id has not changed'
+      'assert that id has not changed',
     )
     t.assert.notStrictEqual(
       {
         name: createdPickupDeserialized.name,
         location: createdPickupDeserialized.location,
-        pickupStart: createdPickupDeserialized.pickupStart
+        pickupStart: createdPickupDeserialized.pickupStart,
       },
       {
         name: afterUpdate.name,
         location: afterUpdate.location,
-        pickupStart: afterUpdate.pickupStart
+        pickupStart: afterUpdate.pickupStart,
       },
-      'assert that the data changed'
+      'assert that the data changed',
     )
   })
 
@@ -110,20 +110,20 @@ suite('pickup occasion routes', () => {
       orderStart: new Date('2025-08-28T08:00:00.000Z'),
       orderEnd: new Date('2025-08-23T08:00:00.000Z'),
       pickupStart: new Date('2025-08-29T09:00:00.000Z'),
-      pickupEnd: new Date('2025-08-29T08:59:59.999Z')
+      pickupEnd: new Date('2025-08-29T08:59:59.999Z'),
     }
 
     const createdPickup = await app.inject({
       method: 'POST',
       url: '/api/pickup-occasions/',
       body: badPickup,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(
       createdPickup.statusCode,
       400,
-      'should return status code 400 for incorrect dates'
+      'should return status code 400 for incorrect dates',
     )
   })
 
@@ -134,14 +134,14 @@ suite('pickup occasion routes', () => {
       orderStart: new Date('2025-08-22T08:00:00.000Z'),
       orderEnd: new Date('2025-08-26T17:00:00.000Z'),
       pickupStart: new Date('2025-08-28T09:00:00.000Z'),
-      pickupEnd: new Date('2025-08-28T16:59:59.999Z')
+      pickupEnd: new Date('2025-08-28T16:59:59.999Z'),
     }
 
     const createdPickup = await app.inject({
       method: 'POST',
       url: '/api/pickup-occasions/',
       body: goodPickup,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(createdPickup.statusCode, 201)
@@ -150,20 +150,20 @@ suite('pickup occasion routes', () => {
       pickupStart: new Date('2025-08-23T08:00:00.000Z'),
       pickupEnd: new Date('2025-08-23T08:00:00.000Z'),
       orderStart: new Date('2025-08-25T08:00:00.000Z'),
-      orderEnd: new Date('2025-08-25T07:59:59.000Z')
+      orderEnd: new Date('2025-08-25T07:59:59.000Z'),
     }
 
     const updatedPickup = await app.inject({
       method: 'PATCH',
       url: `/api/pickup-occasions/${createdPickup.json().id}`,
       body: badPickup,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     t.assert.strictEqual(
       updatedPickup.statusCode,
       400,
-      'should return status code 400 for incorrect dates'
+      'should return status code 400 for incorrect dates',
     )
   })
 })

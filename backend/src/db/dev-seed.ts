@@ -6,7 +6,7 @@ import {
   pickupOccasionTable,
   productDetailsTable,
   productTable,
-  userTable
+  userTable,
 } from './schema.ts'
 import apiConfig from '#config/api.ts'
 import env from '#config/env.ts'
@@ -38,7 +38,7 @@ const defaultPickups: (typeof pickupOccasionTable.$inferInsert)[] = [
     orderStart: new Date().toISOString(),
     orderEnd: addDays(14).toISOString(),
     pickupStart: addDays(18).toISOString(),
-    pickupEnd: addDays(19).toISOString()
+    pickupEnd: addDays(19).toISOString(),
   },
   {
     name: 'Bäckängsgymnasiets marknad',
@@ -46,7 +46,7 @@ const defaultPickups: (typeof pickupOccasionTable.$inferInsert)[] = [
     orderStart: new Date().toISOString(),
     orderEnd: addDays(20).toISOString(),
     pickupStart: addDays(23).toISOString(),
-    pickupEnd: addDays(24).toISOString()
+    pickupEnd: addDays(24).toISOString(),
   },
   {
     name: 'Ulricehamns marknad',
@@ -54,8 +54,8 @@ const defaultPickups: (typeof pickupOccasionTable.$inferInsert)[] = [
     orderStart: new Date().toISOString(),
     orderEnd: addDays(26).toISOString(),
     pickupStart: addDays(29).toISOString(),
-    pickupEnd: addDays(33).toISOString()
-  }
+    pickupEnd: addDays(33).toISOString(),
+  },
 ]
 
 const defaultProductDetails: (typeof productDetailsTable.$inferInsert)[] = [
@@ -63,20 +63,20 @@ const defaultProductDetails: (typeof productDetailsTable.$inferInsert)[] = [
     name: 'Surdegsbröd med Emmer',
     description: 'Ett surdegsbröd med färskmalen ekologisk kultursäd, Emmer.',
     image: null,
-    vatPercentage: 6
+    vatPercentage: 6,
   },
   {
     name: 'Surdegsbröd med rågsikt',
     description: 'Ett surdegsbröd med ekologisk rågsikt',
     image: null,
-    vatPercentage: 12
+    vatPercentage: 12,
   },
   {
     name: 'Surdegsbröd med Vänga kvarns samsikt',
     description: 'Detta bröd är bakat med lokalt mjöl från Vänga kvarn',
     image: null,
-    vatPercentage: 6
-  }
+    vatPercentage: 6,
+  },
 ]
 
 const defaultProducts: (typeof productTable.$inferInsert)[] = [
@@ -86,17 +86,17 @@ const defaultProducts: (typeof productTable.$inferInsert)[] = [
   { stock: 5, price: 7000, maxPerCustomer: 2, pickupOccasionId: 2, productDetailsId: 2 },
   { stock: 22, price: 8900, maxPerCustomer: 2, pickupOccasionId: 2, productDetailsId: 3 },
   { stock: 10, price: 7000, maxPerCustomer: 2, pickupOccasionId: 3, productDetailsId: 2 },
-  { stock: 22, price: 8900, maxPerCustomer: 2, pickupOccasionId: 3, productDetailsId: 3 }
+  { stock: 22, price: 8900, maxPerCustomer: 2, pickupOccasionId: 3, productDetailsId: 3 },
 ]
 
 const defaultUsers = await Promise.all(
   [
     { name: 'Admin', username: 'seed_admin1', password: '123456' },
-    { name: 'bff_admin', username: env.BFF_ADMIN_USERNAME, password: env.BFF_ADMIN_PASSWORD }
+    { name: 'bff_admin', username: env.BFF_ADMIN_USERNAME, password: env.BFF_ADMIN_PASSWORD },
   ].map(async (u) => {
     const hashedPassword = await hash(u.password, apiConfig.passwordHashingConfig)
     return { ...u, password: hashedPassword }
-  })
+  }),
 )
 
 async function main() {

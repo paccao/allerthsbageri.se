@@ -32,7 +32,7 @@
         href={`#${ctx.prevStepId}`}
         class={cn([
           'w-full max-w-31 justify-self-start',
-          buttonVariants({ variant: 'outline', size: 'lg' })
+          buttonVariants({ variant: 'outline', size: 'lg' }),
         ])}
       >
         <span class="i-[lucide--chevron-left] size-4"></span><span>Tillbaka</span>
@@ -51,7 +51,7 @@
             class={cn([
               'size-4 rounded-full border border-black select-none',
               id === ctx.stepId ? 'bg-black' : 'hover:bg-black/20 focus:bg-black/20',
-              !enabled && 'pointer-events-none border-black/50 opacity-50'
+              !enabled && 'pointer-events-none border-black/50 opacity-50',
             ])}
             href={enabled ? `#${id}` : 'javascript:void(0)'}
             aria-label="Gå till steg: {title}"
@@ -67,7 +67,7 @@
         class={cn([
           buttonVariants({ variant: 'default', size: 'lg' }),
           'w-full max-w-31 justify-self-end',
-          ctx.isDelayed && 'px-4'
+          ctx.isDelayed && 'px-4',
         ])}
         onclick={ctx.canSubmitOrder ? handleSubmitOrder : undefined}
         aria-disabled={!enabled}

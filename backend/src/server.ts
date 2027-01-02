@@ -18,7 +18,7 @@ async function main() {
     if (apiConfig.env.DEV) {
       const openAPIConfig = (await import('#config/openapi.ts')).default
       app.log.info(
-        `OpenAPI docs served at http://${apiConfig.host}:${apiConfig.port}/${openAPIConfig.prefix}`
+        `OpenAPI docs served at http://${apiConfig.host}:${apiConfig.port}/${openAPIConfig.prefix}`,
       )
     }
   } catch (e) {

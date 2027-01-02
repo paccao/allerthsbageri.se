@@ -28,7 +28,7 @@ suite('auth routes', () => {
     const signInResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-in',
-      body: { username: admin2.username, password: admin2.password }
+      body: { username: admin2.username, password: admin2.password },
     })
 
     const sessionCookie = getSessionCookie(signInResponse)
@@ -42,7 +42,7 @@ suite('auth routes', () => {
     const signInResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-in',
-      body: { username: admin3.username, password: admin3.password }
+      body: { username: admin3.username, password: admin3.password },
     })
 
     const sessionCookie = getSessionCookie(signInResponse)
@@ -54,7 +54,7 @@ suite('auth routes', () => {
     const signOutResponse = await app.inject({
       method: 'POST',
       url: '/api/auth/sign-out',
-      headers: { cookie: signInResponse.headers['set-cookie'] }
+      headers: { cookie: signInResponse.headers['set-cookie'] },
     })
 
     const signOutSessionCookie = getSessionCookie(signOutResponse)

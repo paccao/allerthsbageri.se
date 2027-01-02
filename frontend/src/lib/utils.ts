@@ -15,6 +15,6 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
  */
 export function omit<T extends {}>(obj: T, exclude: Set<keyof T>) {
   return Object.fromEntries(
-    Object.entries(obj).filter(([prop]) => !exclude.has(prop as keyof T))
+    Object.entries(obj).filter(([prop]) => !exclude.has(prop as keyof T)),
   ) as Omit<T, keyof typeof exclude>
 }

@@ -18,7 +18,7 @@ export default async function developmentContext(app: FastifyInstance) {
     readFile(resolve('static', darkThemeFile), 'utf-8'),
     readFile(resolve('package.json'), 'utf-8')
       .then(JSON.parse)
-      .then((pkg: { version: string }) => pkg.version)
+      .then((pkg: { version: string }) => pkg.version),
   ])
 
   app.register(fastifySwagger, {
@@ -37,14 +37,14 @@ export default async function developmentContext(app: FastifyInstance) {
       //   },
       // },
 
-      tags: Object.values(openAPIConfig.tags)
+      tags: Object.values(openAPIConfig.tags),
     },
-    transform: jsonSchemaTransform
+    transform: jsonSchemaTransform,
   })
 
   app.register(fastifySwaggerUI, {
     routePrefix: `/${openAPIConfig.prefix}`,
     logLevel: 'silent',
-    theme: { title: swaggerUITitle, css: [{ filename: darkThemeFile, content: darkTheme }] }
+    theme: { title: swaggerUITitle, css: [{ filename: darkThemeFile, content: darkTheme }] },
   })
 }

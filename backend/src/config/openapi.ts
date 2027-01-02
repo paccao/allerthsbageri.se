@@ -8,8 +8,8 @@ const openAPITagDefinitions = {
   products: { description: 'Products the customer can order' },
   product_details: {
     description:
-      'Details about a specific product. These can be re-used for multiple pickup occasions, but if you want significant changes you should create a new product detail instead.'
-  }
+      'Details about a specific product. These can be re-used for multiple pickup occasions, but if you want significant changes you should create a new product detail instead.',
+  },
 } as const
 
 type TagName = keyof typeof openAPITagDefinitions
@@ -21,7 +21,7 @@ const openAPITags = Object.entries(openAPITagDefinitions).reduce(
     tags[tagName] = { name: tagName, ...tag }
     return tags
   },
-  {} as Record<TagName, Tag>
+  {} as Record<TagName, Tag>,
 )
 
 /**

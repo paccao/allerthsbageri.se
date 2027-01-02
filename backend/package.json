@@ -25,26 +25,26 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "@node-rs/argon2": "^2.2.2",
-    "better-sqlite3": "^13.2.0",
-    "cookie": "^2.0.2",
-    "drizzle-orm": "^0.45.4",
-    "drizzle-zod": "^0.8.3",
-    "fastify": "^5.12.10",
-    "fastify-plugin": "^6.0.1",
-    "fastify-type-provider-zod": "^7.0.0",
-    "libphonenumber-js": "^1.13.19",
-    "pino": "^10.4.0",
-    "pino-pretty": "^13.2.0",
-    "zod": "^4.6.7"
+    "@node-rs/argon2": "2.2.2",
+    "better-sqlite3": "13.2.0",
+    "cookie": "2.0.2",
+    "drizzle-orm": "0.45.4",
+    "drizzle-zod": "0.8.3",
+    "fastify": "5.12.10",
+    "fastify-plugin": "6.0.1",
+    "fastify-type-provider-zod": "7.0.0",
+    "libphonenumber-js": "1.13.19",
+    "pino": "10.4.0",
+    "pino-pretty": "13.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@fastify/swagger": "^9.10.0",
-    "@fastify/swagger-ui": "^6.1.5",
-    "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.12",
-    "drizzle-kit": "^0.31.11",
-    "typescript": "^7.1.2",
-    "vitest": "^5.1.2"
+    "@fastify/swagger": "9.10.0",
+    "@fastify/swagger-ui": "6.1.5",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.12",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   }
 }

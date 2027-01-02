@@ -16,6 +16,6 @@ export function getErrorResponseSchemas(...statusCodes: number[]) {
       acc[status] = errorMessageSchema
       return acc
     },
-    {} as Record<number, z.ZodType>
+    {} as Record<number, z.ZodType>,
   )
 }

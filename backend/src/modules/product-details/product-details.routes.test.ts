@@ -11,7 +11,7 @@ suite('product details routes', () => {
   const productDetailsAdmin = {
     username: 'productDetailsAdmin',
     name: 'productDetailsAdmin',
-    password: '123456'
+    password: '123456',
   }
 
   let cookie: string
@@ -25,7 +25,7 @@ suite('product details routes', () => {
       name: 'banankaka123',
       description: 'gjord på banan, surdeg och vaniljsocker',
       image: null,
-      vatPercentage: 40
+      vatPercentage: 40,
     }
     const DESCRIPTION_LENGTH = 1000
 
@@ -33,7 +33,7 @@ suite('product details routes', () => {
       method: 'POST',
       url: '/api/product-details/',
       body: productDetails,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const createDeserialized = createResponse.json()
@@ -43,21 +43,21 @@ suite('product details routes', () => {
     t.assert.strictEqual(
       Number.isInteger(createDeserialized.id),
       true,
-      'valid id should be returned'
+      'valid id should be returned',
     )
     t.assert.strictEqual(createDeserialized.description.length <= DESCRIPTION_LENGTH, true)
 
     const listResponse = await app.inject({
       method: 'GET',
       url: '/api/product-details/',
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const getByIdResponse = await app
       .inject({
         method: 'GET',
         url: `/api/product-details/${createDeserialized.id}`,
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
@@ -67,7 +67,7 @@ suite('product details routes', () => {
     t.assert.strictEqual(createDeserialized.id, getByIdResponse.id)
     t.assert.strictEqual(
       listDeserialized.some((item) => item.name === productDetails.name),
-      true
+      true,
     )
   })
 
@@ -76,14 +76,14 @@ suite('product details routes', () => {
       name: 'blåbärmuffin',
       description: 'Gjord på blåbär, surdeg och kärlek',
       image: null,
-      vatPercentage: 40
+      vatPercentage: 40,
     }
 
     const createResponse = await app.inject({
       method: 'POST',
       url: '/api/product-details/',
       body: productDetails,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const createDeserialized = createResponse.json()
@@ -94,7 +94,7 @@ suite('product details routes', () => {
       name: 'hallonmuffin',
       description: 'Gjord på hallon, surdeg och kärlek',
       image: 'hej',
-      vatPercentage: 15
+      vatPercentage: 15,
     }
 
     const anotherCreatedProductDetails = await app
@@ -102,7 +102,7 @@ suite('product details routes', () => {
         method: 'POST',
         url: '/api/product-details/',
         body: productDetails2,
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
@@ -110,14 +110,14 @@ suite('product details routes', () => {
       name: 'blåbärmuffin93428498',
       description: 'Gjord på blåbär, surdeg och armbåge',
       image: 'https://www.allerthsbageri.se/content/bild123',
-      vatPercentage: 12
+      vatPercentage: 12,
     }
 
     const afterUpdate = await app.inject({
       method: 'PATCH',
       url: `/api/product-details/${createDeserialized.id}`,
       body: patchDetails,
-      headers: { cookie }
+      headers: { cookie },
     })
 
     const patchedDeserialized = afterUpdate.json()
@@ -126,7 +126,7 @@ suite('product details routes', () => {
       .inject({
         method: 'GET',
         url: `/api/product-details/${anotherCreatedProductDetails.id}`,
-        headers: { cookie }
+        headers: { cookie },
       })
       .then((res) => res.json())
 
@@ -136,22 +136,22 @@ suite('product details routes', () => {
     t.assert.strictEqual(
       createDeserialized.id,
       patchedDeserialized.id,
-      'assert that id has not changed'
+      'assert that id has not changed',
     )
     t.assert.notStrictEqual(
       {
         name: createDeserialized.name,
         description: createDeserialized.description,
         image: createDeserialized.image,
-        vatPercentage: createDeserialized.vatPercentage
+        vatPercentage: createDeserialized.vatPercentage,
       },
       {
         name: patchedDeserialized.name,
         description: patchedDeserialized.description,
         image: patchedDeserialized.image,
-        vatPercentage: patchedDeserialized.vatPercentage
+        vatPercentage: patchedDeserialized.vatPercentage,
       },
-      'assert that the data changed'
+      'assert that the data changed',
     )
   })
 })
