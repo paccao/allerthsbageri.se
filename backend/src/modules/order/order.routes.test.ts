@@ -151,6 +151,24 @@ suite('order routes', () => {
     )
   })
 
+  test('should return 400 when an order item has zero count', async (t: TestContext) => {
+    const { pickup, product } = await createOrderFixtures()
+    const order: CreateOrderBody = {
+      customer,
+      pickupOccasionId: pickup.id,
+      orderItems: [{ count: 0, productId: product.id }]
+    }
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/orders/',
+      body: order,
+      headers: { cookie }
+    })
+
+    t.assert.strictEqual(response.statusCode, 400)
+  })
+
   test('should return 400 when incorrect pickupOccasion was passed', async (t: TestContext) => {
     const order = {
       customer,
