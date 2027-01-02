@@ -310,10 +310,9 @@ export class OrderState {
       this.#isDelayed = true
     }, 1000)
     return createOrder({
-      orderItems: Object.entries(this.order.items).map(([productId, count]) => ({
-        productId: parseInt(productId),
-        count
-      })),
+      orderItems: Object.entries(this.order.items)
+        .filter(([, count]) => count > 0)
+        .map(([productId, count]) => ({ productId: parseInt(productId), count })),
       customer: this.customer,
       pickupOccasionId: this.order.pickupOccasionId!
     })
