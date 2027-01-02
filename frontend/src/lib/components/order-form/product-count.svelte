@@ -64,7 +64,7 @@
 
 <div
   class={[
-    'relative flex w-full items-stretch justify-between gap-1 rounded-md text-center outline-1 outline-black',
+    'relative flex w-full items-stretch justify-between gap-1 rounded-xl text-center outline-1 outline-black',
     sizes[size].container,
     className,
   ]}

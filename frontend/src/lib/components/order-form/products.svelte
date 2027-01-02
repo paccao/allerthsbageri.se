@@ -151,7 +151,7 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                   <ProductCount productId={id} size="lg" {maxPerCustomer} {stock} />
                 {:else}
                   <Button
-                    class="w-full self-end"
+                    class="w-full self-end rounded-xl"
                     size="xl"
                     onclick={() => ctx.addProductAfterConfirmation(id, 1)}
                   >
@@ -159,7 +159,12 @@ Or rather than anchor links, clicking the links scrolls the page using JS since 
                   </Button>
                 {/if}
               {:else}
-                <Button class="w-full self-end disabled" aria-disabled disabled size="xl">
+                <Button
+                  class="w-full self-end disabled rounded-xl"
+                  aria-disabled
+                  disabled
+                  size="xl"
+                >
                   Lägg i varukorg
                 </Button>
               {/if}
